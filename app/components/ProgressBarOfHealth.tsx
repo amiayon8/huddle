@@ -21,54 +21,54 @@ export const ProgressBarOfHealth: React.FC = () => {
   const dailyTime = user.surveyData?.dailyTime || "30 mins / day";
 
   return (
-    <div className="rounded-2xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-6 space-y-5 transition-colors">
+    <div className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft p-6 space-y-5 transition-colors">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-sm font-bold text-[#06427D] dark:text-[#e6e9f7]">
+            <h2 className="text-base font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
               Your progress
             </h2>
-            <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#BBBCE4]/20 dark:bg-[#141d33] text-[#5420A6] dark:text-[#A9DAF5] border border-[#BBBCE4]/40 dark:border-[#1d2c4e]">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
               {userLevel}
             </span>
-            <span className="text-[#dcdff2] dark:text-[#1d2c4e] hidden sm:inline">
+            <span className="text-black/15 dark:text-white/15 hidden sm:inline">
               •
             </span>
-            <span className="text-xs text-[#5D6080] dark:text-[#BBBCE4] hidden sm:inline">
+            <span className="text-xs font-semibold text-[#6A7282] dark:text-[#99A1AF] hidden sm:inline">
               {dailyTime}
             </span>
           </div>
-          <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4] mt-1">
+          <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-1">
             Current topic:{" "}
-            <span className="text-[#06427D] dark:text-[#e6e9f7] font-semibold">
+            <span className="text-[#1A1A1A] dark:text-[#FAFAF9] font-extrabold">
               {skillTitle}
             </span>
           </p>
         </div>
 
         <div className="text-right">
-          <span className="text-2xl font-bold tracking-tight tabular-nums text-[#06427D] dark:text-[#e6e9f7]">
+          <span className="text-3xl font-black tracking-tight tabular-nums text-[#F46653]">
             {progressPercent}%
           </span>
-          <span className="block text-[11px] text-[#5D6080] dark:text-[#BBBCE4]">
+          <span className="block text-[11px] font-bold text-[#6A7282] dark:text-[#99A1AF]">
             {completedTasks} of {totalTasks} completed
           </span>
         </div>
       </div>
 
       <div className="space-y-2">
-        <div className="w-full h-2 bg-[#dcdff2] dark:bg-[#1d2c4e] rounded-full overflow-hidden">
+        <div className="w-full h-2.5 bg-[#F2F0E9] dark:bg-[#222222] rounded-full overflow-hidden">
           <div
-            className="h-full rounded-full bg-[#5420A6] transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-[#F46653] transition-all duration-500 ease-out"
             style={{ width: `${Math.max(4, progressPercent)}%` }}
           />
         </div>
 
-        <div className="flex items-center justify-between text-[11px] text-[#5D6080]/60 dark:text-[#BBBCE4]/60">
+        <div className="flex items-center justify-between text-[11px] font-bold text-[#6A7282]/70 dark:text-[#99A1AF]/70">
           <span
             className={
               completedTasks >= 1
-                ? "text-[#06427D] dark:text-[#e6e9f7] font-semibold"
+                ? "text-[#1A1A1A] dark:text-[#FAFAF9] font-extrabold"
                 : ""
             }
           >
@@ -77,7 +77,7 @@ export const ProgressBarOfHealth: React.FC = () => {
           <span
             className={
               completedTasks >= Math.ceil(totalTasks / 2)
-                ? "text-[#06427D] dark:text-[#e6e9f7] font-semibold"
+                ? "text-[#1A1A1A] dark:text-[#FAFAF9] font-extrabold"
                 : ""
             }
           >
@@ -86,7 +86,7 @@ export const ProgressBarOfHealth: React.FC = () => {
           <span
             className={
               completedTasks >= totalTasks
-                ? "text-[#06427D] dark:text-[#e6e9f7] font-semibold"
+                ? "text-[#1A1A1A] dark:text-[#FAFAF9] font-extrabold"
                 : ""
             }
           >
@@ -95,8 +95,8 @@ export const ProgressBarOfHealth: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-[#dcdff2] dark:border-[#1d2c4e] text-xs">
-        <p className="text-[#5D6080] dark:text-[#BBBCE4] leading-relaxed">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t-2 border-black/8 dark:border-white/10 text-xs">
+        <p className="font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
           {completedTasks === totalTasks
             ? "You have completed every milestone for this topic. Feel free to review your work or pick a new area to explore."
             : `You have completed ${completedTasks} of ${totalTasks} daily milestones. A short session today will keep you right on track.`}
@@ -104,7 +104,7 @@ export const ProgressBarOfHealth: React.FC = () => {
 
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex items-center gap-1.5 text-xs font-semibold text-[#5420A6] dark:text-[#A9DAF5] hover:text-[#06427D] dark:hover:text-[#e6e9f7] transition-colors cursor-pointer shrink-0 self-end sm:self-auto"
+          className="flex items-center gap-1.5 text-xs font-extrabold text-[#F46653] hover:text-[#D73525] transition-colors cursor-pointer shrink-0 self-end sm:self-auto"
         >
           <span>{expanded ? "Hide details" : "View details"}</span>
           {expanded ? (
@@ -116,30 +116,30 @@ export const ProgressBarOfHealth: React.FC = () => {
       </div>
 
       {expanded && (
-        <div className="pt-3 border-t border-[#dcdff2] dark:border-[#1d2c4e] space-y-2.5 animate-in fade-in duration-100">
-          <div className="text-[11px] font-semibold text-[#06427D] dark:text-[#BBBCE4]">
+        <div className="pt-3 border-t-2 border-black/8 dark:border-white/10 space-y-2.5 animate-in fade-in duration-100">
+          <div className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
             Milestones breakdown
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
             {tasks.map((t) => (
               <div
                 key={t.id}
-                className={`p-3 rounded-xl border text-xs flex items-center justify-between gap-2.5 ${
+                className={`p-3 rounded-2xl border-2 text-xs flex items-center justify-between gap-2.5 ${
                   t.completed
-                    ? "border-emerald-200/60 dark:border-emerald-900/40 bg-emerald-50/40 dark:bg-emerald-950/20 text-emerald-900 dark:text-emerald-300"
-                    : "border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#141d33] text-[#5D6080] dark:text-[#BBBCE4]"
+                    ? "border-[#00B875]/30 bg-[#ECFFF5] dark:bg-[#00B875]/15 text-[#007438] dark:text-[#6EE7B7]"
+                    : "border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC]"
                 }`}
               >
                 <div className="min-w-0">
-                  <span className="text-[10px] text-[#5D6080]/70 dark:text-[#BBBCE4]/70 font-mono block">
+                  <span className="text-[10px] opacity-70 font-mono font-bold block">
                     Lesson {t.dayNumber}
                   </span>
-                  <span className="truncate font-semibold block">{t.title}</span>
+                  <span className="truncate font-extrabold block">{t.title}</span>
                 </div>
                 {t.completed ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#00B875] shrink-0" />
                 ) : (
-                  <span className="w-2 h-2 rounded-full bg-[#dcdff2] dark:bg-[#1d2c4e] shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-black/15 dark:bg-white/20 shrink-0" />
                 )}
               </div>
             ))}

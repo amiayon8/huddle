@@ -127,36 +127,36 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-        <div className="p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] shadow-sm space-y-1.5">
+        <div className="p-5 rounded-[24px] bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 shadow-soft space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-[#5D6080] dark:text-[#BBBCE4] uppercase tracking-wider">
+            <span className="ds-eyebrow text-[10px] text-[#D73525] dark:text-[#FFBAAB]">
               Total Profiles
             </span>
-            <div className="w-6 h-6 rounded-lg bg-[#BBBCE4]/20 dark:bg-[#141d33] flex items-center justify-center text-[#5420A6] dark:text-[#A9DAF5]">
+            <div className="w-7 h-7 rounded-xl bg-white dark:bg-[#1A1A1A] flex items-center justify-center text-[#F46653]">
               <User className="w-3.5 h-3.5" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#06427D] dark:text-[#e6e9f7] tabular-nums">
+          <div className="text-2xl font-black text-[#1A1A1A] dark:text-[#FAFAF9] tabular-nums">
             {usersList.length}
           </div>
-          <div className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]">
+          <div className="text-[10px] font-medium text-[#6A7282] dark:text-[#99A1AF]">
             Registered in Supabase
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] shadow-sm space-y-1.5">
+        <div className="p-5 rounded-[24px] bg-[#ECFFF5] dark:bg-[#00B875]/12 border-2 border-[#00B875]/20 shadow-soft space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-[#5D6080] dark:text-[#BBBCE4] uppercase tracking-wider">
+            <span className="ds-eyebrow text-[10px] text-[#007438] dark:text-[#6EE7B7]">
               Completed Surveys
             </span>
-            <div className="w-6 h-6 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+            <div className="w-7 h-7 rounded-xl bg-white dark:bg-[#1A1A1A] flex items-center justify-center text-[#00B875]">
               <CheckCircle2 className="w-3.5 h-3.5" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+          <div className="text-2xl font-black text-[#007438] dark:text-[#6EE7B7] tabular-nums">
             {completedUsers.length}
           </div>
-          <div className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]">
+          <div className="text-[10px] font-medium text-[#6A7282] dark:text-[#99A1AF]">
             {Math.round(
               (completedUsers.length / Math.max(1, usersList.length)) * 100,
             )}
@@ -164,80 +164,80 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] shadow-sm space-y-1.5">
+        <div className="p-5 rounded-[24px] bg-[#FFFAE9] dark:bg-[#EBAB23]/12 border-2 border-[#FFE2A9] dark:border-[#EBAB23]/25 shadow-soft space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-[#5D6080] dark:text-[#BBBCE4] uppercase tracking-wider">
+            <span className="ds-eyebrow text-[10px] text-[#AA6B00] dark:text-[#FEC96B]">
               Pending Surveys
             </span>
-            <div className="w-6 h-6 rounded-lg bg-amber-50 dark:bg-amber-950/60 flex items-center justify-center text-amber-600 dark:text-amber-400">
+            <div className="w-7 h-7 rounded-xl bg-white dark:bg-[#1A1A1A] flex items-center justify-center text-[#EBAB23]">
               <Clock className="w-3.5 h-3.5" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">
+          <div className="text-2xl font-black text-[#672C00] dark:text-[#FEC96B] tabular-nums">
             {pendingUsers.length}
           </div>
-          <div className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]">In preview mode</div>
+          <div className="text-[10px] font-medium text-[#6A7282] dark:text-[#99A1AF]">In preview mode</div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] shadow-sm space-y-1.5">
+        <div className="p-5 rounded-[24px] bg-[#EDFEFF] dark:bg-[#2CC8FF]/12 border-2 border-[#DEFAFF] dark:border-[#2CC8FF]/25 shadow-soft space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-[#5D6080] dark:text-[#BBBCE4] uppercase tracking-wider">
+            <span className="ds-eyebrow text-[10px] text-[#0088C5] dark:text-[#2CC8FF]">
               Target Professions
             </span>
-            <div className="w-6 h-6 rounded-lg bg-[#BBBCE4]/20 dark:bg-[#141d33] flex items-center justify-center text-[#5420A6] dark:text-[#A9DAF5]">
+            <div className="w-7 h-7 rounded-xl bg-white dark:bg-[#1A1A1A] flex items-center justify-center text-[#0088C5] dark:text-[#2CC8FF]">
               <Briefcase className="w-3.5 h-3.5" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#06427D] dark:text-[#e6e9f7] tabular-nums">
+          <div className="text-2xl font-black text-[#1A1A1A] dark:text-[#FAFAF9] tabular-nums">
             {uniqueProfessions.length}
           </div>
-          <div className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]">
+          <div className="text-[10px] font-medium text-[#6A7282] dark:text-[#99A1AF]">
             Unique career ambitions
           </div>
         </div>
       </div>
 
-      <div className="p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-3 shadow-sm">
+      <div className="p-4 rounded-[24px] bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 space-y-3 shadow-soft">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#5D6080] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#6A7282] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search by user, profession, skills, hobbies, subjects..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#141d33] text-xs text-[#06427D] dark:text-[#e6e9f7] placeholder-[#5D6080]/60 focus:outline-none focus:ring-2 focus:ring-[#5420A6]/30"
+              className="ds-input w-full pl-10 pr-4 py-2 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder-[#99A1AF]"
             />
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center bg-[#f6f7fc] dark:bg-[#141d33] p-1 rounded-xl text-xs">
+            <div className="flex items-center bg-[#F2F0E9] dark:bg-[#222222] p-1 rounded-full text-xs">
               <button
                 onClick={() => setStatusFilter("all")}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${
                   statusFilter === "all"
-                    ? "bg-[#FFFFFF] dark:bg-[#1d2c4e] text-[#06427D] dark:text-[#e6e9f7] shadow-xs"
-                    : "text-[#5D6080] hover:text-[#06427D] dark:text-[#BBBCE4] dark:hover:text-[#e6e9f7]"
+                    ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                    : "text-[#6A7282] hover:text-[#1A1A1A] dark:text-[#D1D5DC] dark:hover:text-white"
                 }`}
               >
                 All ({usersList.length})
               </button>
               <button
                 onClick={() => setStatusFilter("completed")}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${
                   statusFilter === "completed"
-                    ? "bg-[#FFFFFF] dark:bg-[#1d2c4e] text-emerald-600 dark:text-emerald-400 shadow-xs"
-                    : "text-[#5D6080] hover:text-[#06427D] dark:text-[#BBBCE4] dark:hover:text-[#e6e9f7]"
+                    ? "bg-[#00B875] text-white shadow-xs"
+                    : "text-[#6A7282] hover:text-[#1A1A1A] dark:text-[#D1D5DC] dark:hover:text-white"
                 }`}
               >
                 Completed ({completedUsers.length})
               </button>
               <button
                 onClick={() => setStatusFilter("pending")}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${
                   statusFilter === "pending"
-                    ? "bg-[#FFFFFF] dark:bg-[#1d2c4e] text-amber-600 dark:text-amber-400 shadow-xs"
-                    : "text-[#5D6080] hover:text-[#06427D] dark:text-[#BBBCE4] dark:hover:text-[#e6e9f7]"
+                    ? "bg-[#EBAB23] text-white shadow-xs"
+                    : "text-[#6A7282] hover:text-[#1A1A1A] dark:text-[#D1D5DC] dark:hover:text-white"
                 }`}
               >
                 Pending ({pendingUsers.length})
@@ -248,7 +248,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
               <select
                 value={stageFilter}
                 onChange={(e) => setStageFilter(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#141d33] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-2 focus:ring-[#5420A6]/30 cursor-pointer"
+                className="ds-input px-3 py-1.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-bold cursor-pointer"
               >
                 <option value="all">All Learning Stages</option>
                 {uniqueStages.map((stage) => (
@@ -262,10 +262,10 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] shadow-sm overflow-hidden">
+      <div className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#f6f7fc] dark:bg-[#141d33] text-[#5D6080] dark:text-[#BBBCE4] uppercase tracking-wider text-[10px] font-bold border-b border-[#dcdff2] dark:border-[#1d2c4e]">
+            <thead className="bg-[#FAFAF9] dark:bg-[#222222] text-[#6A7282] dark:text-[#99A1AF] uppercase tracking-wider text-[10px] font-extrabold border-b-2 border-black/8 dark:border-white/10">
               <tr>
                 <th className="py-3.5 px-4">User</th>
                 <th className="py-3.5 px-4">Target Profession</th>
@@ -276,7 +276,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                 <th className="py-3.5 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#dcdff2] dark:divide-[#1d2c4e]">
+            <tbody className="divide-y divide-black/6 dark:divide-white/8">
               {filteredUsers.map((u) => {
                 const s = u.surveyData;
                 const hasCompleted = Boolean(s && u.onboardingCompleted);
@@ -286,25 +286,25 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                 return (
                   <tr
                     key={u.id}
-                    className="hover:bg-[#f6f7fc]/80 dark:hover:bg-[#141d33]/50 transition-colors"
+                    className="hover:bg-[#FFF6F2]/50 dark:hover:bg-[#222222]/50 transition-colors"
                   >
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2.5">
                         <img
                           src={getUserAvatarUrl(u, 64)}
                           alt={u.name}
-                          className="w-8 h-8 rounded-xl object-cover bg-[#f6f7fc] dark:bg-[#141d33] shrink-0 border border-[#dcdff2] dark:border-[#1d2c4e]"
+                          className="w-8 h-8 rounded-full object-cover shrink-0 border border-black/10 dark:border-white/10"
                         />
                         <div className="min-w-0">
-                          <div className="font-semibold text-[#06427D] dark:text-[#e6e9f7] truncate flex items-center gap-1.5">
+                          <div className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] truncate flex items-center gap-1.5">
                             <span>{u.name}</span>
                             {u.role === "admin" && (
-                              <span className="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded bg-[#BBBCE4]/20 dark:bg-[#141d33] text-[#5420A6] dark:text-[#A9DAF5]">
+                              <span className="text-[9px] font-extrabold uppercase px-2 py-0.2 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB]">
                                 Admin
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-[#5D6080] dark:text-[#BBBCE4] font-mono truncate">
+                          <div className="text-[11px] text-[#6A7282] dark:text-[#99A1AF] font-mono truncate">
                             {maskEmail(u.email, u.id)}
                           </div>
                         </div>
@@ -313,12 +313,12 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
 
                     <td className="py-3.5 px-4">
                       {hasCompleted ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#BBBCE4]/20 dark:bg-[#141d33] text-[#5420A6] dark:text-[#A9DAF5] border border-[#BBBCE4]/40 dark:border-[#1d2c4e] font-bold text-[11px]">
-                          <Briefcase className="w-3 h-3 text-[#5420A6] dark:text-[#A9DAF5]" />
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30 font-extrabold text-[11px]">
+                          <Briefcase className="w-3 h-3 text-[#F46653]" />
                           <span>{prof}</span>
                         </span>
                       ) : (
-                        <span className="text-[#5D6080] dark:text-[#BBBCE4]/60 italic text-[11px]">
+                        <span className="text-[#99A1AF] italic text-[11px]">
                           Survey pending
                         </span>
                       )}
@@ -327,17 +327,17 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                     <td className="py-3.5 px-4">
                       {s?.learningStage ? (
                         <div className="space-y-0.5">
-                          <div className="font-semibold text-[#06427D] dark:text-[#e6e9f7] text-xs">
+                          <div className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9] text-xs">
                             {s.learningStage}
                           </div>
                           {s.age && (
-                            <div className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]">
+                            <div className="text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
                               Age: {s.age} yrs
                             </div>
                           )}
                         </div>
                       ) : (
-                        <span className="text-[#5D6080] dark:text-[#BBBCE4]/60 italic text-[11px]">
+                        <span className="text-[#99A1AF] italic text-[11px]">
                           -
                         </span>
                       )}
@@ -349,19 +349,19 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                           {s.startingSkills.slice(0, 2).map((skill, idx) => (
                             <span
                               key={idx}
-                              className="px-2 py-0.5 rounded-md bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] text-[#06427D] dark:text-[#e6e9f7] text-[10px] font-semibold"
+                              className="px-2 py-0.5 rounded-full bg-[#FAFAF9] dark:bg-[#222222] border border-black/10 dark:border-white/10 text-[#1A1A1A] dark:text-[#FAFAF9] text-[10px] font-bold"
                             >
                               {skill}
                             </span>
                           ))}
                           {s.startingSkills.length > 2 && (
-                            <span className="px-1.5 py-0.5 rounded-md bg-[#f6f7fc] dark:bg-[#141d33] text-[#5D6080] dark:text-[#BBBCE4] text-[10px]">
+                            <span className="px-1.5 py-0.5 rounded-full bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#6A7282] dark:text-[#99A1AF] text-[10px]">
                               +{s.startingSkills.length - 2}
                             </span>
                           )}
                         </div>
                       ) : (
-                        <span className="text-[#5D6080] dark:text-[#BBBCE4]/60 italic text-[11px]">
+                        <span className="text-[#99A1AF] italic text-[11px]">
                           -
                         </span>
                       )}
@@ -373,19 +373,19 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                           {s.hobbies.slice(0, 2).map((hobby, idx) => (
                             <span
                               key={idx}
-                              className="px-2 py-0.5 rounded-md bg-[#BBBCE4]/20 dark:bg-[#141d33] text-[#5420A6] dark:text-[#A9DAF5] text-[10px] font-semibold border border-[#BBBCE4]/40 dark:border-[#1d2c4e]"
+                              className="px-2 py-0.5 rounded-full bg-[#FFFAE9] dark:bg-[#EBAB23]/15 text-[#AA6B00] dark:text-[#FEC96B] text-[10px] font-bold border border-[#FFE2A9] dark:border-[#EBAB23]/30"
                             >
                               {hobby}
                             </span>
                           ))}
                           {s.hobbies.length > 2 && (
-                            <span className="px-1.5 py-0.5 rounded-md bg-[#f6f7fc] dark:bg-[#141d33] text-[#5D6080] dark:text-[#BBBCE4] text-[10px]">
+                            <span className="px-1.5 py-0.5 rounded-full bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#6A7282] dark:text-[#99A1AF] text-[10px]">
                               +{s.hobbies.length - 2}
                             </span>
                           )}
                         </div>
                       ) : (
-                        <span className="text-[#5D6080] dark:text-[#BBBCE4]/60 italic text-[11px]">
+                        <span className="text-[#99A1AF] italic text-[11px]">
                           -
                         </span>
                       )}
@@ -393,12 +393,12 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
 
                     <td className="py-3.5 px-4">
                       {hasCompleted ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold text-[11px]">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span className="inline-flex items-center gap-1 text-[#007438] dark:text-[#6EE7B7] font-extrabold text-[11px]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#00B875]" />
                           <span>Completed</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-medium text-[11px]">
+                        <span className="inline-flex items-center gap-1 text-[#AA6B00] dark:text-[#FEC96B] font-bold text-[11px]">
                           <Clock className="w-3.5 h-3.5" />
                           <span>Preview Only</span>
                         </span>
@@ -408,7 +408,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => setSelectedUser(u)}
-                        className="px-3 py-1.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] hover:border-[#5420A6] hover:bg-[#5420A6]/10 text-[#5420A6] dark:text-[#A9DAF5] font-bold text-xs transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 hover:border-[#F46653] hover:bg-[#FFF6F2] text-[#D73525] dark:text-[#FFBAAB] dark:hover:bg-[#F46653]/15 font-extrabold text-xs transition-colors cursor-pointer"
                       >
                         Inspect Answers
                       </button>
@@ -419,7 +419,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
 
               {filteredUsers.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-[#5D6080] dark:text-[#BBBCE4]">
+                  <td colSpan={7} className="py-12 text-center text-[#6A7282] dark:text-[#99A1AF] font-medium">
                     No survey responses match your search criteria.
                   </td>
                 </tr>
@@ -431,29 +431,29 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
 
       {selectedUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-150">
-          <div className="w-full max-w-2xl max-h-[90vh] bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] rounded-2xl shadow-2xl p-6 overflow-y-auto space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#dcdff2] dark:border-[#1d2c4e]">
+          <div className="w-full max-w-2xl max-h-[90vh] bg-white dark:bg-[#1A1A1A] border-[3px] border-black/15 dark:border-white/15 rounded-[32px] shadow-soft-lg p-6 sm:p-7 overflow-y-auto space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b-2 border-black/8 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <img
                   src={getUserAvatarUrl(selectedUser, 80)}
                   alt={selectedUser.name}
-                  className="w-10 h-10 rounded-xl object-cover ring-2 ring-[#5420A6]/30"
+                  className="w-11 h-11 rounded-full object-cover ring-2 ring-[#F46653]/30"
                 />
                 <div>
-                  <h3 className="text-base font-bold text-[#06427D] dark:text-[#BBBCE4] flex items-center gap-2">
+                  <h3 className="text-base font-black text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2">
                     <span>{selectedUser.name}</span>
-                    <span className="text-xs font-normal text-[#5D6080] dark:text-[#BBBCE4]/70">
+                    <span className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF]">
                       ({selectedUser.handle})
                     </span>
                   </h3>
-                  <div className="text-[11px] text-[#5D6080] dark:text-[#BBBCE4]/60 font-mono">
+                  <div className="text-[11px] text-[#6A7282] dark:text-[#99A1AF] font-mono">
                     User ID: {selectedUser.id}
                   </div>
                 </div>
               </div>
               <button
                 onClick={() => setSelectedUser(null)}
-                className="p-1.5 rounded-lg text-[#5D6080] hover:text-[#06427D] dark:text-[#BBBCE4]/70 dark:hover:text-[#BBBCE4] hover:bg-[#BBBCE4]/20 dark:hover:bg-[#141d33] transition-colors cursor-pointer"
+                className="p-2 rounded-full text-[#6A7282] hover:text-[#1A1A1A] hover:bg-[#F2F0E9] dark:hover:text-white dark:hover:bg-[#2D2D2D] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -461,47 +461,47 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
 
             {selectedUser.surveyData ? (
               <div className="space-y-4 text-xs">
-                <div className="p-4 rounded-xl bg-gradient-to-r from-[#5420A6]/10 via-[#BBBCE4]/15 to-transparent border border-[#5420A6]/20 dark:border-[#5420A6]/30 space-y-3">
-                  <div className="flex items-center gap-2 text-[#5420A6] dark:text-[#BBBCE4] font-bold">
-                    <Briefcase className="w-4 h-4 text-[#5420A6] dark:text-[#A9DAF5]" />
+                <div className="p-4 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-3">
+                  <div className="flex items-center gap-2 text-[#D73525] dark:text-[#FFBAAB] font-extrabold">
+                    <Briefcase className="w-4 h-4 text-[#F46653]" />
                     <span>Target Profession & Career Aspiration</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <div>
-                      <div className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]/60 uppercase font-semibold">
+                      <div className="ds-eyebrow text-[9.5px] text-[#6A7282] dark:text-[#99A1AF]">
                         Target Profession
                       </div>
-                      <div className="text-sm font-bold text-[#06427D] dark:text-[#e6e9f7] mt-0.5">
+                      <div className="text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9] mt-0.5">
                         {selectedUser.surveyData.targetProfession ||
                           selectedUser.surveyData.professionOther ||
                           "Not specified"}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]/60 uppercase font-semibold">
+                      <div className="ds-eyebrow text-[9.5px] text-[#6A7282] dark:text-[#99A1AF]">
                         Learning Stage
                       </div>
-                      <div className="text-sm font-bold text-[#06427D] dark:text-[#e6e9f7] mt-0.5">
+                      <div className="text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9] mt-0.5">
                         {selectedUser.surveyData.learningStage ||
                           "Not specified"}
                       </div>
                     </div>
                     {selectedUser.surveyData.age && (
                       <div>
-                        <div className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]/60 uppercase font-semibold">
+                        <div className="ds-eyebrow text-[9.5px] text-[#6A7282] dark:text-[#99A1AF]">
                           Age
                         </div>
-                        <div className="text-sm font-bold text-[#06427D] dark:text-[#e6e9f7] mt-0.5">
+                        <div className="text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9] mt-0.5">
                           {selectedUser.surveyData.age} years old
                         </div>
                       </div>
                     )}
                     {selectedUser.surveyData.completedAt && (
                       <div>
-                        <div className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]/60 uppercase font-semibold">
+                        <div className="ds-eyebrow text-[9.5px] text-[#6A7282] dark:text-[#99A1AF]">
                           Submitted Timestamp
                         </div>
-                        <div className="text-xs font-medium text-[#5D6080] dark:text-[#BBBCE4]/80 mt-0.5 font-mono">
+                        <div className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5 font-mono">
                           {new Date(
                             selectedUser.surveyData.completedAt,
                           ).toLocaleString()}
@@ -511,9 +511,9 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33]/50 border border-[#dcdff2] dark:border-[#1d2c4e] space-y-2">
-                  <div className="flex items-center gap-2 text-[#06427D] dark:text-[#BBBCE4] font-bold">
-                    <Zap className="w-4 h-4 text-amber-500" />
+                <div className="p-4 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10 space-y-2">
+                  <div className="flex items-center gap-2 text-[#1A1A1A] dark:text-[#FAFAF9] font-extrabold">
+                    <Zap className="w-4 h-4 text-[#EBAB23]" />
                     <span>Selected Starting Skills & Foundations</span>
                   </div>
                   {selectedUser.surveyData.startingSkills &&
@@ -522,22 +522,22 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                       {selectedUser.surveyData.startingSkills.map((sk, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-1 rounded-lg bg-[#5420A6]/10 dark:bg-[#5420A6]/20 text-[#5420A6] dark:text-[#BBBCE4] border border-[#5420A6]/20 dark:border-[#5420A6]/30 text-xs font-semibold"
+                          className="px-3 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30 text-xs font-bold"
                         >
                           {sk}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[#5D6080] dark:text-[#BBBCE4]/60 italic">
+                    <p className="text-[#99A1AF] italic">
                       No specific starting skills selected.
                     </p>
                   )}
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33]/50 border border-[#dcdff2] dark:border-[#1d2c4e] space-y-2">
-                  <div className="flex items-center gap-2 text-[#06427D] dark:text-[#BBBCE4] font-bold">
-                    <GraduationCap className="w-4 h-4 text-[#06427D] dark:text-[#A9DAF5]" />
+                <div className="p-4 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10 space-y-2">
+                  <div className="flex items-center gap-2 text-[#1A1A1A] dark:text-[#FAFAF9] font-extrabold">
+                    <GraduationCap className="w-4 h-4 text-[#0088C5] dark:text-[#2CC8FF]" />
                     <span>Academic & Technical Subjects</span>
                   </div>
                   {selectedUser.surveyData.subjects &&
@@ -546,22 +546,22 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                       {selectedUser.surveyData.subjects.map((sub, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-1 rounded-lg bg-[#A9DAF5]/20 dark:bg-[#A9DAF5]/10 text-[#06427D] dark:text-[#A9DAF5] border border-[#A9DAF5]/40 dark:border-[#A9DAF5]/20 text-xs font-semibold"
+                          className="px-3 py-1 rounded-full bg-[#EDFEFF] dark:bg-[#2CC8FF]/15 text-[#0088C5] dark:text-[#2CC8FF] border border-[#DEFAFF] dark:border-[#2CC8FF]/30 text-xs font-bold"
                         >
                           {sub}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[#5D6080] dark:text-[#BBBCE4]/60 italic">
+                    <p className="text-[#99A1AF] italic">
                       No subjects selected.
                     </p>
                   )}
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33]/50 border border-[#dcdff2] dark:border-[#1d2c4e] space-y-2">
-                  <div className="flex items-center gap-2 text-[#06427D] dark:text-[#BBBCE4] font-bold">
-                    <Heart className="w-4 h-4 text-rose-500" />
+                <div className="p-4 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10 space-y-2">
+                  <div className="flex items-center gap-2 text-[#1A1A1A] dark:text-[#FAFAF9] font-extrabold">
+                    <Heart className="w-4 h-4 text-[#ED6295]" />
                     <span>Hobbies & Creative Passions</span>
                   </div>
                   {selectedUser.surveyData.hobbies &&
@@ -570,30 +570,30 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                       {selectedUser.surveyData.hobbies.map((hb, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-1 rounded-lg bg-[#BBBCE4]/25 dark:bg-[#BBBCE4]/10 text-[#5420A6] dark:text-[#BBBCE4] border border-[#BBBCE4]/40 dark:border-[#BBBCE4]/20 text-xs font-semibold"
+                          className="px-3 py-1 rounded-full bg-[#FFEBF5] dark:bg-[#ED6295]/15 text-[#D03075] dark:text-[#FFBAE0] border border-[#ED6295]/25 text-xs font-bold"
                         >
                           {hb}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[#5D6080] dark:text-[#BBBCE4]/60 italic">No hobbies selected.</p>
+                    <p className="text-[#99A1AF] italic">No hobbies selected.</p>
                   )}
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#080c18] text-[#e6e9f7] border border-[#1d2c4e] space-y-2">
+                <div className="p-4 rounded-2xl bg-[#1A1A1A] text-[#FAFAF9] border border-black/15 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] text-[#BBBCE4]/70 flex items-center gap-1.5">
-                      <Code2 className="w-3.5 h-3.5 text-[#A9DAF5]" />
+                    <span className="font-mono text-[11px] text-[#99A1AF] flex items-center gap-1.5">
+                      <Code2 className="w-3.5 h-3.5 text-[#F46653]" />
                       <span>Raw Database Payload (`profiles.survey_data`)</span>
                     </span>
                     <button
                       onClick={() => handleCopyJson(selectedUser.surveyData)}
-                      className="px-2 py-1 rounded bg-[#141d33] hover:bg-[#1d2c4e] text-[10px] font-mono text-[#BBBCE4] flex items-center gap-1 transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-full bg-[#2D2D2D] hover:bg-[#3A3A3A] text-[10px] font-mono text-[#FAFAF9] flex items-center gap-1 transition-colors cursor-pointer"
                     >
                       {copiedJson ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-[#00B875]" />
                           <span>Copied</span>
                         </>
                       ) : (
@@ -604,18 +604,18 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                       )}
                     </button>
                   </div>
-                  <pre className="p-3 rounded-lg bg-black/50 font-mono text-[10.5px] text-[#A9DAF5] overflow-x-auto max-h-48 leading-relaxed">
+                  <pre className="p-3 rounded-xl bg-black/50 font-mono text-[10.5px] text-[#2CC8FF] overflow-x-auto max-h-48 leading-relaxed">
                     {JSON.stringify(selectedUser.surveyData, null, 2)}
                   </pre>
                 </div>
               </div>
             ) : (
               <div className="py-12 text-center space-y-2">
-                <Clock className="w-8 h-8 text-amber-500 mx-auto" />
-                <h4 className="font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                <Clock className="w-8 h-8 text-[#EBAB23] mx-auto" />
+                <h4 className="font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Survey Not Completed Yet
                 </h4>
-                <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/70 max-w-sm mx-auto">
+                <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] max-w-sm mx-auto">
                   This user has logged in but has not completed the 5-step
                   intake survey. Their account is currently operating in preview
                   mode.

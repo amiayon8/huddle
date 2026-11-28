@@ -58,90 +58,91 @@ export default function LoginPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#f6f7fc] dark:bg-[#080c18] flex items-center justify-center">
-        <div className="w-5 h-5 border-2 border-[#5420A6] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center">
+        <div className="w-6 h-6 border-[3px] border-[#F46653] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f7fc] dark:bg-[#080c18] flex items-center justify-center p-4 selection:bg-[#5420A6] selection:text-white dark:selection:text-[#BBBCE4]">
-      <div className="w-full max-w-md bg-white dark:bg-[#0e1526] border border-[#dcdff2]/80 dark:border-[#1d2c4e]/80 rounded-2xl shadow-sm p-7 sm:p-9 space-y-6 animate-in fade-in duration-150">
-        <div className="flex items-center gap-3">
+    <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center p-4 sm:p-6 selection:bg-[#F46653] selection:text-white">
+      <div className="w-full max-w-md bg-white dark:bg-[#1A1A1A] border-[2px] border-black/10 dark:border-white/10 rounded-[32px] shadow-soft-lg p-7 sm:p-9 space-y-6 animate-in fade-in duration-150">
+        <div className="flex items-center gap-3.5">
           <img
             src="/logo.svg"
             alt="Huddle"
-            className="w-8 h-8 rounded-lg object-contain shrink-0"
+            className="w-10 h-10 rounded-2xl object-contain shrink-0"
           />
           <div>
-            <h1 className="text-lg font-bold tracking-tight text-[#06427D] dark:text-[#BBBCE4]">
-              Welcome back
+            <span className="ds-eyebrow text-[#F46653] block mb-0.5">Huddle Workspace</span>
+            <h1 className="text-2xl font-black tracking-tighter leading-none text-[#1A1A1A] dark:text-[#FAFAF9]">
+              Welcome <span className="font-serif italic text-[#F46653] font-bold">back</span>
             </h1>
-            <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4]">
+            <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-1">
               Sign in to continue where you left off.
             </p>
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#A9DAF5]/15 dark:bg-[#06427D]/20 border border-[#A9DAF5]/40 dark:border-[#1d2c4e] flex items-center gap-3">
-          <div className="shrink-0 w-8 h-8 rounded-lg bg-white dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] p-1 flex items-center justify-center">
+        <div className="p-4 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 flex items-center gap-3.5">
+          <div className="shrink-0 w-9 h-9 rounded-xl bg-white dark:bg-[#222222] border border-black/10 dark:border-white/10 p-1.5 flex items-center justify-center shadow-xs">
             <img
               src="/mascot_idle.svg"
               alt="Spark"
               className="w-full h-full object-contain"
             />
           </div>
-          <p className="text-xs text-[#06427D] dark:text-[#BBBCE4] leading-relaxed">
+          <p className="text-xs font-medium text-[#1A1A1A] dark:text-[#FAFAF9] leading-relaxed">
             A focused 20 minutes today keeps your momentum going and deepens what you learned yesterday.
           </p>
         </div>
 
         {errorMsg && (
-          <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 text-xs text-rose-800 dark:text-rose-300 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+          <div className="p-3.5 rounded-2xl bg-[#FFF5F8] dark:bg-[#ED6295]/15 border-2 border-[#ED6295]/30 text-xs font-semibold text-[#AB0056] dark:text-[#FFBAE0] flex items-center gap-2.5">
+            <AlertCircle className="w-4 h-4 text-[#ED6295] shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#06427D] dark:text-[#BBBCE4]">
+            <label className="text-xs font-bold tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
               Email address
             </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-2.5 w-4 h-4 text-[#5D6080]/60 dark:text-[#9aa0c4]/60" />
+              <Mail className="absolute left-3.5 top-3 w-4 h-4 text-[#6A7282] dark:text-[#99A1AF]" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex@example.com"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-white dark:bg-[#141d33] text-xs text-[#06427D] dark:text-[#e6e9f7] placeholder-[#8488ab] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                className="ds-input w-full pl-10 pr-4 py-2.5 text-sm font-medium placeholder-[#99A1AF]"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-medium text-[#06427D] dark:text-[#BBBCE4]">
+              <label className="text-xs font-bold tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                 Password
               </label>
               <Link
                 href="/auth/forgot-password"
-                className="text-xs text-[#5420A6] dark:text-[#A9DAF5] hover:underline"
+                className="text-xs font-bold text-[#F46653] hover:text-[#D73525] hover:underline"
               >
                 Forgot password?
               </Link>
             </div>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-2.5 w-4 h-4 text-[#5D6080]/60 dark:text-[#9aa0c4]/60" />
+              <Lock className="absolute left-3.5 top-3 w-4 h-4 text-[#6A7282] dark:text-[#99A1AF]" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-white dark:bg-[#141d33] text-xs text-[#06427D] dark:text-[#e6e9f7] placeholder-[#8488ab] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                className="ds-input w-full pl-10 pr-4 py-2.5 text-sm font-medium placeholder-[#99A1AF]"
               />
             </div>
           </div>
@@ -149,22 +150,23 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-[#5420A6] hover:bg-[#45188d] disabled:opacity-50 text-white dark:text-[#e6e9f7] font-medium text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+            className="duo-button-primary relative overflow-hidden group w-full py-3 px-6 disabled:opacity-50 text-sm flex items-center justify-center gap-2 cursor-pointer"
           >
+            <div className="absolute top-0 -inset-full h-full w-1/2 z-0 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-shine" />
             {loading ? (
-              <div className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+              <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin relative z-10" />
             ) : (
-              <>
+              <span className="relative z-10 flex items-center gap-2">
                 <span>Sign in</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </>
+                <ArrowRight className="w-4 h-4" />
+              </span>
             )}
           </button>
         </form>
 
         <div className="relative flex items-center justify-center py-1">
-          <div className="border-t border-[#dcdff2] dark:border-[#1d2c4e] w-full" />
-          <span className="bg-white dark:bg-[#0e1526] px-3 text-xs text-[#5D6080] dark:text-[#9aa0c4] absolute">
+          <div className="border-t-2 border-black/8 dark:border-white/10 w-full" />
+          <span className="bg-white dark:bg-[#1A1A1A] px-3 text-xs font-bold uppercase tracking-widest text-[#6A7282] dark:text-[#99A1AF] absolute">
             or
           </span>
         </div>
@@ -173,16 +175,16 @@ export default function LoginPage() {
           type="button"
           onClick={handleDemoSignIn}
           disabled={loading}
-          className="w-full py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] hover:bg-[#f1f3fa] dark:hover:bg-[#151e36] text-[#06427D] dark:text-[#BBBCE4] font-medium text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="duo-button-secondary w-full py-2.5 px-5 text-sm flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>Continue with demo account</span>
         </button>
 
-        <div className="text-center text-xs text-[#5D6080] dark:text-[#9aa0c4] pt-1">
+        <div className="text-center text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] pt-1">
           Do not have an account?{" "}
           <Link
             href="/auth/signup"
-            className="text-[#5420A6] dark:text-[#A9DAF5] font-medium hover:underline"
+            className="text-[#F46653] hover:text-[#D73525] font-bold hover:underline"
           >
             Create an account
           </Link>

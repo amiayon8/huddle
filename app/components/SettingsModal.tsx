@@ -87,16 +87,16 @@ export const SettingsModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row max-h-[85vh]">
-        <div className="w-full md:w-48 p-4 border-b md:border-b-0 md:border-r border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc]/80 dark:bg-[#141d33]/50 space-y-1 shrink-0">
-          <div className="flex items-center justify-between pb-3">
-            <span className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
+      <div className="w-full max-w-xl bg-white dark:bg-[#1A1A1A] border-[3px] border-black/15 dark:border-white/15 rounded-[28px] shadow-soft-lg overflow-hidden flex flex-col md:flex-row max-h-[85vh]">
+        <div className="w-full md:w-52 p-4 border-b-2 md:border-b-0 md:border-r-2 border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] space-y-1.5 shrink-0">
+          <div className="flex items-center justify-between pb-3 px-2">
+            <span className="ds-eyebrow text-[#1A1A1A] dark:text-[#FAFAF9]">
               Settings
             </span>
             <button
               onClick={() => setSettingsOpen(false)}
-              className="md:hidden p-1 rounded-lg text-[#5D6080] hover:text-[#06427D] dark:hover:text-[#BBBCE4]"
+              className="md:hidden p-1.5 rounded-full text-[#6A7282] hover:text-[#1A1A1A] dark:hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -104,10 +104,10 @@ export const SettingsModal: React.FC = () => {
 
           <button
             onClick={() => setActiveTab("account")}
-            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-left transition-colors cursor-pointer ${
+            className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold text-left transition-colors cursor-pointer ${
               activeTab === "account"
-                ? "bg-[#FFFFFF] dark:bg-[#1d2c4e] text-[#5420A6] dark:text-[#A9DAF5] shadow-xs font-bold"
-                : "text-[#5D6080] dark:text-[#BBBCE4] hover:bg-[#BBBCE4]/10 dark:hover:bg-[#1d2c4e]/50 hover:text-[#06427D]"
+                ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                : "text-[#4A5565] dark:text-[#D1D5DC] hover:bg-[#F2F0E9] dark:hover:bg-[#2D2D2D]"
             }`}
           >
             <UserIcon className="w-3.5 h-3.5" />
@@ -116,10 +116,10 @@ export const SettingsModal: React.FC = () => {
 
           <button
             onClick={() => setActiveTab("appearance")}
-            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-left transition-colors cursor-pointer ${
+            className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold text-left transition-colors cursor-pointer ${
               activeTab === "appearance"
-                ? "bg-[#FFFFFF] dark:bg-[#1d2c4e] text-[#5420A6] dark:text-[#A9DAF5] shadow-xs font-bold"
-                : "text-[#5D6080] dark:text-[#BBBCE4] hover:bg-[#BBBCE4]/10 dark:hover:bg-[#1d2c4e]/50 hover:text-[#06427D]"
+                ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                : "text-[#4A5565] dark:text-[#D1D5DC] hover:bg-[#F2F0E9] dark:hover:bg-[#2D2D2D]"
             }`}
           >
             <Sun className="w-3.5 h-3.5" />
@@ -128,10 +128,10 @@ export const SettingsModal: React.FC = () => {
 
           <button
             onClick={() => setActiveTab("assistant")}
-            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-left transition-colors cursor-pointer ${
+            className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold text-left transition-colors cursor-pointer ${
               activeTab === "assistant"
-                ? "bg-[#FFFFFF] dark:bg-[#1d2c4e] text-[#5420A6] dark:text-[#A9DAF5] shadow-xs font-bold"
-                : "text-[#5D6080] dark:text-[#BBBCE4] hover:bg-[#BBBCE4]/10 dark:hover:bg-[#1d2c4e]/50 hover:text-[#06427D]"
+                ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                : "text-[#4A5565] dark:text-[#D1D5DC] hover:bg-[#F2F0E9] dark:hover:bg-[#2D2D2D]"
             }`}
           >
             <Bot className="w-3.5 h-3.5" />
@@ -141,10 +141,10 @@ export const SettingsModal: React.FC = () => {
           {isDemo && (
             <button
               onClick={() => setActiveTab("demo")}
-              className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-left transition-colors cursor-pointer ${
+              className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold text-left transition-colors cursor-pointer ${
                 activeTab === "demo"
-                  ? "bg-[#FFFFFF] dark:bg-[#1d2c4e] text-[#5420A6] dark:text-[#A9DAF5] shadow-xs font-bold"
-                  : "text-[#5D6080] dark:text-[#BBBCE4] hover:bg-[#BBBCE4]/10 dark:hover:bg-[#1d2c4e]/50 hover:text-[#06427D]"
+                  ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                  : "text-[#4A5565] dark:text-[#D1D5DC] hover:bg-[#F2F0E9] dark:hover:bg-[#2D2D2D]"
               }`}
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -152,10 +152,10 @@ export const SettingsModal: React.FC = () => {
             </button>
           )}
 
-          <div className="pt-2 border-t border-[#dcdff2] dark:border-[#1d2c4e]">
+          <div className="pt-2 border-t-2 border-black/8 dark:border-white/10">
             <button
               onClick={handleSignOut}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 text-left transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-bold text-[#D73525] dark:text-[#FFBAAB] hover:bg-[#FFF6F2] dark:hover:bg-[#F46653]/15 text-left transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign out</span>
@@ -164,8 +164,8 @@ export const SettingsModal: React.FC = () => {
         </div>
 
         <div className="flex-1 p-6 overflow-y-auto">
-          <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#dcdff2] dark:border-[#1d2c4e]">
-            <h3 className="text-sm font-bold text-[#06427D] dark:text-[#e6e9f7]">
+          <div className="flex items-center justify-between pb-4 mb-4 border-b-2 border-black/8 dark:border-white/10">
+            <h3 className="text-base font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
               {activeTab === "account" && "Profile and learning goals"}
               {activeTab === "appearance" && "Appearance and theme"}
               {activeTab === "assistant" && "Spark - AI Companion preferences"}
@@ -173,7 +173,7 @@ export const SettingsModal: React.FC = () => {
             </h3>
             <button
               onClick={() => setSettingsOpen(false)}
-              className="hidden md:block p-1 rounded-lg text-[#5D6080] hover:text-[#06427D] dark:hover:text-[#BBBCE4] cursor-pointer"
+              className="hidden md:block p-1.5 rounded-full text-[#6A7282] hover:text-[#1A1A1A] hover:bg-[#F2F0E9] dark:hover:text-white dark:hover:bg-[#2D2D2D] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -182,19 +182,19 @@ export const SettingsModal: React.FC = () => {
           {activeTab === "account" && (
             <form onSubmit={handleSave} className="space-y-4 text-xs">
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#06427D] dark:text-[#BBBCE4]">
+                <label className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Full name
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#141d33] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-2 focus:ring-[#5420A6]/30 focus:border-[#5420A6]"
+                  className="ds-input w-full px-3.5 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#06427D] dark:text-[#BBBCE4]">
+                <label className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Short bio
                 </label>
                 <textarea
@@ -202,12 +202,12 @@ export const SettingsModal: React.FC = () => {
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="Share a brief overview of your background and what you are learning."
-                  className="w-full px-3 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#141d33] text-xs text-[#06427D] dark:text-[#e6e9f7] placeholder:text-[#5D6080]/60 focus:outline-none focus:ring-2 focus:ring-[#5420A6]/30 focus:border-[#5420A6]"
+                  className="ds-input w-full px-3.5 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder:text-[#99A1AF]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#06427D] dark:text-[#BBBCE4]">
+                <label className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Target role or milestone
                 </label>
                 <input
@@ -215,12 +215,12 @@ export const SettingsModal: React.FC = () => {
                   value={careerMilestone}
                   onChange={(e) => setCareerMilestone(e.target.value)}
                   placeholder="e.g. Senior Frontend Engineer, Architect"
-                  className="w-full px-3 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#141d33] text-xs text-[#06427D] dark:text-[#e6e9f7] placeholder:text-[#5D6080]/60 focus:outline-none focus:ring-2 focus:ring-[#5420A6]/30 focus:border-[#5420A6]"
+                  className="ds-input w-full px-3.5 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder:text-[#99A1AF]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#06427D] dark:text-[#BBBCE4]">
+                <label className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Primary focus
                 </label>
                 <input
@@ -228,20 +228,20 @@ export const SettingsModal: React.FC = () => {
                   value={primaryGoal}
                   onChange={(e) => setPrimaryGoal(e.target.value)}
                   placeholder="e.g. Build production architectures, master concurrency"
-                  className="w-full px-3 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#141d33] text-xs text-[#06427D] dark:text-[#e6e9f7] placeholder:text-[#5D6080]/60 focus:outline-none focus:ring-2 focus:ring-[#5420A6]/30 focus:border-[#5420A6]"
+                  className="ds-input w-full px-3.5 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder:text-[#99A1AF]"
                 />
               </div>
 
               <div className="pt-2 flex items-center justify-end gap-3">
                 {saved && (
-                  <span className="text-emerald-600 dark:text-emerald-400 text-xs font-medium flex items-center gap-1">
+                  <span className="text-[#007438] dark:text-[#6EE7B7] text-xs font-bold flex items-center gap-1">
                     <Check className="w-3.5 h-3.5" />
                     <span>Saved</span>
                   </span>
                 )}
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-[#5420A6] hover:bg-[#45188d] text-[#FFFFFF] text-xs font-bold transition-colors cursor-pointer shadow-sm shadow-[#5420A6]/20"
+                  className="duo-button-primary px-5 py-2 text-xs font-extrabold cursor-pointer"
                 >
                   Save changes
                 </button>
@@ -251,44 +251,44 @@ export const SettingsModal: React.FC = () => {
 
           {activeTab === "appearance" && (
             <div className="space-y-4 text-xs">
-              <p className="text-[#5D6080] dark:text-[#BBBCE4]">
+              <p className="font-medium text-[#6A7282] dark:text-[#99A1AF]">
                 Choose the interface theme that is easiest on your eyes.
               </p>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   onClick={() => setTheme("light")}
-                  className={`p-4 rounded-xl border text-left flex flex-col gap-2 transition-colors cursor-pointer ${
+                  className={`p-4 rounded-2xl border-2 text-left flex flex-col gap-2 transition-colors cursor-pointer ${
                     theme === "light"
-                      ? "border-[#5420A6] bg-[#BBBCE4]/15 dark:bg-[#141d33]"
-                      : "border-[#dcdff2] dark:border-[#1d2c4e] hover:border-[#5420A6]"
+                      ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15"
+                      : "border-black/10 dark:border-white/10 hover:border-[#F46653]"
                   }`}
                 >
-                  <Sun className="w-5 h-5 text-amber-500" />
+                  <Sun className="w-5 h-5 text-[#EBAB23]" />
                   <div>
-                    <span className="font-bold block text-[#06427D] dark:text-[#e6e9f7]">
+                    <span className="font-black block text-[#1A1A1A] dark:text-[#FAFAF9]">
                       Light
                     </span>
-                    <span className="text-[11px] text-[#5D6080] dark:text-[#BBBCE4]">
-                      Clean white surfaces with high contrast
+                    <span className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF]">
+                      Clean warm paper surfaces with high contrast
                     </span>
                   </div>
                 </button>
 
                 <button
                   onClick={() => setTheme("dark")}
-                  className={`p-4 rounded-xl border text-left flex flex-col gap-2 transition-colors cursor-pointer ${
+                  className={`p-4 rounded-2xl border-2 text-left flex flex-col gap-2 transition-colors cursor-pointer ${
                     theme === "dark"
-                      ? "border-[#5420A6] bg-[#BBBCE4]/15 dark:bg-[#141d33]"
-                      : "border-[#dcdff2] dark:border-[#1d2c4e] hover:border-[#5420A6]"
+                      ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15"
+                      : "border-black/10 dark:border-white/10 hover:border-[#F46653]"
                   }`}
                 >
-                  <Moon className="w-5 h-5 text-[#A9DAF5]" />
+                  <Moon className="w-5 h-5 text-[#F46653]" />
                   <div>
-                    <span className="font-bold block text-[#06427D] dark:text-[#e6e9f7]">
+                    <span className="font-black block text-[#1A1A1A] dark:text-[#FAFAF9]">
                       Dark
                     </span>
-                    <span className="text-[11px] text-[#5D6080] dark:text-[#BBBCE4]">
-                      Calm, reduced brightness for night sessions
+                    <span className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF]">
+                      Calm charcoal surfaces for night sessions
                     </span>
                   </div>
                 </button>
@@ -298,12 +298,12 @@ export const SettingsModal: React.FC = () => {
 
           {activeTab === "assistant" && (
             <div className="space-y-4 text-xs">
-              <div className="flex items-center justify-between p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e]">
+              <div className="flex items-center justify-between p-4 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-black/8 dark:border-white/10">
                 <div>
-                  <span className="font-bold block text-[#06427D] dark:text-[#e6e9f7]">
+                  <span className="font-extrabold block text-[#1A1A1A] dark:text-[#FAFAF9]">
                     Floating Spark companion button
                   </span>
-                  <p className="text-[#5D6080] dark:text-[#BBBCE4] text-[11px] mt-0.5">
+                  <p className="text-[#6A7282] dark:text-[#99A1AF] text-[11px] mt-0.5 font-medium">
                     Show the floating Spark companion button in the bottom right
                     corner for quick access.
                   </p>
@@ -313,12 +313,12 @@ export const SettingsModal: React.FC = () => {
                   onClick={toggleSparkDismissal}
                   className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${
                     !isSparkDismissed
-                      ? "bg-[#5420A6]"
-                      : "bg-[#dcdff2] dark:bg-[#1d2c4e]"
+                      ? "bg-[#F46653]"
+                      : "bg-[#D1D5DC] dark:bg-[#2D2D2D]"
                   }`}
                 >
                   <span
-                    className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-[#FFFFFF] dark:bg-[#e6e9f7] transition-transform ${
+                    className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${
                       !isSparkDismissed ? "translate-x-5" : ""
                     }`}
                   />
@@ -329,7 +329,7 @@ export const SettingsModal: React.FC = () => {
 
           {activeTab === "demo" && isDemo && (
             <div className="space-y-4 text-xs">
-              <p className="text-[#5D6080] dark:text-[#BBBCE4] leading-relaxed">
+              <p className="font-medium text-[#6A7282] dark:text-[#99A1AF] leading-relaxed">
                 You are currently exploring a demo account. You can reset your
                 practice history, sample deliverables, and progress back to
                 their initial state at any time.
@@ -340,7 +340,7 @@ export const SettingsModal: React.FC = () => {
                   setSettingsOpen(false);
                   setResetDemoModalOpen(true);
                 }}
-                className="px-4 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] hover:bg-[#f6f7fc] dark:hover:bg-[#141d33] text-[#06427D] dark:text-[#e6e9f7] font-semibold transition-colors cursor-pointer"
+                className="duo-button-secondary px-5 py-2.5 font-extrabold cursor-pointer"
               >
                 Reset demo workspace
               </button>

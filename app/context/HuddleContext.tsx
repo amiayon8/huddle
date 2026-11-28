@@ -459,7 +459,7 @@ export const HuddleProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("dashboard");
-  const [theme, setThemeState] = useState<"dark" | "light">("dark");
+  const [theme, setThemeState] = useState<"dark" | "light">("light");
 
   // Focus Timer state (persisted to Supabase)
   const [secondsFocusedToday, setSecondsFocusedToday] = useState(1080);

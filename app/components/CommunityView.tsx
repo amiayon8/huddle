@@ -129,28 +129,28 @@ export const CommunityView: React.FC = () => {
     switch (category) {
       case "question":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EDFEFF] dark:bg-[#2CC8FF]/15 text-[#0088C5] dark:text-[#2CC8FF] border border-[#DEFAFF] dark:border-[#2CC8FF]/25">
             <HelpCircle className="w-3 h-3" />
             <span>Question</span>
           </span>
         );
       case "idea":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFFAE9] dark:bg-[#EBAB23]/15 text-[#AA6B00] dark:text-[#FEC96B] border border-[#FFE2A9] dark:border-[#EBAB23]/30">
             <Lightbulb className="w-3 h-3" />
             <span>Proposal</span>
           </span>
         );
       case "showcase":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ECFFF5] dark:bg-[#00B875]/15 text-[#007438] dark:text-[#6EE7B7] border border-[#00B875]/25">
             <Sparkles className="w-3 h-3" />
             <span>Showcase</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#5420A6]/10 text-[#5420A6] dark:text-[#A9DAF5] border border-[#5420A6]/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
             <MessageSquare className="w-3 h-3" />
             <span>Discussion</span>
           </span>
@@ -160,34 +160,36 @@ export const CommunityView: React.FC = () => {
 
   return (
     <div className="space-y-8 pb-12 animate-in fade-in duration-150">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-black/8 dark:border-white/10 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#5420A6] dark:text-[#A9DAF5]">
-            <Globe className="w-4 h-4" />
+          <div className="flex items-center gap-2 ds-eyebrow text-[#F46653]">
+            <Globe className="w-3.5 h-3.5" />
             <span>Open Forum & Topic Communities</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#06427D] dark:text-[#e6e9f7] mt-0.5">
-            Communities
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] mt-1 leading-none">
+            <span className="font-serif italic text-[#F46653] font-bold">
+              Communities
+            </span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#5D6080] dark:text-[#BBBCE4]/80 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] mt-2 max-w-2xl leading-relaxed">
             Join topic-focused engineering communities, ask architectural
             questions, debate trade-offs, and share real-world implementation
             ideas.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => setActiveTab("squad")}
-            className="duo-button-secondary px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
+            className="duo-button-secondary px-4 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
           >
-            <Users className="w-3.5 h-3.5 text-[#5420A6] dark:text-[#A9DAF5]" />
+            <Users className="w-3.5 h-3.5 text-[#F46653]" />
             <span>View Micro Squad</span>
           </button>
 
           <button
             onClick={() => setIsComposerOpen(true)}
-            className="duo-button-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm"
+            className="duo-button-primary px-5 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Discussion</span>
@@ -195,12 +197,12 @@ export const CommunityView: React.FC = () => {
         </div>
       </div>
 
-      <div className="rounded-3xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-5 sm:p-6 shadow-sm space-y-4">
+      <div className="rounded-[32px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] p-6 sm:p-7 shadow-soft space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#5D6080] dark:text-[#BBBCE4]/70">
+          <h2 className="ds-eyebrow text-[#6A7282] dark:text-[#99A1AF]">
             Explore Communities ({communities.length})
           </h2>
-          <span className="text-[11px] font-medium text-[#5420A6] dark:text-[#A9DAF5]">
+          <span className="text-xs font-extrabold text-[#F46653]">
             You are a member of {joinedCommunities.length} communities
           </span>
         </div>
@@ -217,15 +219,15 @@ export const CommunityView: React.FC = () => {
                     isSelected ? "all" : community.id,
                   )
                 }
-                className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
+                className={`p-5 rounded-[24px] border-2 transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
                   isSelected
-                    ? "border-[#5420A6] bg-[#BBBCE4]/20 dark:bg-[#141d33] shadow-xs"
-                    : "border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18]/50 hover:border-[#5420A6] dark:hover:border-[#A9DAF5]"
+                    ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15 shadow-xs"
+                    : "border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] hover:border-[#F46653]/60"
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#BBBCE4]/30 dark:bg-[#141d33] text-[#06427D] dark:text-[#BBBCE4]">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white dark:bg-[#1A1A1A] text-[#4A5565] dark:text-[#D1D5DC] border border-black/8 dark:border-white/10">
                       {community.category}
                     </span>
 
@@ -238,28 +240,28 @@ export const CommunityView: React.FC = () => {
                           joinCommunity(community.id);
                         }
                       }}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-full text-[11px] font-extrabold transition-colors cursor-pointer ${
                         community.isJoined
-                          ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
-                          : "bg-[#5420A6] hover:bg-[#45188d] text-[#FFFFFF] shadow-xs"
+                          ? "bg-[#ECFFF5] dark:bg-[#00B875]/15 text-[#007438] dark:text-[#6EE7B7] border border-[#00B875]/25"
+                          : "bg-[#F46653] hover:bg-[#D73525] text-white shadow-xs"
                       }`}
                     >
                       {community.isJoined ? "Joined" : "Join"}
                     </button>
                   </div>
 
-                  <h3 className="font-bold text-xs sm:text-sm text-[#06427D] dark:text-[#e6e9f7] leading-snug mt-2">
+                  <h3 className="font-black text-sm text-[#1A1A1A] dark:text-[#FAFAF9] leading-snug mt-2.5">
                     {community.name}
                   </h3>
 
-                  <p className="text-[11px] text-[#5D6080] dark:text-[#BBBCE4]/75 mt-1 line-clamp-2 leading-relaxed">
+                  <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-1 line-clamp-2 leading-relaxed">
                     {community.description}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-[#dcdff2]/60 dark:border-[#1d2c4e] flex items-center justify-between text-[11px] text-[#5D6080] dark:text-[#BBBCE4]/60">
+                <div className="pt-2.5 border-t border-black/8 dark:border-white/10 flex items-center justify-between text-[11px] font-semibold text-[#6A7282] dark:text-[#99A1AF]">
                   <span className="flex items-center gap-1">
-                    <Users className="w-3 h-3 text-[#5D6080] dark:text-[#BBBCE4]/60" />
+                    <Users className="w-3 h-3" />
                     <span>{community.memberCount} members</span>
                   </span>
                   <span className="font-mono text-[10px]">
@@ -274,13 +276,13 @@ export const CommunityView: React.FC = () => {
 
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <button
               onClick={() => setSelectedCommunityId("all")}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-colors cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full font-extrabold transition-colors cursor-pointer border-2 ${
                 selectedCommunityId === "all"
-                  ? "bg-[#5420A6] text-[#FFFFFF] shadow-xs"
-                  : "bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] text-[#5D6080] dark:text-[#BBBCE4]/80 hover:text-[#06427D] dark:hover:text-[#BBBCE4]"
+                  ? "bg-[#1A1A1A] dark:bg-[#F46653] border-[#1A1A1A] dark:border-[#F46653] text-white"
+                  : "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#4A5565] dark:text-[#D1D5DC] hover:border-black/25"
               }`}
             >
               All Topics
@@ -288,25 +290,25 @@ export const CommunityView: React.FC = () => {
 
             <button
               onClick={() => setSelectedCommunityId("joined")}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-colors cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full font-extrabold transition-colors cursor-pointer border-2 ${
                 selectedCommunityId === "joined"
-                  ? "bg-[#5420A6] text-[#FFFFFF] shadow-xs"
-                  : "bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] text-[#5D6080] dark:text-[#BBBCE4]/80 hover:text-[#06427D] dark:hover:text-[#BBBCE4]"
+                  ? "bg-[#1A1A1A] dark:bg-[#F46653] border-[#1A1A1A] dark:border-[#F46653] text-white"
+                  : "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#4A5565] dark:text-[#D1D5DC] hover:border-black/25"
               }`}
             >
               My Communities ({joinedCommunities.length})
             </button>
 
-            <div className="h-4 w-px bg-[#dcdff2] dark:bg-[#1d2c4e] mx-1 hidden sm:block" />
+            <div className="h-4 w-px bg-black/10 dark:bg-white/15 mx-1 hidden sm:block" />
 
             {["all", "discussion", "question", "idea", "showcase"].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium capitalize transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-bold capitalize transition-colors cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-[#BBBCE4]/30 dark:bg-[#141d33] text-[#06427D] dark:text-[#e6e9f7] font-bold"
-                    : "text-[#5D6080] hover:text-[#06427D] dark:text-[#BBBCE4]/70 dark:hover:text-[#BBBCE4]"
+                    ? "bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30 font-extrabold"
+                    : "text-[#6A7282] hover:text-[#1A1A1A] dark:text-[#99A1AF] dark:hover:text-white"
                 }`}
               >
                 {cat === "all" ? "All types" : cat}
@@ -315,30 +317,30 @@ export const CommunityView: React.FC = () => {
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-3.5 h-3.5 text-[#5D6080] dark:text-[#BBBCE4]/60 absolute left-3 top-3" />
+            <Search className="w-3.5 h-3.5 text-[#6A7282] dark:text-[#99A1AF] absolute left-3.5 top-3" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search discussions & questions..."
-              className="w-full pl-8 pr-3.5 py-1.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] text-xs text-[#06427D] dark:text-[#e6e9f7] placeholder:text-[#5D6080]/60 focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+              className="w-full pl-9 pr-4 py-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-xs font-medium text-[#1A1A1A] dark:text-[#FAFAF9] placeholder:text-[#99A1AF] focus:outline-none focus:border-[#F46653]"
             />
           </div>
         </div>
 
         {filteredPosts.length === 0 ? (
-          <div className="p-12 text-center rounded-3xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] space-y-3">
-            <MessageSquare className="w-8 h-8 text-[#5D6080] dark:text-[#BBBCE4]/60 mx-auto" />
-            <h3 className="text-sm font-bold text-[#06427D] dark:text-[#e6e9f7]">
+          <div className="p-12 text-center rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft space-y-3">
+            <MessageSquare className="w-8 h-8 text-[#F46653] mx-auto" />
+            <h3 className="text-base font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
               No discussions found
             </h3>
-            <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/75 max-w-sm mx-auto">
+            <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] max-w-sm mx-auto">
               Be the first to post a question or architectural idea to this
               community.
             </p>
             <button
               onClick={() => setIsComposerOpen(true)}
-              className="duo-button-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5"
+              className="duo-button-primary px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Start Discussion</span>
@@ -353,30 +355,30 @@ export const CommunityView: React.FC = () => {
               return (
                 <div
                   key={post.id}
-                  className="rounded-3xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-5 sm:p-6 shadow-xs transition-colors space-y-4"
+                  className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] p-6 shadow-soft transition-all space-y-4 hover:border-black/20 dark:hover:border-white/25"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <img
                         src={post.authorAvatar}
                         alt={post.authorName}
-                        className="w-10 h-10 rounded-2xl object-cover ring-1 ring-[#dcdff2] dark:ring-[#1d2c4e]"
+                        className="w-10 h-10 rounded-full object-cover ring-2 ring-black/10 dark:ring-white/10"
                       />
                       <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-xs text-[#06427D] dark:text-[#e6e9f7]">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-extrabold text-xs text-[#1A1A1A] dark:text-[#FAFAF9]">
                             {post.authorName}
                           </span>
-                          <span className="text-[11px] text-[#5D6080] dark:text-[#BBBCE4]/70 font-medium">
+                          <span className="text-[11px] text-[#6A7282] dark:text-[#99A1AF] font-medium">
                             {post.authorHandle}
                           </span>
                           {post.authorRole && (
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#BBBCE4]/20 dark:bg-[#141d33] text-[#5420A6] dark:text-[#A9DAF5] font-semibold">
+                            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#1A1A1A] dark:text-[#FAFAF9] font-extrabold">
                               {post.authorRole}
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 text-[11px] text-[#5D6080] dark:text-[#BBBCE4]/60 mt-0.5">
+                        <div className="flex items-center gap-2 text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5">
                           <span>{post.communityName || post.skillTitle}</span>
                           <span>•</span>
                           <span>{post.createdAt}</span>
@@ -390,10 +392,10 @@ export const CommunityView: React.FC = () => {
                   </div>
 
                   <div>
-                    <h3 className="text-base font-bold text-[#06427D] dark:text-[#e6e9f7] leading-snug">
+                    <h3 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] leading-snug">
                       {post.title}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-[#5D6080] dark:text-[#BBBCE4] mt-2 leading-relaxed whitespace-pre-line">
+                    <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] mt-2 leading-relaxed whitespace-pre-line">
                       {post.content}
                     </p>
                   </div>
@@ -403,7 +405,7 @@ export const CommunityView: React.FC = () => {
                       {post.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-[#f6f7fc] dark:bg-[#141d33] text-[#06427D] dark:text-[#BBBCE4] border border-[#dcdff2] dark:border-[#1d2c4e]"
+                          className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#FAFAF9] dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC] border border-black/10 dark:border-white/10"
                         >
                           #{tag}
                         </span>
@@ -411,19 +413,19 @@ export const CommunityView: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="pt-3 border-t border-[#dcdff2]/70 dark:border-[#1d2c4e] flex items-center justify-between text-xs text-[#5D6080] dark:text-[#BBBCE4]/70">
-                    <div className="flex items-center gap-3">
+                  <div className="pt-3 border-t-2 border-black/8 dark:border-white/10 flex items-center justify-between text-xs text-[#6A7282] dark:text-[#99A1AF]">
+                    <div className="flex items-center gap-2.5">
                       <button
                         onClick={() => toggleUpvotePost(post.id)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 font-extrabold text-xs transition-colors cursor-pointer ${
                           post.userUpvoted
-                            ? "bg-[#BBBCE4]/20 dark:bg-[#141d33] border-[#5420A6] text-[#5420A6] dark:text-[#A9DAF5]"
-                            : "border-[#dcdff2] dark:border-[#1d2c4e] text-[#5D6080] dark:text-[#BBBCE4]/80 hover:bg-[#f6f7fc] dark:hover:bg-[#141d33]"
+                            ? "bg-[#FFF6F2] dark:bg-[#F46653]/15 border-[#F46653] text-[#D73525] dark:text-[#FFBAAB]"
+                            : "border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC] hover:border-[#F46653]/60"
                         }`}
                       >
                         <ThumbsUp
                           className={`w-3.5 h-3.5 ${
-                            post.userUpvoted ? "fill-[#5420A6] dark:fill-[#A9DAF5]" : ""
+                            post.userUpvoted ? "fill-[#F46653] text-[#F46653]" : ""
                           }`}
                         />
                         <span>{post.upvotes}</span>
@@ -433,7 +435,7 @@ export const CommunityView: React.FC = () => {
                         onClick={() =>
                           setExpandedPostId(isExpanded ? null : post.id)
                         }
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] text-[#5D6080] dark:text-[#BBBCE4]/80 hover:bg-[#f6f7fc] dark:hover:bg-[#141d33] font-bold text-xs transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC] hover:border-black/25 font-extrabold text-xs transition-colors cursor-pointer"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>{replies.length} replies</span>
@@ -442,11 +444,11 @@ export const CommunityView: React.FC = () => {
 
                     <button
                       onClick={() => handleCopyLink(post.id)}
-                      className="p-1.5 rounded-lg text-[#5D6080] hover:text-[#06427D] dark:hover:text-[#BBBCE4] transition-colors cursor-pointer"
+                      className="p-2 rounded-full text-[#6A7282] hover:text-[#1A1A1A] hover:bg-[#F2F0E9] dark:hover:text-white dark:hover:bg-[#2D2D2D] transition-colors cursor-pointer"
                       title="Copy link to thread"
                     >
                       {copiedPostId === post.id ? (
-                        <Check className="w-4 h-4 text-emerald-600" />
+                        <Check className="w-4 h-4 text-[#00B875]" />
                       ) : (
                         <Share2 className="w-4 h-4" />
                       )}
@@ -454,33 +456,33 @@ export const CommunityView: React.FC = () => {
                   </div>
 
                   {isExpanded && (
-                    <div className="pt-4 border-t border-[#dcdff2] dark:border-[#1d2c4e] space-y-4">
+                    <div className="pt-4 border-t-2 border-black/8 dark:border-white/10 space-y-4">
                       {replies.length > 0 && (
                         <div className="space-y-3">
                           {replies.map((reply) => (
                             <div
                               key={reply.id}
-                              className="p-3.5 rounded-2xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-1.5"
+                              className="p-3.5 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10 space-y-1.5"
                             >
                               <div className="flex items-center justify-between text-xs">
                                 <div className="flex items-center gap-2">
                                   <img
                                     src={reply.authorAvatar}
                                     alt={reply.authorName}
-                                    className="w-5 h-5 rounded-md object-cover"
+                                    className="w-5 h-5 rounded-full object-cover"
                                   />
-                                  <span className="font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                                  <span className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                                     {reply.authorName}
                                   </span>
-                                  <span className="text-[11px] text-[#5D6080] dark:text-[#BBBCE4]/60">
+                                  <span className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF]">
                                     {reply.authorHandle}
                                   </span>
                                 </div>
-                                <span className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]/60">
+                                <span className="text-[10px] font-mono text-[#6A7282] dark:text-[#99A1AF]">
                                   {reply.createdAt}
                                 </span>
                               </div>
-                              <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4] leading-relaxed pl-7">
+                              <p className="text-xs font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed pl-7">
                                 {reply.content}
                               </p>
                             </div>
@@ -502,11 +504,11 @@ export const CommunityView: React.FC = () => {
                             if (e.key === "Enter") handleSendReply(post.id);
                           }}
                           placeholder="Write a technical answer or constructive comment..."
-                          className="flex-1 px-3.5 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6] placeholder:text-[#5D6080]/60"
+                          className="ds-input flex-1 px-4 py-2 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder:text-[#99A1AF]"
                         />
                         <button
                           onClick={() => handleSendReply(post.id)}
-                          className="duo-button-primary px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0"
+                          className="duo-button-primary px-4 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shrink-0 cursor-pointer"
                         >
                           <Send className="w-3.5 h-3.5" />
                           <span>Reply</span>
@@ -523,20 +525,20 @@ export const CommunityView: React.FC = () => {
 
       {isComposerOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="relative w-full max-w-lg rounded-3xl bg-[#FFFFFF] dark:bg-[#0e1526] border-2 border-[#5420A6] shadow-2xl p-6 sm:p-8 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#dcdff2] dark:border-[#1d2c4e]">
+          <div className="relative w-full max-w-lg rounded-[32px] bg-white dark:bg-[#1A1A1A] border-[3px] border-black/15 dark:border-white/15 shadow-soft-lg p-6 sm:p-8 space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b-2 border-black/8 dark:border-white/10">
               <div>
-                <h3 className="text-base font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                <h3 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Start a Community Discussion
                 </h3>
-                <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/80">
+                <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF]">
                   Share an idea, ask a question, or discuss architectural
                   trade-offs
                 </p>
               </div>
               <button
                 onClick={() => setIsComposerOpen(false)}
-                className="p-1 rounded-lg text-[#5D6080] hover:text-[#06427D] dark:hover:text-[#BBBCE4] cursor-pointer"
+                className="p-2 rounded-full text-[#6A7282] hover:text-[#1A1A1A] hover:bg-[#F2F0E9] dark:hover:text-white dark:hover:bg-[#2D2D2D] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -544,14 +546,14 @@ export const CommunityView: React.FC = () => {
 
             <form onSubmit={handleCreatePost} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                     Target Community
                   </label>
                   <select
                     value={newPostCommunityId}
                     onChange={(e) => setNewPostCommunityId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                    className="ds-input w-full px-3.5 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-bold"
                   >
                     {communities.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -561,8 +563,8 @@ export const CommunityView: React.FC = () => {
                   </select>
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                     Category
                   </label>
                   <select
@@ -572,7 +574,7 @@ export const CommunityView: React.FC = () => {
                         e.target.value as "discussion" | "question" | "idea" | "showcase",
                       )
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                    className="ds-input w-full px-3.5 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-bold"
                   >
                     <option value="discussion">Discussion</option>
                     <option value="question">Question</option>
@@ -582,8 +584,8 @@ export const CommunityView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7]">
+              <div className="space-y-1.5">
+                <label className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Discussion Title
                 </label>
                 <input
@@ -591,12 +593,12 @@ export const CommunityView: React.FC = () => {
                   value={newPostTitle}
                   onChange={(e) => setNewPostTitle(e.target.value)}
                   placeholder="e.g. Dual-write outbox pattern vs listen/notify for CDC?"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                  className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7]">
+              <div className="space-y-1.5">
+                <label className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Content & Context
                 </label>
                 <textarea
@@ -604,12 +606,12 @@ export const CommunityView: React.FC = () => {
                   value={newPostContent}
                   onChange={(e) => setNewPostContent(e.target.value)}
                   placeholder="Provide detailed architectural background, trade-offs considered, and specific questions..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6] resize-none leading-relaxed"
+                  className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium resize-none leading-relaxed"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7]">
+              <div className="space-y-1.5">
+                <label className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Topic Tags (comma-separated)
                 </label>
                 <input
@@ -617,21 +619,21 @@ export const CommunityView: React.FC = () => {
                   value={newPostTags}
                   onChange={(e) => setNewPostTags(e.target.value)}
                   placeholder="e.g. PostgreSQL, CDC, Microservices"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6] font-mono"
+                  className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-mono"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#dcdff2] dark:border-[#1d2c4e]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t-2 border-black/8 dark:border-white/10">
                 <button
                   type="button"
                   onClick={() => setIsComposerOpen(false)}
-                  className="duo-button-secondary px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider"
+                  className="duo-button-secondary px-4 py-2 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="duo-button-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider"
+                  className="duo-button-primary px-5 py-2 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
                 >
                   Post to Community
                 </button>

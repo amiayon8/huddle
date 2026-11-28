@@ -53,13 +53,13 @@ export const FloatingMascotBadge: React.FC = () => {
       {showSpeech && (
         <div
           onClick={() => setMascotOpen(true)}
-          className="relative max-w-xs bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] rounded-2xl p-4 shadow-xl text-xs text-[#06427D] dark:text-[#BBBCE4] animate-in fade-in slide-in-from-right-2 duration-200 cursor-pointer hidden sm:block hover:border-[#5420A6] dark:hover:border-[#A9DAF5]/80 transition-all hover:scale-102"
+          className="relative max-w-xs bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 rounded-[24px] p-4 shadow-soft-lg text-xs text-[#1A1A1A] dark:text-[#FAFAF9] animate-in fade-in slide-in-from-right-2 duration-200 cursor-pointer hidden sm:block hover:border-[#F46653] dark:hover:border-[#F46653] transition-all hover:scale-102"
         >
-          <div className="flex items-center gap-1.5 font-bold text-[11px] text-[#5420A6] dark:text-[#A9DAF5] mb-1">
-            <Zap className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-1.5 font-extrabold text-[11px] uppercase tracking-wider text-[#F46653] mb-1">
+            <Zap className="w-3.5 h-3.5 fill-[#F46653]" />
             <span>Spark - Your AI Companion</span>
           </div>
-          <p className="leading-relaxed text-xs font-semibold text-[#06427D] dark:text-[#e6e9f7]">
+          <p className="leading-relaxed text-xs font-semibold text-[#364153] dark:text-[#D1D5DC]">
             {speechBubble}
           </p>
         </div>
@@ -67,7 +67,7 @@ export const FloatingMascotBadge: React.FC = () => {
 
       <button
         onClick={() => setMascotOpen(true)}
-        className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] shadow-xl hover:shadow-2xl hover:border-[#5420A6] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center p-3 relative group"
+        className="w-20 h-20 sm:w-24 sm:h-24 rounded-[26px] bg-white dark:bg-[#1A1A1A] border-2 border-b-4 border-black/12 dark:border-white/15 shadow-soft-lg hover:border-[#F46653] hover:scale-105 active:translate-y-0.5 transition-all duration-200 cursor-pointer flex items-center justify-center p-3 relative group"
         aria-label="Open Spark - Your AI Companion"
         title="Spark - Your AI Companion"
       >
@@ -76,7 +76,7 @@ export const FloatingMascotBadge: React.FC = () => {
           alt="Spark"
           className="w-full h-full object-contain transition-transform group-hover:scale-105"
         />
-        <span className="absolute top-2 right-2 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-[#FFFFFF] dark:ring-[#0e1526] animate-pulse" />
+        <span className="absolute top-2.5 right-2.5 w-3.5 h-3.5 rounded-full bg-[#00B875] ring-2 ring-white dark:ring-[#1A1A1A] animate-pulse" />
       </button>
     </aside>
   );

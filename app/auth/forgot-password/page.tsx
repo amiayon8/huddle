@@ -43,50 +43,51 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f7fc] dark:bg-[#080c18] flex items-center justify-center p-4 selection:bg-[#5420A6] selection:text-white dark:selection:text-[#BBBCE4]">
-      <div className="w-full max-w-md bg-white dark:bg-[#0e1526] border border-[#dcdff2]/80 dark:border-[#1d2c4e]/80 rounded-2xl shadow-sm p-7 sm:p-9 space-y-6 animate-in fade-in duration-150">
-        <div className="flex items-center gap-3">
+    <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center p-4 sm:p-6 selection:bg-[#F46653] selection:text-white">
+      <div className="w-full max-w-md bg-white dark:bg-[#1A1A1A] border-[2px] border-black/10 dark:border-white/10 rounded-[32px] shadow-soft-lg p-7 sm:p-9 space-y-6 animate-in fade-in duration-150">
+        <div className="flex items-center gap-3.5">
           <img
             src="/logo.svg"
             alt="Huddle"
-            className="w-8 h-8 rounded-lg object-contain shrink-0"
+            className="w-10 h-10 rounded-2xl object-contain shrink-0"
           />
           <div>
-            <h1 className="text-lg font-bold tracking-tight text-[#06427D] dark:text-[#BBBCE4]">
-              Reset your password
+            <span className="ds-eyebrow text-[#F46653] block mb-0.5">Account Recovery</span>
+            <h1 className="text-2xl font-black tracking-tighter leading-none text-[#1A1A1A] dark:text-[#FAFAF9]">
+              Reset your <span className="font-serif italic text-[#F46653] font-bold">password</span>
             </h1>
-            <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4]">
+            <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-1">
               Enter your account email to receive a recovery link.
             </p>
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#A9DAF5]/15 dark:bg-[#06427D]/20 border border-[#A9DAF5]/40 dark:border-[#1d2c4e] flex items-center gap-3">
-          <div className="shrink-0 w-8 h-8 rounded-lg bg-white dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] p-1 flex items-center justify-center">
+        <div className="p-4 rounded-2xl bg-[#EDFEFF] dark:bg-[#2CC8FF]/12 border-2 border-[#DEFAFF] dark:border-[#2CC8FF]/25 flex items-center gap-3.5">
+          <div className="shrink-0 w-9 h-9 rounded-xl bg-white dark:bg-[#222222] border border-black/10 dark:border-white/10 p-1.5 flex items-center justify-center shadow-xs">
             <img
               src="/mascot_thinking.svg"
               alt="Spark"
               className="w-full h-full object-contain"
             />
           </div>
-          <p className="text-xs text-[#06427D] dark:text-[#BBBCE4] leading-relaxed">
+          <p className="text-xs font-medium text-[#0088C5] dark:text-[#DEFAFF] leading-relaxed">
             Enter the email address registered with your account and we will send you instructions to reset your password.
           </p>
         </div>
 
         {sent ? (
-          <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 text-xs text-emerald-800 dark:text-emerald-300 space-y-2">
-            <div className="flex items-center gap-2 font-semibold">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <div className="p-5 rounded-2xl bg-[#ECFFF5] dark:bg-[#00B875]/15 border-2 border-[#00B875]/30 text-xs text-[#007438] dark:text-[#6EE7B7] space-y-2.5">
+            <div className="flex items-center gap-2 font-extrabold text-sm">
+              <CheckCircle2 className="w-4 h-4 text-[#00B875] shrink-0" />
               <span>Password recovery link sent</span>
             </div>
-            <p className="text-emerald-700 dark:text-emerald-400 leading-relaxed text-xs">
+            <p className="leading-relaxed text-xs font-medium opacity-90">
               If an account exists for <strong>{email}</strong>, you will receive an email shortly with instructions to choose a new password.
             </p>
             <div className="pt-2">
               <Link
                 href="/auth/login"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5420A6] dark:text-[#A9DAF5] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F46653] hover:text-[#D73525] hover:underline"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to sign in</span>
@@ -96,25 +97,25 @@ export default function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             {errorMessage && (
-              <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+              <div className="p-3.5 rounded-2xl bg-[#FFF5F8] dark:bg-[#ED6295]/15 border-2 border-[#ED6295]/30 text-xs font-semibold text-[#AB0056] dark:text-[#FFBAE0] flex items-center gap-2.5">
+                <AlertCircle className="w-4 h-4 text-[#ED6295] shrink-0" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#06427D] dark:text-[#BBBCE4]">
+              <label className="text-xs font-bold tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                 Email address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-2.5 w-4 h-4 text-[#5D6080]/60 dark:text-[#9aa0c4]/60" />
+                <Mail className="absolute left-3.5 top-3 w-4 h-4 text-[#6A7282] dark:text-[#99A1AF]" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex@example.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-white dark:bg-[#141d33] text-xs text-[#06427D] dark:text-[#e6e9f7] placeholder-[#8488ab] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                  className="ds-input w-full pl-10 pr-4 py-2.5 text-sm font-medium placeholder-[#99A1AF]"
                 />
               </div>
             </div>
@@ -122,19 +123,20 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#5420A6] hover:bg-[#45188d] disabled:opacity-50 text-white dark:text-[#e6e9f7] text-xs font-medium transition-colors cursor-pointer shadow-sm"
+              className="duo-button-primary relative overflow-hidden group w-full flex items-center justify-center gap-2 py-3 px-6 disabled:opacity-50 text-sm cursor-pointer"
             >
+              <div className="absolute top-0 -inset-full h-full w-1/2 z-0 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-shine" />
               {loading ? (
-                <div className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin relative z-10" />
               ) : (
-                "Send recovery link"
+                <span className="relative z-10">Send recovery link</span>
               )}
             </button>
 
             <div className="pt-2 text-center">
               <Link
                 href="/auth/login"
-                className="inline-flex items-center gap-1.5 text-xs text-[#5D6080] dark:text-[#9aa0c4] hover:text-[#06427D] dark:hover:text-[#BBBCE4]"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6A7282] dark:text-[#99A1AF] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to sign in</span>

@@ -55,21 +55,21 @@ export const SearchModal: React.FC = () => {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-2xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
-        <div className="p-4 border-b border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc]/80 dark:bg-[#141d33]/50 flex items-center gap-3">
-          <Search className="w-4 h-4 text-[#5420A6] dark:text-[#A9DAF5] shrink-0" />
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
+      <div className="w-full max-w-2xl bg-white dark:bg-[#1A1A1A] border-[3px] border-black/15 dark:border-white/15 rounded-[28px] shadow-soft-lg overflow-hidden flex flex-col max-h-[80vh]">
+        <div className="p-4 sm:p-5 border-b-2 border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] flex items-center gap-3">
+          <Search className="w-4 h-4 text-[#F46653] shrink-0" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search topics, guides, and creators..."
-            className="w-full bg-transparent text-xs sm:text-sm text-[#06427D] dark:text-[#e6e9f7] placeholder-[#5D6080]/60 focus:outline-none"
+            className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#1A1A1A] dark:text-[#FAFAF9] placeholder-[#99A1AF] focus:outline-none"
           />
           <button
             onClick={() => setSearchOpen(false)}
-            className="p-1 rounded-lg text-[#5D6080] hover:text-[#06427D] dark:hover:text-[#BBBCE4] cursor-pointer"
+            className="p-1.5 rounded-full text-[#6A7282] hover:text-[#1A1A1A] dark:hover:text-white hover:bg-[#F2F0E9] dark:hover:bg-[#2D2D2D] cursor-pointer"
             aria-label="Close search"
           >
             <X className="w-4 h-4" />
@@ -80,7 +80,7 @@ export const SearchModal: React.FC = () => {
           {!query ? (
             <>
               <div className="space-y-2.5">
-                <span className="text-xs font-semibold text-[#06427D] dark:text-[#BBBCE4] block">
+                <span className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF] block">
                   Recent searches
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -88,7 +88,7 @@ export const SearchModal: React.FC = () => {
                     <button
                       key={rs}
                       onClick={() => setQuery(rs)}
-                      className="px-3 py-1.5 rounded-lg border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#141d33] text-xs font-medium text-[#06427D] dark:text-[#e6e9f7] hover:border-[#5420A6] transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-bold text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] transition-colors cursor-pointer"
                     >
                       {rs}
                     </button>
@@ -97,7 +97,7 @@ export const SearchModal: React.FC = () => {
               </div>
 
               <div className="space-y-2.5">
-                <span className="text-xs font-semibold text-[#06427D] dark:text-[#BBBCE4] block">
+                <span className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF] block">
                   Suggested topics
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -108,7 +108,7 @@ export const SearchModal: React.FC = () => {
                         setSearchOpen(false);
                         setActiveTab("explore");
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-[#BBBCE4]/20 dark:bg-[#141d33] border border-[#BBBCE4]/40 dark:border-[#1d2c4e] text-[#5420A6] dark:text-[#A9DAF5] text-xs font-semibold hover:bg-[#BBBCE4]/30 transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 border-2 border-[#FFD8CD] dark:border-[#F46653]/30 text-[#D73525] dark:text-[#FFBAAB] text-xs font-extrabold hover:bg-[#FFECE6] transition-colors cursor-pointer"
                     >
                       {st}
                     </button>
@@ -120,10 +120,10 @@ export const SearchModal: React.FC = () => {
             <div className="space-y-6">
               {filteredCreators.length > 0 && (
                 <div className="space-y-2">
-                  <span className="text-xs font-semibold text-[#06427D] dark:text-[#BBBCE4] block">
+                  <span className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF] block">
                     Creators
                   </span>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {filteredCreators.map((c) => (
                       <div
                         key={c.id}
@@ -131,24 +131,24 @@ export const SearchModal: React.FC = () => {
                           setSearchOpen(false);
                           setActiveTab("explore");
                         }}
-                        className="p-3 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] hover:bg-[#f6f7fc] dark:hover:bg-[#141d33]/60 cursor-pointer flex items-center justify-between transition-colors"
+                        className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 hover:border-[#F46653] hover:bg-[#FFF6F2]/50 dark:hover:bg-[#222222] cursor-pointer flex items-center justify-between transition-colors"
                       >
                         <div className="flex items-center gap-3">
                           <img
                             src={c.avatar?.includes("gravatar.com") ? c.avatar : getGravatarUrl(c.handle || c.name, 64)}
                             alt={c.name}
-                            className="w-8 h-8 rounded-lg object-cover border border-[#dcdff2] dark:border-[#1d2c4e]"
+                            className="w-9 h-9 rounded-full object-cover border border-black/10 dark:border-white/10"
                           />
                           <div>
-                            <div className="text-xs font-semibold text-[#06427D] dark:text-[#e6e9f7]">
+                            <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                               {c.name}
                             </div>
-                            <div className="text-[11px] text-[#5D6080] dark:text-[#BBBCE4]">
+                            <div className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF]">
                               {c.title}
                             </div>
                           </div>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#5420A6] dark:text-[#A9DAF5]" />
+                        <ArrowRight className="w-4 h-4 text-[#F46653]" />
                       </div>
                     ))}
                   </div>
@@ -157,10 +157,10 @@ export const SearchModal: React.FC = () => {
 
               {filteredPosts.length > 0 && (
                 <div className="space-y-2">
-                  <span className="text-xs font-semibold text-[#06427D] dark:text-[#BBBCE4] block">
+                  <span className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF] block">
                     Guides and topics
                   </span>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {filteredPosts.map((p) => (
                       <div
                         key={p.id}
@@ -168,12 +168,12 @@ export const SearchModal: React.FC = () => {
                           setSearchOpen(false);
                           setActiveTab("explore");
                         }}
-                        className="p-3 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] hover:bg-[#f6f7fc] dark:hover:bg-[#141d33]/60 cursor-pointer transition-colors"
+                        className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 hover:border-[#F46653] hover:bg-[#FFF6F2]/50 dark:hover:bg-[#222222] cursor-pointer transition-colors"
                       >
-                        <div className="text-xs font-semibold text-[#06427D] dark:text-[#e6e9f7]">
+                        <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                           {p.title}
                         </div>
-                        <div className="text-[11px] text-[#5D6080] dark:text-[#BBBCE4] mt-0.5">
+                        <div className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5">
                           {p.authorName} • {p.skillTitle}
                         </div>
                       </div>
@@ -183,7 +183,7 @@ export const SearchModal: React.FC = () => {
               )}
 
               {filteredCreators.length === 0 && filteredPosts.length === 0 && (
-                <div className="py-8 text-center text-xs text-[#5D6080] dark:text-[#BBBCE4]">
+                <div className="py-8 text-center text-xs font-medium text-[#6A7282] dark:text-[#99A1AF]">
                   No matching creators or topics found.
                 </div>
               )}

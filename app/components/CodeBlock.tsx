@@ -63,10 +63,10 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
     if (trimmed.startsWith('--') || trimmed.startsWith('//') || trimmed.startsWith('#')) {
       return (
         <div key={lineIndex} className="table-row">
-          <span className="table-cell pr-4 text-[#5D6080]/60 select-none text-right w-8 text-[11px]">
+          <span className="table-cell pr-4 text-[#6A7282] select-none text-right w-8 text-[11px]">
             {lineIndex + 1}
           </span>
-          <span className="table-cell text-[#5D6080]/70 italic">
+          <span className="table-cell text-[#99A1AF] italic">
             {line}
           </span>
         </div>
@@ -77,7 +77,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
 
     return (
       <div key={lineIndex} className="table-row">
-        <span className="table-cell pr-4 text-[#5D6080]/60 select-none text-right w-8 text-[11px]">
+        <span className="table-cell pr-4 text-[#6A7282] select-none text-right w-8 text-[11px]">
           {lineIndex + 1}
         </span>
         <span className="table-cell">
@@ -86,7 +86,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
 
             if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) {
               return (
-                <span key={tokenIndex} className="text-emerald-400 font-medium">
+                <span key={tokenIndex} className="text-[#00B875] font-medium">
                   {token}
                 </span>
               );
@@ -94,7 +94,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
 
             if (token.startsWith('//') || token.startsWith('--') || token.startsWith('#')) {
               return (
-                <span key={tokenIndex} className="text-[#5D6080]/70 italic">
+                <span key={tokenIndex} className="text-[#99A1AF] italic">
                   {token}
                 </span>
               );
@@ -102,7 +102,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
 
             if (/^(local|if|then|else|elseif|end|return|function|const|let|var|import|export|from|async|await|select|where|not|and|or|class|interface|type|extends|implements|new|try|catch|finally|throw|typeof|instanceof|def|elif|in|is|yield|lambda|for|while|do|break|continue|switch|case|default|public|private|protected|static|readonly|as)$/i.test(token)) {
               return (
-                <span key={tokenIndex} className="text-[#A9DAF5] font-semibold">
+                <span key={tokenIndex} className="text-[#2CC8FF] font-semibold">
                   {token}
                 </span>
               );
@@ -110,7 +110,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
 
             if (/^(KEYS|ARGV)$/.test(token)) {
               return (
-                <span key={tokenIndex} className="text-purple-300 font-bold">
+                <span key={tokenIndex} className="text-[#AC7BF6] font-bold">
                   {token}
                 </span>
               );
@@ -118,7 +118,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
 
             if (/^(true|false|null|undefined|nil|None)$/.test(token)) {
               return (
-                <span key={tokenIndex} className="text-rose-400 font-semibold">
+                <span key={tokenIndex} className="text-[#F46653] font-semibold">
                   {token}
                 </span>
               );
@@ -126,7 +126,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
 
             if (/^\d+(?:\.\d+)?$/.test(token)) {
               return (
-                <span key={tokenIndex} className="text-amber-400 font-semibold">
+                <span key={tokenIndex} className="text-[#EBAB23] font-semibold">
                   {token}
                 </span>
               );
@@ -134,7 +134,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
 
             if (token === 'redis.call' || token === 'redis.pcall') {
               return (
-                <span key={tokenIndex} className="text-sky-300 font-bold">
+                <span key={tokenIndex} className="text-[#2CC8FF] font-bold">
                   {token}
                 </span>
               );
@@ -146,11 +146,11 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
                 <span key={tokenIndex}>
                   {subTokens.map((subToken, subIndex) =>
                     subToken === 'redis.call' || subToken === 'redis.pcall' ? (
-                      <span key={subIndex} className="text-sky-300 font-bold">
+                      <span key={subIndex} className="text-[#2CC8FF] font-bold">
                         {subToken}
                       </span>
                     ) : (
-                      <span key={subIndex} className="text-[#e6e9f7]">
+                      <span key={subIndex} className="text-[#FAFAF9]">
                         {subToken}
                       </span>
                     )
@@ -159,7 +159,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
               );
             }
 
-            return <span key={tokenIndex} className="text-[#e6e9f7]">{token}</span>;
+            return <span key={tokenIndex} className="text-[#FAFAF9]">{token}</span>;
           })}
         </span>
       </div>
@@ -203,27 +203,27 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ code, language, filename }
   };
 
   return (
-    <div className="rounded-2xl border border-[#1d2c4e] bg-[#080c18] text-[#e6e9f7] overflow-hidden shadow-md my-2 text-xs">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#0e1526] border-b border-[#1d2c4e] text-[11px]">
-        <div className="flex items-center gap-2 text-[#5D6080] font-medium">
-          <Terminal className="w-3.5 h-3.5 text-[#A9DAF5]" />
-          <span className="font-semibold text-[#BBBCE4]">{filename || detected}</span>
+    <div className="rounded-[20px] border-2 border-black/15 dark:border-white/15 bg-[#1A1A1A] text-[#FAFAF9] overflow-hidden shadow-soft my-2 text-xs">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#222222] border-b border-white/10 text-[11px]">
+        <div className="flex items-center gap-2 text-[#99A1AF] font-medium">
+          <Terminal className="w-3.5 h-3.5 text-[#F46653]" />
+          <span className="font-bold text-[#FAFAF9]">{filename || detected}</span>
         </div>
 
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#141d33] hover:bg-[#1d2c4e] text-[#BBBCE4] hover:text-[#e6e9f7] transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2D2D2D] hover:bg-[#363636] text-[#D1D5DC] hover:text-white transition-colors cursor-pointer"
           title="Copy code to clipboard"
         >
           {copied ? (
             <>
-              <Check className="w-3 h-3 text-emerald-400" />
-              <span className="text-emerald-400 font-semibold">Copied</span>
+              <Check className="w-3 h-3 text-[#00B875]" />
+              <span className="text-[#00B875] font-bold">Copied</span>
             </>
           ) : (
             <>
-              <Copy className="w-3 h-3 text-[#5D6080]" />
-              <span>Copy</span>
+              <Copy className="w-3 h-3 text-[#99A1AF]" />
+              <span className="font-bold">Copy</span>
             </>
           )}
         </button>

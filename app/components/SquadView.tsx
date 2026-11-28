@@ -165,41 +165,44 @@ export const SquadView: React.FC = () => {
 
   return (
     <div className="space-y-8 pb-12 animate-in fade-in duration-150">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-black/8 dark:border-white/10 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#5420A6] dark:text-[#A9DAF5]">
-            <Users className="w-4 h-4" />
+          <div className="flex items-center gap-2 ds-eyebrow text-[#F46653]">
+            <Users className="w-3.5 h-3.5" />
             <span>4-Person Micro Squad • Accountability & Peer Momentum</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#06427D] dark:text-[#e6e9f7] mt-0.5">
-            Micro Squad
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] mt-1 leading-none">
+            Micro{" "}
+            <span className="font-serif italic text-[#F46653] font-bold">
+              Squad
+            </span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#5D6080] dark:text-[#BBBCE4]/80 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] mt-2 max-w-2xl leading-relaxed">
             A small 4-person circle to check in on each other, monitor daily
             practice progress, exchange standup notes, and maintain constructive
             peer accountability.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => setActiveTab("community")}
-            className="duo-button-secondary px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
+            className="duo-button-secondary px-4 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-[#5420A6] dark:text-[#A9DAF5]" />
+            <Globe className="w-3.5 h-3.5 text-[#F46653]" />
             <span>Browse Communities</span>
           </button>
 
           <button
             onClick={() => setIsJoinModalOpen(true)}
-            className="px-3.5 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#141d33] text-xs font-medium text-[#06427D] dark:text-[#BBBCE4] hover:bg-[#BBBCE4]/20 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] transition-colors cursor-pointer"
           >
             Join with code
           </button>
 
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="duo-button-primary px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xs"
+            className="duo-button-primary px-4 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Create</span>
@@ -208,44 +211,44 @@ export const SquadView: React.FC = () => {
       </div>
 
       {cheerNotice && (
-        <div className="p-3 rounded-2xl bg-[#BBBCE4]/15 dark:bg-[#141d33] border border-[#BBBCE4]/40 dark:border-[#1d2c4e] text-[#06427D] dark:text-[#BBBCE4] text-xs font-medium animate-in fade-in flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#5420A6] dark:text-[#A9DAF5] shrink-0" />
+        <div className="p-3.5 rounded-2xl bg-[#ECFFF5] dark:bg-[#00B875]/15 border-2 border-[#00B875]/25 text-[#007438] dark:text-[#6EE7B7] text-xs font-bold animate-in fade-in flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#00B875] shrink-0" />
           <span>{cheerNotice}</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-3xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] space-y-1">
-          <div className="text-[11px] font-bold text-[#5D6080] dark:text-[#BBBCE4]/70 uppercase tracking-wider">
+        <div className="p-6 rounded-[28px] border-2 border-[#00B875]/20 bg-[#ECFFF5] dark:bg-[#00B875]/12 space-y-1.5 shadow-soft">
+          <div className="ds-eyebrow text-[10px] text-[#007438] dark:text-[#6EE7B7]">
             Today's Squad Rate
           </div>
-          <div className="text-2xl font-black text-[#06427D] dark:text-[#e6e9f7]">
+          <div className="text-2xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
             {completedTodayCount} of {members.length} Completed
           </div>
-          <div className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/80">
+          <div className="text-xs font-semibold text-[#007438]/90 dark:text-[#6EE7B7]/90">
             {executionRate}% daily milestone completion rate
           </div>
-          <div className="w-full bg-[#dcdff2] dark:bg-[#080c18] h-2 rounded-full mt-2 overflow-hidden">
+          <div className="w-full bg-white/80 dark:bg-[#1A1A1A] h-2.5 rounded-full mt-2 overflow-hidden border border-[#00B875]/20">
             <div
-              className="bg-emerald-500 h-full rounded-full transition-all"
+              className="bg-[#00B875] h-full rounded-full transition-all"
               style={{ width: `${executionRate}%` }}
             />
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] space-y-1">
-          <div className="text-[11px] font-bold text-[#5D6080] dark:text-[#BBBCE4]/70 uppercase tracking-wider">
+        <div className="p-6 rounded-[28px] border-2 border-[#FFD8CD] dark:border-[#F46653]/25 bg-[#FFF6F2] dark:bg-[#F46653]/12 space-y-1.5 shadow-soft">
+          <div className="ds-eyebrow text-[10px] text-[#D73525] dark:text-[#FFBAAB]">
             Shared Weekly Target
           </div>
-          <div className="text-2xl font-black text-[#5420A6] dark:text-[#A9DAF5]">
+          <div className="text-2xl font-black tracking-tight text-[#F46653]">
             {squad.currentProgress || 8} / {squad.targetProgress || 12}
           </div>
-          <div className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/80">
+          <div className="text-xs font-semibold text-[#4A5565] dark:text-[#D1D5DC]">
             Milestones verified by members this sprint
           </div>
-          <div className="w-full bg-[#dcdff2] dark:bg-[#080c18] h-2 rounded-full mt-2 overflow-hidden">
+          <div className="w-full bg-white/80 dark:bg-[#1A1A1A] h-2.5 rounded-full mt-2 overflow-hidden border border-[#FFD8CD] dark:border-[#F46653]/25">
             <div
-              className="bg-[#5420A6] h-full rounded-full transition-all"
+              className="bg-[#F46653] h-full rounded-full transition-all"
               style={{
                 width: `${Math.round(((squad.currentProgress || 8) / (squad.targetProgress || 12)) * 100)}%`,
               }}
@@ -253,23 +256,23 @@ export const SquadView: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] space-y-1">
-          <div className="text-[11px] font-bold text-[#5D6080] dark:text-[#BBBCE4]/70 uppercase tracking-wider">
+        <div className="p-6 rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-[#F2F0E9] dark:bg-[#1A1A1A] space-y-1.5 shadow-soft">
+          <div className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
             Squad Focus Track
           </div>
-          <div className="text-lg font-bold text-[#06427D] dark:text-[#e6e9f7] truncate">
+          <div className="text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] truncate">
             {squad.name || "Engineering Crew"}
           </div>
-          <div className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/75 truncate">
+          <div className="text-xs font-semibold text-[#4A5565] dark:text-[#D1D5DC] truncate">
             {squad.skillFocus || "System Architecture"}
           </div>
           <div className="pt-1 flex items-center justify-between text-[11px]">
-            <span className="font-mono text-[#5D6080] dark:text-[#BBBCE4]/60">
+            <span className="font-mono font-bold text-[#6A7282] dark:text-[#99A1AF]">
               Code: {squad.inviteCode || "HUDDLE-SYS-01"}
             </span>
             <button
               onClick={copyInviteCode}
-              className="text-[#5420A6] dark:text-[#A9DAF5] font-semibold hover:underline cursor-pointer"
+              className="text-[#F46653] hover:text-[#D73525] font-extrabold hover:underline cursor-pointer"
             >
               {inviteCopied ? "Copied" : "Copy"}
             </button>
@@ -279,27 +282,27 @@ export const SquadView: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-6">
-          <div className="rounded-3xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between pb-4 border-b border-[#dcdff2] dark:border-[#1d2c4e]">
+          <div className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] p-6 sm:p-7 shadow-soft space-y-4">
+            <div className="flex items-center justify-between pb-4 border-b-2 border-black/8 dark:border-white/10">
               <div>
-                <h2 className="text-base font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                <h2 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Member Performance & Development
                 </h2>
-                <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/75">
+                <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF]">
                   Individual consistency and progress check-ins
                 </p>
               </div>
 
               <button
                 onClick={() => checkInSquad()}
-                className="duo-button-primary px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
+                className="duo-button-primary px-4 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Check In</span>
               </button>
             </div>
 
-            <div className="divide-y divide-[#dcdff2] dark:divide-[#1d2c4e]">
+            <div className="divide-y-2 divide-black/6 dark:divide-white/8">
               {members.map((member) => {
                 const isCurrentUser = member.id === user.id;
 
@@ -312,27 +315,27 @@ export const SquadView: React.FC = () => {
                       <img
                         src={getUserAvatarUrl(member, 72)}
                         alt={member.name}
-                        className="w-10 h-10 rounded-2xl object-cover ring-1 ring-[#dcdff2] dark:ring-[#1d2c4e]"
+                        className="w-11 h-11 rounded-2xl object-cover ring-2 ring-black/10 dark:ring-white/10"
                       />
 
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-xs text-[#06427D] dark:text-[#e6e9f7]">
+                          <span className="font-extrabold text-xs sm:text-sm text-[#1A1A1A] dark:text-[#FAFAF9]">
                             {member.name}
                           </span>
                           {isCurrentUser && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#BBBCE4]/20 dark:bg-[#141d33] text-[#5420A6] dark:text-[#A9DAF5] font-semibold">
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] font-extrabold border border-[#FFD8CD] dark:border-[#F46653]/30">
                               You
                             </span>
                           )}
                           {member.role === "lead" && (
-                            <Shield className="w-3.5 h-3.5 text-[#5420A6] dark:text-[#A9DAF5]" />
+                            <Shield className="w-3.5 h-3.5 text-[#F46653]" />
                           )}
                         </div>
-                        <div className="flex items-center gap-2 text-[11px] text-[#5D6080] dark:text-[#BBBCE4]/70 mt-0.5">
+                        <div className="flex items-center gap-2 text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5">
                           <span>{member.handle}</span>
                           <span>•</span>
-                          <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400 font-semibold">
+                          <span className="flex items-center gap-1 text-[#AA6B00] dark:text-[#FEC96B] font-extrabold">
                             <img
                               src="/icons/meteor-svgrepo-com.svg"
                               alt="Streak"
@@ -350,12 +353,12 @@ export const SquadView: React.FC = () => {
 
                     <div className="flex items-center gap-2.5 self-end sm:self-auto">
                       {member.completedToday ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200/50 dark:border-emerald-800/40">
+                        <span className="inline-flex items-center gap-1 text-[11px] px-3 py-1 rounded-full bg-[#ECFFF5] dark:bg-[#00B875]/15 text-[#007438] dark:text-[#6EE7B7] font-extrabold border border-[#00B875]/25">
                           <Check className="w-3 h-3 stroke-[2.5]" />
                           <span>Completed Today</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-semibold border border-amber-200/50 dark:border-amber-800/40">
+                        <span className="inline-flex items-center gap-1 text-[11px] px-3 py-1 rounded-full bg-[#FFFAE9] dark:bg-[#EBAB23]/15 text-[#AA6B00] dark:text-[#FEC96B] font-extrabold border border-[#FFE2A9] dark:border-[#EBAB23]/30">
                           <Clock className="w-3 h-3" />
                           <span>In progress</span>
                         </span>
@@ -367,7 +370,7 @@ export const SquadView: React.FC = () => {
                             onClick={() =>
                               handleCheerMember(member.id, member.name)
                             }
-                            className="px-2.5 py-1 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] hover:bg-[#BBBCE4]/20 text-[#06427D] dark:text-[#BBBCE4] text-xs font-semibold transition-colors cursor-pointer"
+                            className="px-3 py-1 rounded-full border-2 border-black/10 dark:border-white/10 hover:border-[#F46653] hover:bg-[#FFF6F2] text-[#1A1A1A] dark:text-[#FAFAF9] dark:hover:bg-[#F46653]/15 text-xs font-bold transition-colors cursor-pointer"
                           >
                             Cheer
                           </button>
@@ -376,7 +379,7 @@ export const SquadView: React.FC = () => {
                               onClick={() =>
                                 handleNudgeMember(member.id, member.name)
                               }
-                              className="px-2.5 py-1 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1"
+                              className="px-3 py-1 rounded-full bg-[#FFFAE9] dark:bg-[#EBAB23]/15 hover:bg-[#FFF3D3] text-[#AA6B00] dark:text-[#FEC96B] border border-[#FFE2A9] dark:border-[#EBAB23]/30 text-xs font-extrabold transition-colors cursor-pointer flex items-center gap-1"
                               title="Send an accountability ping"
                             >
                               <Bell className="w-3 h-3" />
@@ -394,59 +397,59 @@ export const SquadView: React.FC = () => {
         </div>
 
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-3xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-5 sm:p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#dcdff2] dark:border-[#1d2c4e]">
-              <h3 className="text-sm font-bold text-[#06427D] dark:text-[#e6e9f7] flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-[#5420A6] dark:text-[#A9DAF5]" />
+          <div className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] p-5 sm:p-6 shadow-soft space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b-2 border-black/8 dark:border-white/10">
+              <h3 className="text-sm font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 text-[#F46653]" />
                 <span>Squad Discussions & Standups</span>
               </h3>
-              <span className="text-[11px] font-semibold text-[#5D6080] dark:text-[#BBBCE4]/60">
+              <span className="text-[11px] font-bold text-[#6A7282] dark:text-[#99A1AF]">
                 Small group only
               </span>
             </div>
 
-            <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/75 leading-relaxed">
+            <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] leading-relaxed">
               Post daily standups, ask questions, or flag blockers for your 3
               peers.
             </p>
 
             <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
               {squadDiscussions.length === 0 ? (
-                <div className="py-8 text-center text-xs text-[#5D6080] dark:text-[#BBBCE4]/60">
+                <div className="py-8 text-center text-xs font-medium text-[#6A7282] dark:text-[#99A1AF]">
                   No squad messages yet. Say hello to your squad!
                 </div>
               ) : (
                 squadDiscussions.map((msg) => (
                   <div
                     key={msg.id}
-                    className="p-3 rounded-2xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-1.5"
+                    className="p-3.5 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10 space-y-1.5"
                   >
                     <div className="flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
                         <img
                           src={msg.senderAvatar}
                           alt={msg.senderName}
-                          className="w-5 h-5 rounded-md object-cover"
+                          className="w-5 h-5 rounded-full object-cover"
                         />
-                        <span className="font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                        <span className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                           {msg.senderName}
                         </span>
                         {msg.type === "blocker" && (
-                          <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20">
+                          <span className="px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-[#FFEBF5] dark:bg-[#ED6295]/15 text-[#D03075] dark:text-[#FFBAE0] border border-[#ED6295]/25">
                             Blocker
                           </span>
                         )}
                         {msg.type === "standup" && (
-                          <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#BBBCE4]/30 text-[#5420A6] dark:text-[#A9DAF5] border border-[#BBBCE4]/40">
+                          <span className="px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
                             Standup
                           </span>
                         )}
                       </div>
-                      <span className="text-[10px] text-[#5D6080] dark:text-[#BBBCE4]/60">
+                      <span className="text-[10px] font-mono text-[#6A7282] dark:text-[#99A1AF]">
                         {msg.timestamp}
                       </span>
                     </div>
-                    <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4] leading-relaxed pl-7">
+                    <p className="text-xs font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed pl-7">
                       {msg.message}
                     </p>
                   </div>
@@ -456,7 +459,7 @@ export const SquadView: React.FC = () => {
 
             <form
               onSubmit={handleSendDiscussion}
-              className="pt-2 border-t border-[#dcdff2] dark:border-[#1d2c4e] space-y-2.5"
+              className="pt-3 border-t-2 border-black/8 dark:border-white/10 space-y-2.5"
             >
               <div className="flex items-center gap-1.5 text-xs">
                 {(["standup", "blocker", "message"] as const).map((type) => (
@@ -464,10 +467,10 @@ export const SquadView: React.FC = () => {
                     key={type}
                     type="button"
                     onClick={() => setDiscussionType(type)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize transition-colors cursor-pointer ${
+                    className={`px-3 py-1 rounded-full text-[11px] font-extrabold capitalize transition-colors cursor-pointer ${
                       discussionType === type
-                        ? "bg-[#5420A6] text-[#FFFFFF] shadow-xs"
-                        : "bg-[#f6f7fc] dark:bg-[#141d33] text-[#5D6080] dark:text-[#BBBCE4]/80 hover:text-[#06427D] dark:hover:text-[#BBBCE4]"
+                        ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white"
+                        : "bg-[#F2F0E9] dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#1A1A1A] dark:hover:text-white"
                     }`}
                   >
                     {type}
@@ -481,11 +484,11 @@ export const SquadView: React.FC = () => {
                   value={discussionInput}
                   onChange={(e) => setDiscussionInput(e.target.value)}
                   placeholder="Share a standup note or ask your squad..."
-                  className="flex-1 px-3.5 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] placeholder:text-[#5D6080]/60 focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                  className="ds-input flex-1 px-4 py-2 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder:text-[#99A1AF]"
                 />
                 <button
                   type="submit"
-                  className="duo-button-primary px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1 shrink-0"
+                  className="duo-button-primary px-4 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Send</span>
@@ -502,11 +505,11 @@ export const SquadView: React.FC = () => {
             className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             onClick={() => setIsJoinModalOpen(false)}
           />
-          <div className="relative w-full max-w-md bg-[#FFFFFF] dark:bg-[#0e1526] border-2 border-[#5420A6] rounded-3xl p-6 shadow-xl z-10 space-y-4">
-            <h3 className="text-base font-bold text-[#06427D] dark:text-[#e6e9f7]">
+          <div className="relative w-full max-w-md bg-white dark:bg-[#1A1A1A] border-[3px] border-black/15 dark:border-white/15 rounded-[28px] p-6 sm:p-7 shadow-soft-lg z-10 space-y-4">
+            <h3 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
               Join a Micro Squad
             </h3>
-            <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/80 leading-relaxed">
+            <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] leading-relaxed">
               Enter the invite code from your 3 accountability peers to join
               their squad.
             </p>
@@ -517,17 +520,17 @@ export const SquadView: React.FC = () => {
                 value={joinCodeInput}
                 onChange={(e) => setJoinCodeInput(e.target.value)}
                 placeholder="e.g. HUDDLE-SYS-01"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] font-mono focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-mono font-bold"
               />
 
               {joinError && (
-                <div className="text-xs text-rose-600 dark:text-rose-400 font-medium">
+                <div className="text-xs text-[#D03075] dark:text-[#FFBAE0] font-bold">
                   {joinError}
                 </div>
               )}
 
               {joinSuccess && (
-                <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                <div className="text-xs text-[#007438] dark:text-[#6EE7B7] font-bold">
                   {joinSuccess}
                 </div>
               )}
@@ -536,13 +539,13 @@ export const SquadView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsJoinModalOpen(false)}
-                  className="duo-button-secondary px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider"
+                  className="duo-button-secondary px-4 py-2 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="duo-button-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider"
+                  className="duo-button-primary px-5 py-2 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
                 >
                   Join
                 </button>
@@ -558,18 +561,18 @@ export const SquadView: React.FC = () => {
             className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             onClick={() => setIsCreateModalOpen(false)}
           />
-          <div className="relative w-full max-w-md bg-[#FFFFFF] dark:bg-[#0e1526] border-2 border-[#5420A6] rounded-3xl p-6 shadow-xl z-10 space-y-4">
-            <h3 className="text-base font-bold text-[#06427D] dark:text-[#e6e9f7]">
+          <div className="relative w-full max-w-md bg-white dark:bg-[#1A1A1A] border-[3px] border-black/15 dark:border-white/15 rounded-[28px] p-6 sm:p-7 shadow-soft-lg z-10 space-y-4">
+            <h3 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
               Create a Micro Squad
             </h3>
-            <p className="text-xs text-[#5D6080] dark:text-[#BBBCE4]/80 leading-relaxed">
+            <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] leading-relaxed">
               Start a new 4-person accountability group and share code to
               practice together.
             </p>
 
             <form onSubmit={handleCreateSquad} className="space-y-4">
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7]">
+              <div className="space-y-1.5">
+                <label className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Squad Name
                 </label>
                 <input
@@ -577,12 +580,12 @@ export const SquadView: React.FC = () => {
                   value={newSquadName}
                   onChange={(e) => setNewSquadName(e.target.value)}
                   placeholder="e.g. Distributed Core Squad"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                  className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7]">
+              <div className="space-y-1.5">
+                <label className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Shared Weekly Goal
                 </label>
                 <input
@@ -590,7 +593,7 @@ export const SquadView: React.FC = () => {
                   value={newSquadGoal}
                   onChange={(e) => setNewSquadGoal(e.target.value)}
                   placeholder="e.g. Complete our daily deliberate milestones without misses"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                  className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium"
                 />
               </div>
 
@@ -598,13 +601,13 @@ export const SquadView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
-                  className="duo-button-secondary px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider"
+                  className="duo-button-secondary px-4 py-2 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="duo-button-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider"
+                  className="duo-button-primary px-5 py-2 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
                 >
                   Create
                 </button>

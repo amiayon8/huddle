@@ -680,30 +680,33 @@ export const GrowthMapView: React.FC = () => {
   return (
     <div className="w-full max-w-[1500px] mx-auto space-y-8 pb-16">
       {/* 1. EDITORIAL HEADER & HIGH-LEVEL PERSPECTIVE SWITCHER */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-6 sm:p-8 transition-colors">
+      <section className="relative overflow-hidden rounded-[32px] border-[3px] border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft-lg p-6 sm:p-8 transition-colors">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="flex items-center gap-2.5">
-              <span className="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#BBBCE4]/25 dark:bg-[#141d33] text-[#5420A6] dark:text-[#A9DAF5] border border-[#BBBCE4]/50 dark:border-[#1d2c4e]">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <span className="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
                 Personal Growth Mirror
               </span>
-              <span className="text-xs font-semibold text-[#5D6080] dark:text-[#9aa0c4] flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-[#5420A6] dark:text-[#A9DAF5]" />
+              <span className="text-xs font-bold text-[#6A7282] dark:text-[#99A1AF] flex items-center gap-1.5">
+                <Compass className="w-3.5 h-3.5 text-[#F46653]" />
                 {currentSkillTrack}
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#06427D] dark:text-[#e6e9f7] tracking-tight">
-              {user.name}&apos;s Growth Journey
+            <h1 className="text-3xl sm:text-4xl font-black text-[#1A1A1A] dark:text-[#FAFAF9] tracking-tighter leading-none">
+              {user.name}&apos;s{" "}
+              <span className="font-serif italic text-[#F46653] font-bold">
+                Growth Journey
+              </span>
             </h1>
 
-            <p className="text-sm text-[#5D6080] dark:text-[#9aa0c4] max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] max-w-2xl leading-relaxed">
               An evidence-based overview of your development: what you can build today, the competencies you&apos;ve proven in practice, and your velocity toward your career milestones.
             </p>
           </div>
 
           {/* Quick Perspective Switcher */}
-          <div className="flex items-center p-1 rounded-xl bg-[#f6f7fc] dark:bg-[#080c18] border border-[#dcdff2] dark:border-[#1d2c4e] self-stretch sm:self-auto overflow-x-auto">
+          <div className="flex items-center p-1.5 rounded-full bg-[#F2F0E9] dark:bg-[#222222] border-2 border-black/8 dark:border-white/10 self-stretch sm:self-auto overflow-x-auto gap-1">
             {[
               { id: "panoramic", label: "Overview", icon: Layers },
               { id: "capabilities", label: "Capabilities", icon: ShieldCheck },
@@ -720,10 +723,10 @@ export const GrowthMapView: React.FC = () => {
                       tab.id as "panoramic" | "capabilities" | "goals" | "analytics",
                     )
                   }
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-[#5420A6] text-[#FFFFFF] shadow-xs"
-                      : "text-[#5D6080] dark:text-[#9aa0c4] hover:text-[#06427D] dark:hover:text-[#e6e9f7]"
+                      ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                      : "text-[#4A5565] dark:text-[#99A1AF] hover:text-[#1A1A1A] dark:hover:text-white"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -734,58 +737,58 @@ export const GrowthMapView: React.FC = () => {
           </div>
         </div>
 
-        {/* 3 Meaningful Holistic Growth Anchors (How much have I learned?) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 mt-6 border-t border-[#dcdff2] dark:border-[#1d2c4e]">
-          <div className="p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#5D6080] dark:text-[#9aa0c4]">
-              <span className="font-medium">Cumulative Deliberate Focus</span>
-              <Clock className="w-4 h-4 text-[#5420A6] dark:text-[#A9DAF5]" />
+        {/* 3 Meaningful Holistic Growth Anchors */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 mt-6 border-t-2 border-black/8 dark:border-white/10">
+          <div className="p-5 rounded-3xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-1">
+            <div className="flex items-center justify-between text-xs text-[#D73525] dark:text-[#FFBAAB]">
+              <span className="font-extrabold">Cumulative Deliberate Focus</span>
+              <Clock className="w-4 h-4" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-[#06427D] dark:text-[#e6e9f7]">
+              <span className="text-3xl font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                 {totalFocusHoursFormatted}
               </span>
-              <span className="text-xs font-bold text-[#5D6080] dark:text-[#9aa0c4]">
+              <span className="text-xs font-extrabold text-[#D73525] dark:text-[#FFBAAB]">
                 Hours Logged
               </span>
             </div>
-            <p className="text-[11px] text-[#5D6080] dark:text-[#9aa0c4]">
+            <p className="text-[11px] font-medium text-[#4A5565] dark:text-[#D1D5DC]">
               Deep, uninterrupted practice across verified exercises
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#5D6080] dark:text-[#9aa0c4]">
-              <span className="font-medium">Demonstrated Competencies</span>
-              <ShieldCheck className="w-4 h-4 text-[#5420A6] dark:text-[#A9DAF5]" />
+          <div className="p-5 rounded-3xl bg-[#ECFFF5] dark:bg-[#00B875]/12 border-2 border-[#00B875]/20 space-y-1">
+            <div className="flex items-center justify-between text-xs text-[#007438] dark:text-[#6EE7B7]">
+              <span className="font-extrabold">Demonstrated Competencies</span>
+              <ShieldCheck className="w-4 h-4" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-[#06427D] dark:text-[#e6e9f7]">
+              <span className="text-3xl font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                 {capabilityDimensions.filter((c) => c.status === "solidified").length}
               </span>
-              <span className="text-xs font-bold text-[#5D6080] dark:text-[#9aa0c4]">
+              <span className="text-xs font-extrabold text-[#007438] dark:text-[#6EE7B7]">
                 of {capabilityDimensions.length} Core Dimensions
               </span>
             </div>
-            <p className="text-[11px] text-[#5D6080] dark:text-[#9aa0c4]">
+            <p className="text-[11px] font-medium text-[#4A5565] dark:text-[#D1D5DC]">
               Backed by working code, specs, and practical deliverables
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#5D6080] dark:text-[#9aa0c4]">
-              <span className="font-medium">Unbroken Practice Flow</span>
-              <Flame className="w-4 h-4 text-[#5420A6] dark:text-[#A9DAF5]" />
+          <div className="p-5 rounded-3xl bg-[#FFFAE9] dark:bg-[#EBAB23]/12 border-2 border-[#FFE2A9] dark:border-[#EBAB23]/25 space-y-1">
+            <div className="flex items-center justify-between text-xs text-[#AA6B00] dark:text-[#FEC96B]">
+              <span className="font-extrabold">Unbroken Practice Flow</span>
+              <Flame className="w-4 h-4" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-[#06427D] dark:text-[#e6e9f7]">
+              <span className="text-3xl font-black text-[#672C00] dark:text-[#FAFAF9]">
                 {user.streak || 8}
               </span>
-              <span className="text-xs font-bold text-[#5D6080] dark:text-[#9aa0c4]">
+              <span className="text-xs font-extrabold text-[#AA6B00] dark:text-[#FEC96B]">
                 Days Active Rhythm
               </span>
             </div>
-            <p className="text-[11px] text-[#5D6080] dark:text-[#9aa0c4]">
+            <p className="text-[11px] font-medium text-[#4A5565] dark:text-[#D1D5DC]">
               Consistent daily deliberate rhythm without artificial pressure
             </p>
           </div>
@@ -797,31 +800,31 @@ export const GrowthMapView: React.FC = () => {
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold text-[#06427D] dark:text-[#e6e9f7] flex items-center gap-2">
-                <BrainCircuit className="w-5 h-5 text-[#5420A6] dark:text-[#A9DAF5]" />
+              <h2 className="text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2">
+                <BrainCircuit className="w-5 h-5 text-[#F46653]" />
                 <span>Kinetic Capability Nexus</span>
               </h2>
-              <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4]">
+              <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF]">
                 An interconnected representation of your developing capabilities. Click any orbital node to inspect verified evidence.
               </p>
             </div>
 
             <div className="flex items-center gap-4 text-xs">
               <div className="flex items-center gap-1.5">
-                <div className="w-3 h-3 rounded-sm bg-[#5420A6]" />
-                <span className="text-[#06427D] dark:text-[#e6e9f7] font-medium">
+                <div className="w-3 h-3 rounded-full bg-[#F46653]" />
+                <span className="text-[#1A1A1A] dark:text-[#FAFAF9] font-bold">
                   Verified Mastery
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
-                <div className="w-3 h-1 border-t-2 border-dashed border-[#5D6080] dark:border-[#BBBCE4]" />
-                <span className="text-[#5D6080] dark:text-[#9aa0c4]">
+                <div className="w-3 h-1 border-t-2 border-dashed border-[#6A7282] dark:border-[#99A1AF]" />
+                <span className="text-[#6A7282] dark:text-[#99A1AF] font-medium">
                   Milestone Benchmark
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
-                <div className="w-3 h-1 border-t-2 border-dotted border-[#BBBCE4] dark:border-[#1d2c4e]" />
-                <span className="text-[#5D6080] dark:text-[#9aa0c4]">
+                <div className="w-3 h-1 border-t-2 border-dotted border-[#D1D5DC] dark:border-[#364153]" />
+                <span className="text-[#6A7282] dark:text-[#99A1AF] font-medium">
                   Baseline
                 </span>
               </div>
@@ -830,7 +833,7 @@ export const GrowthMapView: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* The Topography Canvas (SVG) */}
-            <div className="lg:col-span-7 rounded-2xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-6 flex flex-col items-center justify-center relative min-h-[440px] transition-colors">
+            <div className="lg:col-span-7 rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft p-6 flex flex-col items-center justify-center relative min-h-[440px] transition-colors">
               <svg
                 viewBox={`0 0 ${svgSize} ${svgSize}`}
                 className="w-full max-w-[420px] h-auto select-none overflow-visible"
@@ -852,12 +855,12 @@ export const GrowthMapView: React.FC = () => {
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="1"
-                        className="text-[#dcdff2] dark:text-[#1d2c4e]"
+                        className="text-black/10 dark:text-white/10"
                       />
                       <text
                         x={cx + 6}
                         y={cy - ringRadius + 12}
-                        className="text-[9px] font-bold fill-[#5D6080]/60 dark:fill-[#9aa0c4]/60"
+                        className="text-[9px] font-bold fill-[#6A7282] dark:fill-[#99A1AF]"
                       >
                         {level}%
                       </text>
@@ -878,11 +881,11 @@ export const GrowthMapView: React.FC = () => {
                         x2={edgePt.x}
                         y2={edgePt.y}
                         stroke="currentColor"
-                        strokeWidth={isSelected ? "1.75" : "1"}
+                        strokeWidth={isSelected ? "2" : "1"}
                         className={
                           isSelected
-                            ? "text-[#5420A6] dark:text-[#A9DAF5]"
-                            : "text-[#dcdff2] dark:text-[#1d2c4e]"
+                            ? "text-[#F46653]"
+                            : "text-black/10 dark:text-white/10"
                         }
                       />
                     </g>
@@ -896,7 +899,7 @@ export const GrowthMapView: React.FC = () => {
                   stroke="currentColor"
                   strokeWidth="1.5"
                   strokeDasharray="3 3"
-                  className="text-[#BBBCE4] dark:text-[#1d2c4e]"
+                  className="text-[#D1D5DC] dark:text-[#364153]"
                 />
 
                 {/* Target Benchmark Horizon Polygon (Staff Benchmark) */}
@@ -906,15 +909,15 @@ export const GrowthMapView: React.FC = () => {
                   stroke="currentColor"
                   strokeWidth="1.5"
                   strokeDasharray="5 4"
-                  className="text-[#5D6080] dark:text-[#BBBCE4]"
+                  className="text-[#6A7282] dark:text-[#99A1AF]"
                 />
 
-                {/* Current Validated Mastery Polygon (Solid Theme Fill, No Gradients) */}
+                {/* Current Validated Mastery Polygon */}
                 <polygon
                   points={currentPolygonPoints}
-                  fill="#5420A6"
-                  fillOpacity="0.14"
-                  stroke="#5420A6"
+                  fill="#F46653"
+                  fillOpacity="0.16"
+                  stroke="#F46653"
                   strokeWidth="2.5"
                   className="transition-all duration-300"
                 />
@@ -925,15 +928,15 @@ export const GrowthMapView: React.FC = () => {
                   cy={cy}
                   r="24"
                   fill="#FFFFFF"
-                  stroke="#5420A6"
+                  stroke="#F46653"
                   strokeWidth="2.5"
-                  className="dark:fill-[#0e1526]"
+                  className="dark:fill-[#1A1A1A]"
                 />
                 <text
                   x={cx}
                   y={cy + 4}
                   textAnchor="middle"
-                  className="text-[12px] font-extrabold fill-[#5420A6] dark:fill-[#A9DAF5]"
+                  className="text-[12px] font-black fill-[#F46653]"
                 >
                   {overallGrowthScore}%
                 </text>
@@ -950,40 +953,37 @@ export const GrowthMapView: React.FC = () => {
                       className="cursor-pointer group"
                       onClick={() => setSelectedCapabilityId(cap.id)}
                     >
-                      {/* Active Frontier Radar Pulse */}
                       {cap.status === "active_frontier" && (
                         <circle
                           cx={nodePt.x}
                           cy={nodePt.y}
                           r={isSelected ? "14" : "10"}
                           fill="none"
-                          stroke="#5420A6"
+                          stroke="#F46653"
                           strokeWidth="1.5"
                           opacity="0.5"
                           className="animate-ping"
                         />
                       )}
 
-                      {/* Interactive Vertex Pin */}
                       <circle
                         cx={nodePt.x}
                         cy={nodePt.y}
                         r={isSelected ? "9" : "6.5"}
-                        fill={isSelected ? "#5420A6" : "#FFFFFF"}
-                        stroke="#5420A6"
+                        fill={isSelected ? "#F46653" : "#FFFFFF"}
+                        stroke="#F46653"
                         strokeWidth={isSelected ? "3" : "2"}
-                        className="dark:fill-[#0e1526] transition-transform duration-150 group-hover:scale-125"
+                        className="dark:fill-[#1A1A1A] transition-transform duration-150 group-hover:scale-125"
                       />
 
-                      {/* Vertex Value Pill */}
                       <text
                         x={labelPt.x}
                         y={labelPt.y}
                         textAnchor="middle"
-                        className={`text-[10px] font-bold tracking-tight transition-colors ${
+                        className={`text-[10px] font-extrabold tracking-tight transition-colors ${
                           isSelected
-                            ? "fill-[#5420A6] dark:fill-[#A9DAF5]"
-                            : "fill-[#06427D] dark:fill-[#e6e9f7]"
+                            ? "fill-[#F46653]"
+                            : "fill-[#1A1A1A] dark:fill-[#FAFAF9]"
                         }`}
                       >
                         {cap.name.split(" ")[0]} ({cap.currentScore}%)
@@ -994,65 +994,56 @@ export const GrowthMapView: React.FC = () => {
               </svg>
 
               <div className="text-center pt-2">
-                <span className="text-[11px] font-medium text-[#5D6080] dark:text-[#9aa0c4]">
+                <span className="text-[11px] font-semibold text-[#6A7282] dark:text-[#99A1AF]">
                   Center: Overall Verified Development Score ({overallGrowthScore}%)
                 </span>
               </div>
             </div>
 
             {/* Capability Dossier (Selected Node Inspection) */}
-            <div className="lg:col-span-5 rounded-2xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
+            <div className="lg:col-span-5 rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                 
-
-               
-                </div>
-
                 <div>
-                  <h3 className="text-lg font-extrabold text-[#06427D] dark:text-[#e6e9f7]">
+                  <h3 className="text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                     {selectedCapability.name}
                   </h3>
-                  <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4] mt-1 leading-relaxed">
+                  <p className="text-xs font-medium text-[#4A5565] dark:text-[#D1D5DC] mt-1 leading-relaxed">
                     {selectedCapability.description}
                   </p>
                 </div>
 
                 {/* Score Breakdown Bar */}
-                <div className="space-y-2 p-3.5 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e]">
+                <div className="space-y-2 p-4 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#06427D] dark:text-[#e6e9f7]">
+                    <span className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                       Demonstrated Mastery
                     </span>
-                    <span className="font-extrabold text-[#5420A6] dark:text-[#A9DAF5]">
+                    <span className="font-black text-[#F46653]">
                       {selectedCapability.currentScore}%
                     </span>
                   </div>
 
-                  <div className="w-full h-2 rounded-full bg-[#dcdff2] dark:bg-[#080c18] overflow-hidden flex">
+                  <div className="w-full h-2.5 rounded-full bg-[#F2F0E9] dark:bg-[#111111] overflow-hidden flex">
                     <div
-                      className="h-full bg-[#5420A6] transition-all duration-500"
+                      className="h-full bg-[#F46653] transition-all duration-500 rounded-full"
                       style={{ width: `${selectedCapability.currentScore}%` }}
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] text-[#5D6080] dark:text-[#9aa0c4]">
+                  <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#6A7282] dark:text-[#99A1AF]">
                     <span>Baseline: {selectedCapability.baselineScore}%</span>
                     <span>Target: {selectedCapability.targetScore}%</span>
                   </div>
                 </div>
 
-               
-
                 {/* Evidence Artifact Verification Link */}
-                <div className="p-3.5 rounded-xl bg-[#BBBCE4]/15 dark:bg-[#141d33] border border-[#BBBCE4]/40 dark:border-[#1d2c4e] space-y-1">
+                <div className="p-4 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    
-                    <span className="text-[10px] text-[#5D6080] dark:text-[#9aa0c4]">
+                    <span className="text-[10px] font-mono font-bold text-[#D73525] dark:text-[#FFBAAB]">
                       {selectedCapability.lastPracticedText}
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-[#06427D] dark:text-[#e6e9f7]">
+                  <p className="text-xs font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                     {selectedCapability.evidenceArtifact}
                   </p>
                 </div>
@@ -1061,7 +1052,7 @@ export const GrowthMapView: React.FC = () => {
               {/* Navigation CTA to Practice */}
               <button
                 onClick={() => setActiveTab("dashboard")}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#5420A6] hover:bg-[#45188d] text-[#FFFFFF] text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                className="duo-button-primary w-full py-3 px-5 text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Execute Deliberate Drill for This Frontier</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1073,25 +1064,25 @@ export const GrowthMapView: React.FC = () => {
 
       {/* 3. "AM I REACHING MY GOALS?" — STRATEGIC HORIZON & LIVE GOAL EDITOR */}
       {(activePerspective === "panoramic" || activePerspective === "goals") && (
-        <section className="rounded-2xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-6 sm:p-8 space-y-6 transition-colors">
+        <section className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft p-6 sm:p-8 space-y-6 transition-colors">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <Target className="w-5 h-5 text-[#5420A6] dark:text-[#A9DAF5]" />
-                <h2 className="text-lg font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                <Target className="w-5 h-5 text-[#F46653]" />
+                <h2 className="text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Goals & Strategic Horizon
                 </h2>
               </div>
-              <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4] mt-0.5">
+              <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5">
                 Clear progress toward your declared aspirations and career milestone benchmarks.
               </p>
             </div>
 
             <button
               onClick={() => setIsEditingGoals(!isEditingGoals)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#141d33] hover:border-[#5420A6] text-[#06427D] dark:text-[#e6e9f7] text-xs font-medium transition-colors cursor-pointer self-start sm:self-auto"
+              className="duo-button-secondary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold cursor-pointer self-start sm:self-auto"
             >
-              <Edit3 className="w-3.5 h-3.5 text-[#5420A6] dark:text-[#A9DAF5]" />
+              <Edit3 className="w-3.5 h-3.5 text-[#F46653]" />
               <span>{isEditingGoals ? "Close Goal Editor" : "Edit Goals"}</span>
             </button>
           </div>
@@ -1103,16 +1094,16 @@ export const GrowthMapView: React.FC = () => {
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                className="p-5 rounded-2xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#5420A6]/30 dark:border-[#A9DAF5]/30 space-y-4"
+                className="p-5 rounded-3xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-[#FFD8CD] dark:border-[#F46653]/30 space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7] uppercase tracking-wider flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#5420A6] dark:text-[#A9DAF5]" />
+                  <h4 className="ds-eyebrow text-[#F46653] flex items-center gap-2">
+                    <Sparkles className="w-4 h-4" />
                     <span>Update Your Personal Objectives</span>
                   </h4>
                   <button
                     onClick={() => setIsEditingGoals(false)}
-                    className="text-[#5D6080] hover:text-[#06427D] dark:text-[#9aa0c4] dark:hover:text-[#e6e9f7]"
+                    className="text-[#6A7282] hover:text-[#1A1A1A] dark:hover:text-white cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1120,7 +1111,7 @@ export const GrowthMapView: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#5D6080] dark:text-[#9aa0c4]">
+                    <label className="text-[11px] font-bold text-[#4A5565] dark:text-[#D1D5DC]">
                       Primary Personal Goal
                     </label>
                     <input
@@ -1128,12 +1119,12 @@ export const GrowthMapView: React.FC = () => {
                       value={goalInput}
                       onChange={(e) => setGoalInput(e.target.value)}
                       placeholder="e.g. Build resilient production software"
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                      className="ds-input w-full px-3.5 py-2 text-xs font-medium"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#5D6080] dark:text-[#9aa0c4]">
+                    <label className="text-[11px] font-bold text-[#4A5565] dark:text-[#D1D5DC]">
                       Target Career Milestone
                     </label>
                     <input
@@ -1141,12 +1132,12 @@ export const GrowthMapView: React.FC = () => {
                       value={milestoneInput}
                       onChange={(e) => setMilestoneInput(e.target.value)}
                       placeholder="e.g. Staff Backend Architect"
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                      className="ds-input w-full px-3.5 py-2 text-xs font-medium"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-[#5D6080] dark:text-[#9aa0c4]">
+                    <label className="text-[11px] font-bold text-[#4A5565] dark:text-[#D1D5DC]">
                       Daily Practice Commitment
                     </label>
                     <input
@@ -1154,21 +1145,21 @@ export const GrowthMapView: React.FC = () => {
                       value={dailyTimeInput}
                       onChange={(e) => setDailyTimeInput(e.target.value)}
                       placeholder="e.g. 20 mins / day"
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6]"
+                      className="ds-input w-full px-3.5 py-2 text-xs font-medium"
                     />
                   </div>
                 </div>
 
                 <div className="flex items-center justify-end gap-3 pt-2">
                   {goalSaveSuccess && (
-                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span className="text-xs font-bold text-[#007438] dark:text-[#6EE7B7] flex items-center gap-1">
                       <Check className="w-3.5 h-3.5" />
                       Goals successfully updated!
                     </span>
                   )}
                   <button
                     onClick={handleSaveGoals}
-                    className="px-4 py-2 rounded-xl bg-[#5420A6] hover:bg-[#45188d] text-[#FFFFFF] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+                    className="duo-button-primary px-5 py-2 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Save Objectives</span>
@@ -1180,26 +1171,26 @@ export const GrowthMapView: React.FC = () => {
 
           {/* Primary Goals Display Banner */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-2">
-              <span className="text-[11px] font-bold text-[#5D6080] dark:text-[#9aa0c4] uppercase tracking-wider">
+            <div className="p-5 rounded-3xl bg-[#F2F0E9] dark:bg-[#222222] border-2 border-black/8 dark:border-white/10 space-y-2">
+              <span className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
                 Current Primary Objective
               </span>
-              <h3 className="text-base font-extrabold text-[#06427D] dark:text-[#e6e9f7]">
+              <h3 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                 {user.primaryGoal || "Build resilient production software"}
               </h3>
-              <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4]">
+              <p className="text-xs font-medium text-[#4A5565] dark:text-[#D1D5DC]">
                 Focus track: {currentSkillTrack} ({user.surveyData?.dailyTime || "20 mins / day"})
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#BBBCE4]/15 dark:bg-[#141d33] border border-[#BBBCE4]/40 dark:border-[#1d2c4e] space-y-2">
-              <span className="text-[11px] font-bold text-[#5420A6] dark:text-[#A9DAF5] uppercase tracking-wider">
+            <div className="p-5 rounded-3xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-2">
+              <span className="ds-eyebrow text-[10px] text-[#D73525] dark:text-[#FFBAAB]">
                 Target Career Horizon
               </span>
-              <h3 className="text-base font-extrabold text-[#06427D] dark:text-[#e6e9f7]">
+              <h3 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                 {user.careerMilestone || "Staff Backend & Distributed Systems Architect"}
               </h3>
-              <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4]">
+              <p className="text-xs font-medium text-[#4A5565] dark:text-[#D1D5DC]">
                 Target Profession: {user.surveyData?.targetProfession || user.surveyData?.skill || "Systems Architect"}
               </p>
             </div>
@@ -1207,7 +1198,7 @@ export const GrowthMapView: React.FC = () => {
 
           {/* Stepped Milestones Progress Architecture */}
           <div className="space-y-3 pt-2">
-            <h4 className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7] uppercase tracking-wider">
+            <h4 className="ds-eyebrow text-[#1A1A1A] dark:text-[#FAFAF9]">
               Developmental Milestone Path
             </h4>
 
@@ -1219,27 +1210,27 @@ export const GrowthMapView: React.FC = () => {
                 return (
                   <div
                     key={ms.id}
-                    className={`p-4 rounded-xl border flex flex-col justify-between space-y-3 transition-colors ${
+                    className={`p-5 rounded-[24px] border-2 flex flex-col justify-between space-y-3 transition-colors ${
                       isComplete
-                        ? "bg-[#f6f7fc] dark:bg-[#141d33] border-emerald-500/30"
+                        ? "bg-[#ECFFF5] dark:bg-[#00B875]/12 border-[#00B875]/30"
                         : isInProgress
-                        ? "bg-[#FFFFFF] dark:bg-[#0e1526] border-[#5420A6] dark:border-[#A9DAF5]"
-                        : "bg-[#f6f7fc] dark:bg-[#141d33] border-[#dcdff2] dark:border-[#1d2c4e] opacity-75"
+                        ? "bg-white dark:bg-[#1A1A1A] border-[#F46653] shadow-soft"
+                        : "bg-[#FAFAF9] dark:bg-[#222222] border-black/10 dark:border-white/10 opacity-75"
                     }`}
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="w-6 h-6 rounded-md bg-[#BBBCE4]/30 dark:bg-[#080c18] text-[#5420A6] dark:text-[#A9DAF5] text-xs font-bold flex items-center justify-center">
+                        <span className="w-7 h-7 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] text-xs font-black flex items-center justify-center border border-[#FFD8CD] dark:border-[#F46653]/30">
                           {ms.stageNumber}
                         </span>
 
                         <span
-                          className={`text-[10px] font-bold uppercase ${
+                          className={`text-[10px] font-extrabold uppercase tracking-wider ${
                             isComplete
-                              ? "text-emerald-600 dark:text-emerald-400"
+                              ? "text-[#007438] dark:text-[#6EE7B7]"
                               : isInProgress
-                              ? "text-[#5420A6] dark:text-[#A9DAF5]"
-                              : "text-[#5D6080] dark:text-[#9aa0c4]"
+                              ? "text-[#F46653]"
+                              : "text-[#6A7282] dark:text-[#99A1AF]"
                           }`}
                         >
                           {isComplete
@@ -1250,25 +1241,25 @@ export const GrowthMapView: React.FC = () => {
                         </span>
                       </div>
 
-                      <h5 className="text-xs font-bold text-[#06427D] dark:text-[#e6e9f7] leading-snug">
+                      <h5 className="text-xs sm:text-sm font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] leading-snug">
                         {ms.title}
                       </h5>
 
-                      <p className="text-[11px] text-[#5D6080] dark:text-[#9aa0c4] leading-relaxed">
+                      <p className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] leading-relaxed">
                         {ms.description}
                       </p>
                     </div>
 
-                    <div className="space-y-1.5 pt-2 border-t border-[#dcdff2] dark:border-[#1d2c4e]">
+                    <div className="space-y-1.5 pt-2.5 border-t border-black/8 dark:border-white/10">
                       <div className="flex items-center justify-between text-[10px]">
-                        <span className="font-medium text-[#5D6080] dark:text-[#9aa0c4]">
+                        <span className="font-semibold text-[#6A7282] dark:text-[#99A1AF]">
                           Deliverable:
                         </span>
-                        <span className="font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                        <span className="font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                           {ms.progressPercent}%
                         </span>
                       </div>
-                      <p className="text-[11px] font-semibold text-[#5420A6] dark:text-[#A9DAF5] truncate">
+                      <p className="text-[11px] font-bold text-[#F46653] truncate">
                         {ms.deliverable}
                       </p>
                     </div>
@@ -1280,34 +1271,32 @@ export const GrowthMapView: React.FC = () => {
         </section>
       )}
 
-      
-
-      {/* 5. "WHAT DO MY ANALYTICS TELL ME?" — PRACTICE RHYTHM & GROWTH VELOCITY (CALENDAR + SIDE PANEL) */}
+      {/* 5. PRACTICE RHYTHM & GROWTH VELOCITY (CALENDAR + SIDE PANEL) */}
       {(activePerspective === "panoramic" || activePerspective === "analytics") && (
-        <section className="rounded-2xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-6 sm:p-8 space-y-6 transition-colors shadow-xs">
+        <section className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft p-6 sm:p-8 space-y-6 transition-colors">
           {/* Section Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#dcdff2]/60 dark:border-[#1d2c4e]/60">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-black/8 dark:border-white/10">
             <div>
               <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-[#5420A6] dark:text-[#A9DAF5]" />
-                <h2 className="text-lg font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                <Calendar className="w-5 h-5 text-[#F46653]" />
+                <h2 className="text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Growth Velocity & Practice Rhythm
                 </h2>
               </div>
-              <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4] mt-0.5">
+              <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5">
                 Deliberate focus cadence, drill completions, and momentum across your practice calendar.
               </p>
             </div>
 
             {/* View Mode Toggle */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 bg-[#f6f7fc] dark:bg-[#141d33] p-1 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e]">
+              <div className="flex items-center gap-1 bg-[#F2F0E9] dark:bg-[#222222] p-1 rounded-full border-2 border-black/8 dark:border-white/10">
                 <button
                   onClick={() => setVelocityViewMode("calendar")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
                     velocityViewMode === "calendar"
-                      ? "bg-[#5420A6] text-[#FFFFFF] shadow-xs"
-                      : "text-[#5D6080] dark:text-[#BBBCE4] hover:text-[#06427D] dark:hover:text-[#FFFFFF]"
+                      ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                      : "text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#1A1A1A] dark:hover:text-white"
                   }`}
                 >
                   <Calendar className="w-3.5 h-3.5" />
@@ -1315,10 +1304,10 @@ export const GrowthMapView: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setVelocityViewMode("grid")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
                     velocityViewMode === "grid"
-                      ? "bg-[#5420A6] text-[#FFFFFF] shadow-xs"
-                      : "text-[#5D6080] dark:text-[#BBBCE4] hover:text-[#06427D] dark:hover:text-[#FFFFFF]"
+                      ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                      : "text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#1A1A1A] dark:hover:text-white"
                   }`}
                 >
                   <BarChart3 className="w-3.5 h-3.5" />
@@ -1328,19 +1317,16 @@ export const GrowthMapView: React.FC = () => {
             </div>
           </div>
 
-          {/* MAIN 2-COLUMN LAYOUT: CALENDAR ON LEFT/MAIN, THE OTHER THINGS ON THE SIDE */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* LEFT / CENTER: CALENDAR (or 12-week grid if toggled) */}
             <div className="lg:col-span-7 xl:col-span-8 space-y-4">
               {velocityViewMode === "calendar" ? (
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-4">
-                  {/* Calendar Navigation & Month Badge */}
+                <div className="p-4 sm:p-5 rounded-3xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-black/8 dark:border-white/10 space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-base sm:text-lg font-bold text-[#06427D] dark:text-[#e6e9f7]">
+                      <span className="text-base sm:text-lg font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                         {monthlyCalendarData.monthLabel}
                       </span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#BBBCE4]/20 dark:bg-[#BBBCE4]/10 text-[#5420A6] dark:text-[#A9DAF5] border border-[#BBBCE4]/30">
+                      <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
                         {monthlyCalendarData.monthActiveDays} active days • {monthlyCalendarData.monthTotalHours} hrs
                       </span>
                     </div>
@@ -1348,7 +1334,7 @@ export const GrowthMapView: React.FC = () => {
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={() => setCalendarMonthOffset((prev) => prev - 1)}
-                        className="p-1.5 rounded-lg border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] hover:bg-[#dcdff2]/40 dark:hover:bg-[#1d2c4e] text-[#06427D] dark:text-[#BBBCE4] transition-colors cursor-pointer"
+                        className="p-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] hover:border-[#F46653] text-[#1A1A1A] dark:text-[#FAFAF9] transition-colors cursor-pointer"
                         title="Previous Month"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -1356,10 +1342,10 @@ export const GrowthMapView: React.FC = () => {
                       <button
                         onClick={() => setCalendarMonthOffset(0)}
                         disabled={calendarMonthOffset === 0}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#dcdff2] dark:border-[#1d2c4e] transition-colors ${
+                        className={`px-3 py-1 rounded-full text-xs font-extrabold border-2 border-black/10 dark:border-white/10 transition-colors ${
                           calendarMonthOffset === 0
-                            ? "bg-[#FFFFFF] dark:bg-[#0e1526] text-[#5D6080]/50 dark:text-[#BBBCE4]/40 cursor-not-allowed"
-                            : "bg-[#FFFFFF] dark:bg-[#0e1526] text-[#06427D] dark:text-[#e6e9f7] hover:bg-[#dcdff2]/40 dark:hover:bg-[#1d2c4e] cursor-pointer"
+                            ? "bg-white dark:bg-[#1A1A1A] text-[#99A1AF] cursor-not-allowed"
+                            : "bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] cursor-pointer"
                         }`}
                       >
                         Today
@@ -1367,10 +1353,10 @@ export const GrowthMapView: React.FC = () => {
                       <button
                         onClick={() => setCalendarMonthOffset((prev) => prev + 1)}
                         disabled={calendarMonthOffset >= 0}
-                        className={`p-1.5 rounded-lg border border-[#dcdff2] dark:border-[#1d2c4e] transition-colors ${
+                        className={`p-1.5 rounded-full border-2 border-black/10 dark:border-white/10 transition-colors ${
                           calendarMonthOffset >= 0
-                            ? "bg-[#FFFFFF] dark:bg-[#0e1526] text-[#5D6080]/50 dark:text-[#BBBCE4]/40 cursor-not-allowed"
-                            : "bg-[#FFFFFF] dark:bg-[#0e1526] text-[#06427D] dark:text-[#BBBCE4] hover:bg-[#dcdff2]/40 dark:hover:bg-[#1d2c4e] cursor-pointer"
+                            ? "bg-white dark:bg-[#1A1A1A] text-[#99A1AF] cursor-not-allowed"
+                            : "bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] cursor-pointer"
                         }`}
                         title="Next Month"
                       >
@@ -1384,7 +1370,7 @@ export const GrowthMapView: React.FC = () => {
                     {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
                       <span
                         key={d}
-                        className="text-[11px] font-bold text-[#5D6080] dark:text-[#9aa0c4] uppercase tracking-wider py-1"
+                        className="text-[11px] font-bold text-[#6A7282] dark:text-[#99A1AF] uppercase tracking-wider py-1"
                       >
                         {d}
                       </span>
@@ -1398,7 +1384,7 @@ export const GrowthMapView: React.FC = () => {
                         return (
                           <div
                             key={idx}
-                            className="min-h-[58px] sm:min-h-[66px] rounded-xl bg-transparent"
+                            className="min-h-[58px] sm:min-h-[66px] rounded-2xl bg-transparent"
                           />
                         );
                       }
@@ -1408,15 +1394,14 @@ export const GrowthMapView: React.FC = () => {
                       const isSelected = activeInspectedDay?.date === cell.dateStr;
                       const intensity = data?.intensity || 0;
 
-                      // Distinctive styling based on intensity
-                      let cellStyle = "bg-[#FFFFFF] dark:bg-[#0e1526] border-[#dcdff2] dark:border-[#1d2c4e] text-[#5D6080] dark:text-[#9aa0c4]";
+                      let cellStyle = "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#6A7282] dark:text-[#99A1AF]";
                       if (hasActivity) {
                         if (intensity === 1) {
-                          cellStyle = "bg-[#BBBCE4]/25 dark:bg-[#BBBCE4]/15 border-[#BBBCE4]/60 dark:border-[#BBBCE4]/40 text-[#06427D] dark:text-[#e6e9f7]";
+                          cellStyle = "bg-[#FFECE6] dark:bg-[#F46653]/18 border-[#FFD8CD] dark:border-[#F46653]/30 text-[#1A1A1A] dark:text-[#FAFAF9]";
                         } else if (intensity === 2) {
-                          cellStyle = "bg-[#A9DAF5]/35 dark:bg-[#A9DAF5]/20 border-[#A9DAF5]/70 dark:border-[#A9DAF5]/40 text-[#06427D] dark:text-[#e6e9f7]";
+                          cellStyle = "bg-[#FFBAAB] dark:bg-[#F46653]/45 border-[#F46653]/60 text-[#1A1A1A] dark:text-white";
                         } else if (intensity >= 3) {
-                          cellStyle = "bg-[#5420A6]/15 dark:bg-[#5420A6]/30 border-[#5420A6]/60 dark:border-[#5420A6]/60 text-[#5420A6] dark:text-[#A9DAF5]";
+                          cellStyle = "bg-[#F46653] border-[#D73525] text-white";
                         }
                       }
 
@@ -1425,48 +1410,46 @@ export const GrowthMapView: React.FC = () => {
                           key={idx}
                           type="button"
                           onClick={() => data && setSelectedActivityDay(data)}
-                          className={`min-h-[58px] sm:min-h-[66px] p-2 rounded-xl border flex flex-col justify-between text-left transition-all cursor-pointer group relative ${cellStyle} ${
+                          className={`min-h-[58px] sm:min-h-[66px] p-2 rounded-2xl border-2 flex flex-col justify-between text-left transition-all cursor-pointer group relative ${cellStyle} ${
                             isSelected
-                              ? "ring-2 ring-[#5420A6] dark:ring-[#A9DAF5] shadow-md scale-[1.02] z-10"
-                              : "hover:border-[#5420A6]/80 dark:hover:border-[#A9DAF5]/80 hover:shadow-xs"
+                              ? "ring-2 ring-[#1A1A1A] dark:ring-[#FAFAF9] shadow-md scale-[1.02] z-10"
+                              : "hover:border-[#F46653] hover:shadow-xs"
                           }`}
                         >
                           <div className="w-full flex items-center justify-between">
                             <span
-                              className={`text-xs font-bold ${
+                              className={`text-xs font-extrabold ${
                                 cell.isToday
-                                  ? "w-5 h-5 rounded-full bg-[#5420A6] text-[#FFFFFF] flex items-center justify-center -ml-0.5 -mt-0.5 shadow-xs"
-                                  : isSelected
-                                  ? "text-[#5420A6] dark:text-[#A9DAF5]"
+                                  ? "w-5 h-5 rounded-full bg-[#1A1A1A] dark:bg-white text-white dark:text-[#1A1A1A] flex items-center justify-center -ml-0.5 -mt-0.5 shadow-xs"
                                   : ""
                               }`}
                             >
                               {cell.dayNum}
                             </span>
                             {cell.isToday && (
-                              <span className="text-[9px] font-bold uppercase tracking-tight text-[#5420A6] dark:text-[#A9DAF5] hidden sm:inline">
+                              <span className="text-[9px] font-black uppercase tracking-tight hidden sm:inline">
                                 Today
                               </span>
                             )}
                             {data && data.drillsCount > 0 && !cell.isToday && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#5420A6] dark:bg-[#A9DAF5]" />
+                              <span className={`w-1.5 h-1.5 rounded-full ${intensity >= 3 ? "bg-white" : "bg-[#F46653]"}`} />
                             )}
                           </div>
 
                           <div className="w-full mt-1">
                             {hasActivity ? (
                               <div className="flex items-center justify-between gap-1">
-                                <span className="text-[10px] sm:text-[11px] font-bold text-[#06427D] dark:text-[#e6e9f7] leading-none">
+                                <span className="text-[10px] sm:text-[11px] font-extrabold leading-none">
                                   {data.activeMinutes}m
                                 </span>
                                 {data.drillsCount > 0 && (
-                                  <span className="text-[9px] font-semibold text-[#5420A6] dark:text-[#A9DAF5] leading-none">
+                                  <span className="text-[9px] font-bold opacity-85 leading-none">
                                     {data.drillsCount}d
                                   </span>
                                 )}
                               </div>
                             ) : (
-                              <span className="text-[9px] text-[#5D6080]/40 dark:text-[#9aa0c4]/40 font-medium">
+                              <span className="text-[9px] opacity-40 font-medium">
                                 Rest
                               </span>
                             )}
@@ -1477,19 +1460,19 @@ export const GrowthMapView: React.FC = () => {
                   </div>
 
                   {/* Calendar Footer / Legend */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-[#dcdff2]/60 dark:border-[#1d2c4e]/60 text-xs">
-                    <div className="flex items-center gap-1.5 text-[#5D6080] dark:text-[#9aa0c4]">
-                      <Info className="w-3.5 h-3.5 text-[#5420A6] dark:text-[#A9DAF5] shrink-0" />
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t-2 border-black/8 dark:border-white/10 text-xs">
+                    <div className="flex items-center gap-1.5 text-[#6A7282] dark:text-[#99A1AF] font-medium">
+                      <Info className="w-3.5 h-3.5 text-[#F46653] shrink-0" />
                       <span>Select any date to inspect practice depth & verified drills</span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs font-medium text-[#5D6080] dark:text-[#9aa0c4]">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#6A7282] dark:text-[#99A1AF]">
                       <span>Less</span>
                       <div className="flex items-center gap-1">
-                        <div className="w-3 h-3 rounded-xs bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e]" title="Rest Day (0m)" />
-                        <div className="w-3 h-3 rounded-xs bg-[#BBBCE4]/60 dark:bg-[#BBBCE4]/40 border border-[#BBBCE4]" title="Light Focus (1-20m)" />
-                        <div className="w-3 h-3 rounded-xs bg-[#A9DAF5] dark:bg-[#A9DAF5]/80 border border-[#A9DAF5]" title="Target Rhythm (21-40m)" />
-                        <div className="w-3 h-3 rounded-xs bg-[#5420A6]" title="Deep Deliberate Depth (40m+)" />
+                        <div className="w-3 h-3 rounded-xs bg-white dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15" title="Rest Day (0m)" />
+                        <div className="w-3 h-3 rounded-xs bg-[#FFECE6] border border-[#FFD8CD]" title="Light Focus (1-20m)" />
+                        <div className="w-3 h-3 rounded-xs bg-[#FFBAAB] border border-[#F46653]/60" title="Target Rhythm (21-40m)" />
+                        <div className="w-3 h-3 rounded-xs bg-[#F46653]" title="Deep Deliberate Depth (40m+)" />
                       </div>
                       <span>More Deliberate Depth</span>
                     </div>
@@ -1497,10 +1480,10 @@ export const GrowthMapView: React.FC = () => {
                 </div>
               ) : (
                 /* 12-Week Panoramic Grid View */
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-4">
-                  <div className="flex items-center justify-between text-xs text-[#5D6080] dark:text-[#9aa0c4]">
-                    <span className="font-semibold text-[#06427D] dark:text-[#e6e9f7]">12-Week Panoramic Matrix</span>
-                    <span>84-Day Focus History</span>
+                <div className="p-4 sm:p-5 rounded-3xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-black/8 dark:border-white/10 space-y-4">
+                  <div className="flex items-center justify-between text-xs text-[#6A7282] dark:text-[#99A1AF]">
+                    <span className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">12-Week Panoramic Matrix</span>
+                    <span className="font-mono font-bold">84-Day Focus History</span>
                   </div>
                   <div className="overflow-x-auto pb-2">
                     <div className="flex gap-1.5 min-w-[620px]">
@@ -1512,10 +1495,10 @@ export const GrowthMapView: React.FC = () => {
                               const isSelected = activeInspectedDay?.date === day.date;
                               const intensity = day.intensity;
 
-                              let bgClass = "bg-[#FFFFFF] dark:bg-[#080c18] border-[#dcdff2] dark:border-[#1d2c4e]";
-                              if (intensity === 1) bgClass = "bg-[#BBBCE4]/50 dark:bg-[#BBBCE4]/30 border-[#BBBCE4]";
-                              else if (intensity === 2) bgClass = "bg-[#A9DAF5] border-[#A9DAF5]";
-                              else if (intensity >= 3) bgClass = "bg-[#5420A6] border-[#5420A6]";
+                              let bgClass = "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10";
+                              if (intensity === 1) bgClass = "bg-[#FFECE6] dark:bg-[#F46653]/25 border-[#FFD8CD]";
+                              else if (intensity === 2) bgClass = "bg-[#FFBAAB] dark:bg-[#F46653]/60 border-[#F46653]/50";
+                              else if (intensity >= 3) bgClass = "bg-[#F46653] border-[#D73525]";
 
                               return (
                                 <div
@@ -1523,12 +1506,12 @@ export const GrowthMapView: React.FC = () => {
                                   onClick={() => setSelectedActivityDay(day)}
                                   title={`${day.date}: ${day.activeMinutes} mins focus, ${day.drillsCount} drill(s)`}
                                   className={`w-full h-4 rounded-xs border transition-all cursor-pointer hover:scale-110 ${bgClass} ${
-                                    isSelected ? "ring-2 ring-[#06427D] dark:ring-[#A9DAF5]" : ""
+                                    isSelected ? "ring-2 ring-[#1A1A1A] dark:ring-white" : ""
                                   }`}
                                 />
                               );
                             })}
-                            <span className="text-[9px] text-center font-semibold text-[#5D6080] dark:text-[#9aa0c4]">
+                            <span className="text-[9px] text-center font-bold text-[#6A7282] dark:text-[#99A1AF]">
                               W{weekIdx + 1}
                             </span>
                           </div>
@@ -1540,60 +1523,59 @@ export const GrowthMapView: React.FC = () => {
               )}
             </div>
 
-            {/* RIGHT SIDE PANEL: "THE OTHER THINGS" */}
+            {/* RIGHT SIDE PANEL */}
             <div className="lg:col-span-5 xl:col-span-4 space-y-4">
               {/* 1. Selected Day Inspector Card */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#BBBCE4]/60 dark:border-[#1d2c4e] space-y-3.5 shadow-xs relative overflow-hidden">
+              <div className="p-5 rounded-3xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-black/10 dark:border-white/10 space-y-3.5 shadow-soft relative overflow-hidden">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-[#5420A6]/10 dark:bg-[#5420A6]/30 text-[#5420A6] dark:text-[#A9DAF5] flex items-center justify-center font-bold shrink-0">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#F46653] border border-[#FFD8CD] dark:border-[#F46653]/30 flex items-center justify-center font-bold shrink-0">
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-[#5D6080] dark:text-[#9aa0c4] uppercase tracking-wider block">
+                      <span className="ds-eyebrow text-[9.5px] text-[#6A7282] dark:text-[#99A1AF] block">
                         Practice Session Detail
                       </span>
-                      <h3 className="text-sm font-extrabold text-[#06427D] dark:text-[#e6e9f7]">
+                      <h3 className="text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                         {formatFullDate(activeInspectedDay.date)}
                       </h3>
                     </div>
                   </div>
 
                   {activeInspectedDay.activeMinutes > 0 ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-300/40 dark:border-emerald-800/40 flex items-center gap-1 shrink-0">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ECFFF5] dark:bg-[#00B875]/15 text-[#007438] dark:text-[#6EE7B7] border border-[#00B875]/25 flex items-center gap-1 shrink-0">
                       <CheckCircle2 className="w-3 h-3" />
                       Active
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#BBBCE4]/20 text-[#5D6080] dark:text-[#9aa0c4] shrink-0">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#6A7282] dark:text-[#99A1AF] shrink-0">
                       Rest Day
                     </span>
                   )}
                 </div>
 
                 {/* Day Metrics Mini Grid */}
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  <div className="p-2.5 rounded-xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e]">
-                    <span className="text-[10px] font-medium text-[#5D6080] dark:text-[#9aa0c4] block">
+                <div className="grid grid-cols-2 gap-2.5 pt-1">
+                  <div className="p-3 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-black/8 dark:border-white/10">
+                    <span className="text-[10px] font-bold text-[#6A7282] dark:text-[#99A1AF] block">
                       Focus Time
                     </span>
-                    <span className="text-base font-extrabold text-[#06427D] dark:text-[#e6e9f7]">
+                    <span className="text-base font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                       {activeInspectedDay.activeMinutes} mins
                     </span>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-[#FFFFFF] dark:bg-[#0e1526] border border-[#dcdff2] dark:border-[#1d2c4e]">
-                    <span className="text-[10px] font-medium text-[#5D6080] dark:text-[#9aa0c4] block">
+                  <div className="p-3 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-black/8 dark:border-white/10">
+                    <span className="text-[10px] font-bold text-[#6A7282] dark:text-[#99A1AF] block">
                       Drills Executed
                     </span>
-                    <span className="text-base font-extrabold text-[#5420A6] dark:text-[#A9DAF5]">
+                    <span className="text-base font-black text-[#F46653]">
                       {activeInspectedDay.drillsCount} drill{activeInspectedDay.drillsCount !== 1 ? "s" : ""}
                     </span>
                   </div>
                 </div>
 
-                {/* Status Reflection */}
-                <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4] leading-relaxed">
+                <p className="text-xs font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
                   {activeInspectedDay.activeMinutes >= 40
                     ? "Deep deliberate practice session completed. Verified output generated and rubric benchmark satisfied."
                     : activeInspectedDay.activeMinutes > 0
@@ -1604,53 +1586,50 @@ export const GrowthMapView: React.FC = () => {
 
               {/* 2. Meaningful Analytical Comparisons (Side Stack) */}
               <div className="space-y-3">
-                {/* Weekly Momentum Comparison */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-1">
+                <div className="p-4 rounded-2xl bg-[#ECFFF5] dark:bg-[#00B875]/12 border-2 border-[#00B875]/20 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-[#5D6080] dark:text-[#9aa0c4] uppercase tracking-wider">
+                    <span className="text-[10px] font-extrabold text-[#007438] dark:text-[#6EE7B7] uppercase tracking-wider">
                       Weekly Momentum Comparison
                     </span>
-                    <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+                    <span className="text-sm font-black text-[#007438] dark:text-[#6EE7B7]">
                       +34%
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#5D6080] dark:text-[#9aa0c4] leading-relaxed">
+                  <p className="text-[11px] font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
                     Higher retention through uninterrupted daily drill cadence vs. prior month.
                   </p>
                 </div>
 
-                {/* Practice Consistency Index */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-1">
+                <div className="p-4 rounded-2xl bg-[#FFFAE9] dark:bg-[#EBAB23]/12 border-2 border-[#FFE2A9] dark:border-[#EBAB23]/25 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-[#5D6080] dark:text-[#9aa0c4] uppercase tracking-wider">
+                    <span className="text-[10px] font-extrabold text-[#AA6B00] dark:text-[#FEC96B] uppercase tracking-wider">
                       Practice Consistency Index
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-sm font-extrabold text-[#06427D] dark:text-[#e6e9f7]">
+                      <span className="text-sm font-black text-[#672C00] dark:text-[#FAFAF9]">
                         88%
                       </span>
-                      <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-0.5">
+                      <span className="text-[10px] font-extrabold text-[#AA6B00] dark:text-[#FEC96B] flex items-center gap-0.5">
                         <Flame className="w-3 h-3" />
                         {user.streak || 5}d
                       </span>
                     </div>
                   </div>
-                  <p className="text-[11px] text-[#5D6080] dark:text-[#9aa0c4] leading-relaxed">
+                  <p className="text-[11px] font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
                     Active 6 out of 7 days average without burn-out spikes across calendar weeks.
                   </p>
                 </div>
 
-                {/* First-Pass Accuracy */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#f6f7fc] dark:bg-[#141d33] border border-[#dcdff2] dark:border-[#1d2c4e] space-y-1">
+                <div className="p-4 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-[#5D6080] dark:text-[#9aa0c4] uppercase tracking-wider">
+                    <span className="text-[10px] font-extrabold text-[#D73525] dark:text-[#FFBAAB] uppercase tracking-wider">
                       First-Pass Accuracy
                     </span>
-                    <span className="text-sm font-extrabold text-[#5420A6] dark:text-[#A9DAF5]">
+                    <span className="text-sm font-black text-[#F46653]">
                       92%
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#5D6080] dark:text-[#9aa0c4] leading-relaxed">
+                  <p className="text-[11px] font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
                     Submissions passing automated rubric verifications on initial run.
                   </p>
                 </div>
@@ -1661,17 +1640,17 @@ export const GrowthMapView: React.FC = () => {
       )}
 
       {/* 6. SPARK AI COMPANION GROWTH DIALOGUE */}
-      <section className="rounded-2xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF] dark:bg-[#0e1526] p-6 sm:p-8 space-y-4 transition-colors">
+      <section className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft p-6 sm:p-8 space-y-4 transition-colors">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#5420A6] flex items-center justify-center text-[#FFFFFF] shadow-xs">
-              <Zap className="w-4 h-4 text-[#FFFFFF]" />
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-[#F46653] flex items-center justify-center text-white shadow-xs">
+              <Zap className="w-5 h-5 fill-white" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#06427D] dark:text-[#e6e9f7]">
+              <h3 className="text-base font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                 Reflect on Your Growth with Spark
               </h3>
-              <p className="text-xs text-[#5D6080] dark:text-[#9aa0c4]">
+              <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF]">
                 Get personalized analysis on your capability frontier, velocity, and distance to your target milestone.
               </p>
             </div>
@@ -1679,7 +1658,7 @@ export const GrowthMapView: React.FC = () => {
 
           <button
             onClick={() => setMascotOpen(true)}
-            className="text-xs text-[#5420A6] dark:text-[#A9DAF5] font-semibold hover:underline hidden sm:block cursor-pointer"
+            className="text-xs text-[#F46653] hover:text-[#D73525] font-extrabold hover:underline hidden sm:block cursor-pointer"
           >
             Open Spark Companion Chat
           </button>
@@ -1698,7 +1677,7 @@ export const GrowthMapView: React.FC = () => {
                 setSparkQuery(prompt);
                 handleSparkInquiry(prompt);
               }}
-              className="px-3 py-1.5 rounded-lg border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#141d33] text-[#06427D] dark:text-[#BBBCE4] text-xs font-medium hover:border-[#5420A6] dark:hover:border-[#A9DAF5] transition-colors cursor-pointer text-left"
+              className="px-3.5 py-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] text-xs font-bold hover:border-[#F46653] transition-colors cursor-pointer text-left"
             >
               {prompt}
             </button>
@@ -1718,13 +1697,13 @@ export const GrowthMapView: React.FC = () => {
               }
             }}
             placeholder="Ask Spark about your progress, capabilities, or next milestone..."
-            className="flex-1 px-4 py-2.5 rounded-xl border border-[#dcdff2] dark:border-[#1d2c4e] bg-[#f6f7fc] dark:bg-[#080c18] text-xs text-[#06427D] dark:text-[#e6e9f7] focus:outline-none focus:ring-1 focus:ring-[#5420A6] placeholder:text-[#5D6080]/60"
+            className="ds-input flex-1 px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder:text-[#99A1AF]"
           />
 
           <button
             onClick={() => handleSparkInquiry()}
             disabled={!sparkQuery.trim() || isSparkLoading}
-            className="px-4 py-2.5 rounded-xl bg-[#5420A6] hover:bg-[#45188d] disabled:opacity-40 text-[#FFFFFF] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs"
+            className="duo-button-primary px-5 py-2.5 disabled:opacity-40 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             {isSparkLoading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1740,9 +1719,9 @@ export const GrowthMapView: React.FC = () => {
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-xl bg-[#BBBCE4]/15 dark:bg-[#141d33] border border-[#BBBCE4]/40 dark:border-[#1d2c4e] text-xs text-[#06427D] dark:text-[#BBBCE4] leading-relaxed space-y-2 whitespace-pre-line"
+            className="p-5 rounded-2xl bg-[#FFFAE9] dark:bg-[#EBAB23]/12 border-2 border-[#FFE2A9] dark:border-[#EBAB23]/25 text-xs font-medium text-[#441600] dark:text-[#FAFAF9] leading-relaxed space-y-2 whitespace-pre-line"
           >
-            <div className="flex items-center gap-1.5 font-bold text-[#5420A6] dark:text-[#A9DAF5]">
+            <div className="flex items-center gap-1.5 font-extrabold text-[#AA6B00] dark:text-[#FEC96B]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Spark&apos;s Growth Reflection</span>
             </div>

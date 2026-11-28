@@ -28,7 +28,7 @@ export const MobileNav: React.FC = () => {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#dcdff2] dark:border-[#1d2c4e] bg-[#FFFFFF]/95 dark:bg-[#0e1526]/95 backdrop-blur-md px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] transition-colors">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t-2 border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#1A1A1A]/95 backdrop-blur-xl px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] transition-colors">
       <div className="flex items-center justify-around max-w-md mx-auto">
         {navigationItems.map((item) => {
           const Icon = item.icon;
@@ -48,14 +48,14 @@ export const MobileNav: React.FC = () => {
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center justify-center py-1 px-3 rounded-lg transition-colors cursor-pointer ${
+              className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl transition-all cursor-pointer ${
                 isActive
-                  ? "text-[#5420A6] dark:text-[#A9DAF5] font-bold"
-                  : "text-[#5D6080] dark:text-[#BBBCE4] hover:text-[#06427D] dark:hover:text-[#e6e9f7]"
+                  ? "bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#F46653] font-extrabold"
+                  : "text-[#6A7282] dark:text-[#99A1AF] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9]"
               }`}
             >
               <Icon className="w-4 h-4" />
-              <span className="text-[11px] mt-1 leading-none font-medium">
+              <span className="text-[11px] mt-1 leading-none font-bold tracking-tight">
                 {item.label}
               </span>
             </button>
