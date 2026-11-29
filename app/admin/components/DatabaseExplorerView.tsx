@@ -332,7 +332,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
               data: val,
             })
           }
-          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] hover:bg-[#FFECE6] font-mono text-[10px] font-bold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] hover:bg-[#DDF1F0] font-mono text-[10px] font-bold transition-colors cursor-pointer"
         >
           <Code2 className="w-3 h-3" />
           <span>{label}</span>
@@ -390,7 +390,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
       <div className="p-6 rounded-[28px] bg-[#F2F0E9] dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-soft">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="w-9 h-9 rounded-2xl bg-[#F46653] text-white flex items-center justify-center shadow-xs">
+            <div className="w-9 h-9 rounded-2xl bg-[#2BA29D] text-white flex items-center justify-center shadow-xs">
               <Database className="w-4 h-4" />
             </div>
             <h2 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
@@ -413,7 +413,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
             className="duo-button-secondary px-3.5 py-2 text-xs flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#F46653]" : ""}`}
+              className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#2BA29D]" : ""}`}
             />
             <span>Refresh</span>
           </button>
@@ -438,7 +438,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
               onClick={() => setCategoryFilter("all")}
               className={`px-3 py-1 rounded-full text-[11px] font-extrabold cursor-pointer transition-colors ${
                 categoryFilter === "all"
-                  ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white"
+                  ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white"
                   : "text-[#6A7282] dark:text-[#99A1AF] hover:text-[#1A1A1A] dark:hover:text-white"
               }`}
             >
@@ -450,7 +450,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
                 onClick={() => setCategoryFilter(cat)}
                 className={`px-3 py-1 rounded-full text-[11px] font-extrabold cursor-pointer transition-colors ${
                   categoryFilter === cat
-                    ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white"
+                    ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white"
                     : "text-[#6A7282] dark:text-[#99A1AF] hover:text-[#1A1A1A] dark:hover:text-white"
                 }`}
               >
@@ -469,19 +469,19 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
                 onClick={() => handleTableSelect(t.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-2 border-2 transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border-[#F46653] shadow-xs"
-                    : "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#4A5565] dark:text-[#D1D5DC] hover:border-[#F46653]"
+                    ? "bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border-[#2BA29D] shadow-xs"
+                    : "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#4A5565] dark:text-[#D1D5DC] hover:border-[#2BA29D]"
                 }`}
               >
                 <Table
-                  className={`w-3.5 h-3.5 ${isSelected ? "text-[#F46653]" : "text-[#99A1AF]"}`}
+                  className={`w-3.5 h-3.5 ${isSelected ? "text-[#2BA29D]" : "text-[#99A1AF]"}`}
                 />
                 <span>{t.id}</span>
                 {t.rowCount !== undefined && (
                   <span
                     className={`text-[9.5px] font-bold px-2 py-0.2 rounded-full tabular-nums ${
                       isSelected
-                        ? "bg-[#F46653] text-white"
+                        ? "bg-[#2BA29D] text-white"
                         : "bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#4A5565] dark:text-[#D1D5DC]"
                     }`}
                   >
@@ -537,7 +537,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
 
         {loading ? (
           <div className="py-16 text-center space-y-2">
-            <RefreshCw className="w-6 h-6 text-[#F46653] animate-spin mx-auto" />
+            <RefreshCw className="w-6 h-6 text-[#2BA29D] animate-spin mx-auto" />
             <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF]">
               Querying Supabase table data...
             </p>
@@ -572,7 +572,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
                   return (
                     <tr
                       key={rowId}
-                      className="hover:bg-[#FFF6F2]/60 dark:hover:bg-[#222222]/60 transition-colors"
+                      className="hover:bg-[#EEF8F7]/60 dark:hover:bg-[#222222]/60 transition-colors"
                     >
                       <td className="py-2.5 px-3 text-center text-[#6A7282] font-mono text-[10px]">
                         {idx + 1}
@@ -596,7 +596,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
           <div className="w-full max-w-xl max-h-[85vh] bg-white dark:bg-[#1A1A1A] border-[3px] border-black/15 dark:border-white/15 rounded-[28px] shadow-soft-lg p-6 overflow-hidden flex flex-col space-y-4">
             <div className="flex items-center justify-between pb-3 border-b-2 border-black/8 dark:border-white/10">
               <div className="flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-[#F46653]" />
+                <Code2 className="w-4 h-4 text-[#2BA29D]" />
                 <h3 className="text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9] font-mono">
                   {inspectingJson.title}
                 </h3>

@@ -900,7 +900,7 @@ export default function AdminDashboardPage() {
     return (
       <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center p-4">
         <div className="flex items-center gap-2.5 text-xs text-[#666666] dark:text-[#A3A3A3] font-semibold">
-          <RefreshCw className="w-4 h-4 animate-spin text-[#F46653]" />
+          <RefreshCw className="w-4 h-4 animate-spin text-[#2BA29D]" />
           <span>Verifying access...</span>
         </div>
       </div>
@@ -911,12 +911,12 @@ export default function AdminDashboardPage() {
     return (
       <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center p-4">
         <div className="w-full max-w-sm bg-[#FFFFFF] dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 rounded-[28px] p-6 space-y-4 shadow-soft-lg">
-          <div className="w-11 h-11 rounded-2xl bg-[#FFF6F2] dark:bg-[#222222] border border-[#FFBAAB] dark:border-white/10 flex items-center justify-center text-[#F46653]">
+          <div className="w-11 h-11 rounded-2xl bg-[#EEF8F7] dark:bg-[#222222] border border-[#8FD0CC] dark:border-white/10 flex items-center justify-center text-[#2BA29D]">
             <Lock className="w-5 h-5" />
           </div>
           <div className="space-y-1.5">
             <h1 className="text-base font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
-              Access <span className="font-serif italic text-[#F46653] font-bold">Restricted</span>
+              Access <span className="font-serif italic text-[#2BA29D] font-bold">Restricted</span>
             </h1>
             <p className="text-xs text-[#666666] dark:text-[#A3A3A3] leading-relaxed">
               This area requires administrator permissions. Signed in as{" "}
@@ -987,13 +987,13 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/app"
-              className="p-2 rounded-xl border border-black/10 dark:border-white/10 bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9] hover:border-[#F46653]/40 transition-colors"
+              className="p-2 rounded-xl border border-black/10 dark:border-white/10 bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9] hover:border-[#2BA29D]/40 transition-colors"
               title="Return to App"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
             </Link>
             <span className="text-sm font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
-              Huddle <span className="font-serif italic text-[#F46653] font-bold">Admin</span>
+              Huddle <span className="font-serif italic text-[#2BA29D] font-bold">Admin</span>
             </span>
           </div>
 
@@ -1005,7 +1005,7 @@ export default function AdminDashboardPage() {
               }}
               className={`px-2.5 py-1 rounded-lg border text-xs font-mono transition-colors cursor-pointer ${
                 privacySafeMode
-                  ? "border-[#FFBAAB] dark:border-[#F46653]/40 bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#F46653]"
+                  ? "border-[#8FD0CC] dark:border-[#2BA29D]/40 bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#2BA29D]"
                   : "border-amber-400 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
               }`}
               title="Toggle masking for sensitive emails and IDs"
@@ -1016,7 +1016,7 @@ export default function AdminDashboardPage() {
             <button
               onClick={loadAllAdminData}
               disabled={loading}
-              className="p-2 rounded-xl border border-black/10 dark:border-white/10 bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9] hover:border-[#F46653]/40 transition-colors cursor-pointer"
+              className="p-2 rounded-xl border border-black/10 dark:border-white/10 bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9] hover:border-[#2BA29D]/40 transition-colors cursor-pointer"
               title="Refresh dataset"
             >
               <RefreshCw
@@ -1097,7 +1097,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setActiveTab(tab.id as AdminTab)}
                 className={`px-3.5 py-2.5 font-bold border-b-2 transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                   isActive
-                    ? "border-[#F46653] text-[#F46653]"
+                    ? "border-[#2BA29D] text-[#2BA29D]"
                     : "border-transparent text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9]"
                 }`}
               >
@@ -1106,7 +1106,7 @@ export default function AdminDashboardPage() {
                   <span
                     className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
                       tab.urgent
-                        ? "bg-[#D73525] text-white font-bold"
+                        ? "bg-[#1D7F7B] text-white font-bold"
                         : "bg-[#F2F0E9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border border-black/10 dark:border-white/10"
                     }`}
                   >
@@ -1312,7 +1312,7 @@ export default function AdminDashboardPage() {
                 </span>
                 <button
                   onClick={() => setActiveTab("audit")}
-                  className="text-xs font-bold text-[#F46653] hover:text-[#D73525] transition-colors cursor-pointer"
+                  className="text-xs font-bold text-[#2BA29D] hover:text-[#1D7F7B] transition-colors cursor-pointer"
                 >
                   View full audit log →
                 </button>
@@ -1631,7 +1631,7 @@ export default function AdminDashboardPage() {
                                 inviteCode: sq.inviteCode,
                               });
                             }}
-                            className="p-1.5 rounded-xl border border-black/10 dark:border-white/10 bg-[#F2F0E9]/60 dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9] hover:border-[#F46653]/40 cursor-pointer transition-colors"
+                            className="p-1.5 rounded-xl border border-black/10 dark:border-white/10 bg-[#F2F0E9]/60 dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9] hover:border-[#2BA29D]/40 cursor-pointer transition-colors"
                             title="Edit squad"
                           >
                             <Edit2 className="w-3 h-3" />
@@ -1762,7 +1762,7 @@ export default function AdminDashboardPage() {
                               artifactTitle: t.artifactTitle || "",
                             });
                           }}
-                          className="p-1.5 rounded-xl border border-black/10 dark:border-white/10 bg-[#F2F0E9]/60 dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9] hover:border-[#F46653]/40 cursor-pointer transition-colors"
+                          className="p-1.5 rounded-xl border border-black/10 dark:border-white/10 bg-[#F2F0E9]/60 dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9] hover:border-[#2BA29D]/40 cursor-pointer transition-colors"
                           title="Edit template"
                         >
                           <Edit2 className="w-3 h-3" />

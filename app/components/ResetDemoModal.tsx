@@ -118,15 +118,15 @@ export const ResetDemoModal: React.FC = () => {
 
           <div className="p-4 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-black/8 dark:border-white/10 space-y-2 text-xs font-semibold">
             <div className="flex items-center gap-2 text-[#1A1A1A] dark:text-[#FAFAF9]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#F46653] shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2BA29D] shrink-0" />
               <span>Resets your weekly plan back to Day 1</span>
             </div>
             <div className="flex items-center gap-2 text-[#1A1A1A] dark:text-[#FAFAF9]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#F46653] shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2BA29D] shrink-0" />
               <span>Clears completed lesson marks so you can practice again</span>
             </div>
             <div className="flex items-center gap-2 text-[#1A1A1A] dark:text-[#FAFAF9]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#F46653] shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2BA29D] shrink-0" />
               <span>Restores focus time metrics and progress counters</span>
             </div>
           </div>

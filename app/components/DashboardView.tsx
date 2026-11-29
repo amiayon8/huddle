@@ -156,7 +156,7 @@ export const DashboardView: React.FC = () => {
             <div className="space-y-2">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] leading-[0.95]">
                 Deliberate Practice{" "}
-                <span className="font-serif italic text-[#F46653] font-bold">
+                <span className="font-serif italic text-[#2BA29D] font-bold">
                   Sprints
                 </span>
               </h1>
@@ -173,14 +173,14 @@ export const DashboardView: React.FC = () => {
                 <span className="font-mono text-[11px] uppercase tracking-wider font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Unit Mastery Telemetry
                 </span>
-                <span className="font-mono text-[11px] font-black text-[#F46653]">
+                <span className="font-mono text-[11px] font-black text-[#2BA29D]">
                   [{progressPercentage}% COMPLETE]
                 </span>
               </div>
 
               <div className="relative w-full h-3.5 rounded-full bg-[#F2F0E9] dark:bg-[#222222] border border-black/8 dark:border-white/10 p-0.5 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#F46653] transition-all duration-700 ease-out"
+                  className="h-full rounded-full bg-[#2BA29D] transition-all duration-700 ease-out"
                   style={{ width: `${progressPercentage}%` }}
                 />
               </div>
@@ -220,8 +220,8 @@ export const DashboardView: React.FC = () => {
 
             {/* 2x2 Deepstash Pastel Stat Matrix */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="p-3.5 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D73525] dark:text-[#FFBAAB] flex items-center gap-1">
+              <div className="p-3.5 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25">
+                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D7F7B] dark:text-[#8FD0CC] flex items-center gap-1">
                   <Target className="w-3 h-3" />
                   <span>Tier</span>
                 </div>
@@ -289,7 +289,7 @@ export const DashboardView: React.FC = () => {
           {/* Editorial Section Anchor for Roadmap */}
           <div className="flex items-center justify-between px-2 pt-2 pb-2 border-b-2 border-black/8 dark:border-white/10">
             <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-[#4A5565] dark:text-[#99A1AF]">
-              <Layers className="w-3.5 h-3.5 text-[#F46653]" />
+              <Layers className="w-3.5 h-3.5 text-[#2BA29D]" />
               <span>Pathway</span>
             </div>
             <span className="text-[11px] font-semibold text-[#6A7282] dark:text-[#99A1AF] hidden sm:inline">
@@ -308,7 +308,7 @@ export const DashboardView: React.FC = () => {
                 width: "400px",
                 height: "400px",
                 filter: "blur(70px)",
-                backgroundImage: "linear-gradient(#F46653, #FFE2A9)",
+                backgroundImage: "linear-gradient(#2BA29D, #FFE2A9)",
                 animation: "rotate 5s linear infinite",
                 borderRadius: "30% 70% 70% 30%/30% 30% 70% 70%",
               }}
@@ -402,7 +402,7 @@ export const DashboardView: React.FC = () => {
                             Ready for Lesson {task.dayNumber}? Complete this
                             deliberate exercise to preserve your streak.
                           </p>
-                          <span className="mt-1.5 inline-block text-[10px] font-extrabold text-[#F46653] group-hover:underline">
+                          <span className="mt-1.5 inline-block text-[10px] font-extrabold text-[#2BA29D] group-hover:underline">
                             Ask Spark advice →
                           </span>
                         </div>
@@ -416,10 +416,10 @@ export const DashboardView: React.FC = () => {
                     )}
 
                     {isSelected && (
-                      <div className="relative z-30 mt-4 w-72 sm:w-80 rounded-[24px] bg-white dark:bg-[#1A1A1A] border-[3px] border-[#1A1A1A] dark:border-[#F46653] shadow-[6px_6px_0px_0px_rgba(26,26,26,0.14)] p-5 animate-in fade-in zoom-in-95 duration-150">
+                      <div className="relative z-30 mt-4 w-72 sm:w-80 rounded-[24px] bg-white dark:bg-[#1A1A1A] border-[3px] border-[#1A1A1A] dark:border-[#2BA29D] shadow-[6px_6px_0px_0px_rgba(26,26,26,0.14)] p-5 animate-in fade-in zoom-in-95 duration-150">
                         <div className="flex items-start justify-between gap-3 pb-3 border-b-2 border-black/8 dark:border-white/10">
                           <div>
-                            <span className="ds-eyebrow text-[10px] text-[#F46653]">
+                            <span className="ds-eyebrow text-[10px] text-[#2BA29D]">
                               Lesson {task.dayNumber} •{" "}
                               {task.type.replace("_", " ")}
                             </span>
@@ -448,7 +448,7 @@ export const DashboardView: React.FC = () => {
                           </div>
                           <div className="flex justify-between">
                             <span>Format:</span>
-                            <span className="font-bold text-[#F46653]">
+                            <span className="font-bold text-[#2BA29D]">
                               Video Lesson & Knowledge Test
                             </span>
                           </div>
@@ -584,7 +584,7 @@ export const DashboardView: React.FC = () => {
               <div className="space-y-3">
                 <div className="flex items-center justify-between pb-3 border-b-2 border-black/8 dark:border-white/10">
                   <h2 className="text-sm font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2">
-                    <Users className="w-4 h-4 text-[#F46653]" />
+                    <Users className="w-4 h-4 text-[#2BA29D]" />
                     <span>Micro Squad</span>
                   </h2>
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ECFFF5] dark:bg-[#00B875]/15 text-[#007438] dark:text-[#6EE7B7] border border-[#00B875]/25">
@@ -599,7 +599,7 @@ export const DashboardView: React.FC = () => {
                       <div
                         key={i}
                         className={`relative w-7 h-7 rounded-full border-2 border-white dark:border-[#1A1A1A] flex items-center justify-center text-[10px] font-extrabold ${i < squadCheckedIn
-                          ? "bg-[#F46653] text-white"
+                          ? "bg-[#2BA29D] text-white"
                           : "bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#4A5565] dark:text-[#D1D5DC]"
                           }`}
                       >
@@ -649,7 +649,7 @@ export const DashboardView: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.2 }}
-            className="rounded-[28px] border-2 border-[#FFD8CD] dark:border-[#F46653]/30 bg-[#FFF6F2] dark:bg-[#F46653]/12 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft"
+            className="rounded-[28px] border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30 bg-[#EEF8F7] dark:bg-[#2BA29D]/12 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft"
           >
             <div className="flex items-center gap-3.5">
               <img
@@ -696,7 +696,7 @@ export const DashboardView: React.FC = () => {
               <div className="flex items-start justify-between pb-4 border-b-2 border-black/8 dark:border-white/10 shrink-0">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] text-[10px] font-mono font-bold uppercase tracking-widest border border-[#FFD8CD] dark:border-[#F46653]/30">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] text-[10px] font-mono font-bold uppercase tracking-widest border border-[#C5E3E3] dark:border-[#2BA29D]/30">
                       Huddle Spec // Dossier 1.0
                     </span>
                     <span className="text-[11px] font-mono font-bold text-[#6A7282] dark:text-[#99A1AF]">
@@ -705,7 +705,7 @@ export const DashboardView: React.FC = () => {
                   </div>
                   <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                     Unit 1 Sprint Brief:{" "}
-                    <span className="font-serif italic text-[#F46653] font-bold">
+                    <span className="font-serif italic text-[#2BA29D] font-bold">
                       {userSkill}
                     </span>
                   </h3>
@@ -740,7 +740,7 @@ export const DashboardView: React.FC = () => {
                 {/* Curriculum Milestones List */}
                 <div className="space-y-2.5">
                   <h4 className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] text-xs uppercase tracking-wider font-mono flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#F46653]" />
+                    <Layers className="w-3.5 h-3.5 text-[#2BA29D]" />
                     <span>Curriculum Milestones Manifest ({tasks.length})</span>
                   </h4>
 
@@ -751,7 +751,7 @@ export const DashboardView: React.FC = () => {
                         className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="w-7 h-7 rounded-xl bg-[#FFF6F2] dark:bg-[#F46653]/15 border border-[#FFD8CD] dark:border-[#F46653]/30 text-[#D73525] dark:text-[#FFBAAB] flex items-center justify-center font-mono font-bold text-xs shrink-0">
+                          <span className="w-7 h-7 rounded-xl bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border border-[#C5E3E3] dark:border-[#2BA29D]/30 text-[#1D7F7B] dark:text-[#8FD0CC] flex items-center justify-center font-mono font-bold text-xs shrink-0">
                             {task.dayNumber}
                           </span>
                           <div>
@@ -769,7 +769,7 @@ export const DashboardView: React.FC = () => {
                             Verified
                           </span>
                         ) : task.id === activeTask?.id ? (
-                          <span className="text-[10px] font-extrabold text-[#D73525] dark:text-[#FFBAAB] bg-[#FFF6F2] dark:bg-[#F46653]/15 border border-[#FFD8CD] dark:border-[#F46653]/30 px-2.5 py-1 rounded-full shrink-0">
+                          <span className="text-[10px] font-extrabold text-[#1D7F7B] dark:text-[#8FD0CC] bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border border-[#C5E3E3] dark:border-[#2BA29D]/30 px-2.5 py-1 rounded-full shrink-0">
                             Active
                           </span>
                         ) : (

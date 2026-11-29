@@ -56,12 +56,12 @@ export const CreatorView: React.FC = () => {
     <div className="space-y-8 pb-12 animate-in fade-in duration-150">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-black/8 dark:border-white/10 pb-6">
         <div>
-          <span className="ds-eyebrow text-[#F46653] block mb-1">
+          <span className="ds-eyebrow text-[#2BA29D] block mb-1">
             Curated Guides & Takeaways
           </span>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] leading-none">
             Explore{" "}
-            <span className="font-serif italic text-[#F46653] font-bold">
+            <span className="font-serif italic text-[#2BA29D] font-bold">
               topics
             </span>
           </h1>
@@ -89,7 +89,7 @@ export const CreatorView: React.FC = () => {
               className="w-11 h-11 object-contain shrink-0"
             />
             <div>
-              <span className="ds-eyebrow text-[10px] text-[#D73525] dark:text-[#FFBAAB] block">
+              <span className="ds-eyebrow text-[10px] text-[#1D7F7B] dark:text-[#8FD0CC] block">
                 Start a new skill
               </span>
               <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] mt-0.5">
@@ -101,7 +101,7 @@ export const CreatorView: React.FC = () => {
             onClick={() => setMascotOpen(true)}
             className="duo-button-dark px-5 py-2.5 text-xs flex items-center justify-center gap-2 cursor-pointer self-start sm:self-auto shrink-0"
           >
-            <Zap className="w-3.5 h-3.5 text-[#F46653]" />
+            <Zap className="w-3.5 h-3.5 text-[#2BA29D]" />
             <span>Plan a new topic</span>
           </button>
         </div>
@@ -128,7 +128,7 @@ export const CreatorView: React.FC = () => {
               onClick={() => {
                 setMascotOpen(true);
               }}
-              className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border-2 border-black/10 dark:border-white/10 hover:border-[#F46653] hover:text-[#D73525] dark:hover:text-[#FFBAAB] transition-colors cursor-pointer"
+              className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border-2 border-black/10 dark:border-white/10 hover:border-[#2BA29D] hover:text-[#1D7F7B] dark:hover:text-[#8FD0CC] transition-colors cursor-pointer"
             >
               {skillName}
             </button>
@@ -144,7 +144,7 @@ export const CreatorView: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search guides, topics, and authors..."
-            className="w-full pl-11 pr-5 py-3 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-xs sm:text-sm font-medium text-[#1A1A1A] dark:text-[#FAFAF9] focus:outline-none focus:border-[#F46653] placeholder:text-[#99A1AF] shadow-xs"
+            className="w-full pl-11 pr-5 py-3 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-xs sm:text-sm font-medium text-[#1A1A1A] dark:text-[#FAFAF9] focus:outline-none focus:border-[#2BA29D] placeholder:text-[#99A1AF] shadow-xs"
           />
         </div>
 
@@ -155,7 +155,7 @@ export const CreatorView: React.FC = () => {
               onClick={() => setSelectedTag(tag)}
               className={`px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer border-2 ${
                 selectedTag === tag
-                  ? "bg-[#1A1A1A] dark:bg-[#F46653] border-[#1A1A1A] dark:border-[#F46653] text-white"
+                  ? "bg-[#1A1A1A] dark:bg-[#2BA29D] border-[#1A1A1A] dark:border-[#2BA29D] text-white"
                   : "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#4A5565] dark:text-[#D1D5DC] hover:border-black/25 dark:hover:border-white/25"
               }`}
             >
@@ -204,7 +204,7 @@ export const CreatorView: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-3 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] text-[11px] font-extrabold uppercase tracking-wider border border-[#FFD8CD] dark:border-[#F46653]/30">
+                  <span className="px-3 py-1 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] text-[11px] font-extrabold uppercase tracking-wider border border-[#C5E3E3] dark:border-[#2BA29D]/30">
                     {post.skillTag}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-[#6A7282] dark:text-[#99A1AF] px-2.5 py-1 rounded-full bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10">
@@ -248,7 +248,7 @@ export const CreatorView: React.FC = () => {
               {post.resourceLinks && post.resourceLinks.length > 0 && (
                 <div className="p-4 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10 space-y-2">
                   <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-1.5">
-                    <FileCode className="w-3.5 h-3.5 text-[#F46653]" />
+                    <FileCode className="w-3.5 h-3.5 text-[#2BA29D]" />
                     <span>Attached resources</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
@@ -258,7 +258,7 @@ export const CreatorView: React.FC = () => {
                         href={link.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs text-[#F46653] hover:text-[#D73525] hover:underline font-bold"
+                        className="inline-flex items-center gap-1 text-xs text-[#2BA29D] hover:text-[#1D7F7B] hover:underline font-bold"
                       >
                         <span>{link.title}</span>
                         <ExternalLink className="w-3 h-3 opacity-60" />
@@ -288,12 +288,12 @@ export const CreatorView: React.FC = () => {
                     onClick={() => toggleBookmarkCreatorPost(post.id)}
                     className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 transition-colors cursor-pointer font-bold ${
                       post.bookmarked
-                        ? "text-[#D73525] dark:text-[#FFBAAB] bg-[#FFF6F2] dark:bg-[#F46653]/15 border-[#FFD8CD] dark:border-[#F46653]/30"
-                        : "text-[#4A5565] dark:text-[#D1D5DC] bg-white dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#FFBAAB]"
+                        ? "text-[#1D7F7B] dark:text-[#8FD0CC] bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-[#C5E3E3] dark:border-[#2BA29D]/30"
+                        : "text-[#4A5565] dark:text-[#D1D5DC] bg-white dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#8FD0CC]"
                     }`}
                   >
                     <Bookmark
-                      className={`w-3.5 h-3.5 ${post.bookmarked ? "fill-[#F46653] text-[#F46653]" : ""}`}
+                      className={`w-3.5 h-3.5 ${post.bookmarked ? "fill-[#2BA29D] text-[#2BA29D]" : ""}`}
                     />
                     <span>{post.bookmarked ? "Saved" : "Save"}</span>
                   </button>

@@ -102,12 +102,12 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-3 md:gap-5 shrink-0">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="md:hidden p-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] transition-colors focus:outline-none cursor-pointer relative shrink-0"
+            className="md:hidden p-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D] transition-colors focus:outline-none cursor-pointer relative shrink-0"
             aria-label="Open sidebar navigation"
           >
             <Menu className="w-4 h-4" />
             {unreadNotificationCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F46653]" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#2BA29D]" />
             )}
           </button>
         </div>
@@ -128,10 +128,10 @@ export const Navbar: React.FC = () => {
               </div>
 
               <div
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 border-2 border-[#FFD8CD] dark:border-[#F46653]/30 text-[#D73525] dark:text-[#FFBAAB] font-extrabold text-xs shrink-0 select-none"
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30 text-[#1D7F7B] dark:text-[#8FD0CC] font-extrabold text-xs shrink-0 select-none"
                 title="Mastery points"
               >
-                <Zap className="w-3.5 h-3.5 fill-[#F46653] text-[#F46653]" />
+                <Zap className="w-3.5 h-3.5 fill-[#2BA29D] text-[#2BA29D]" />
                 <span>{user.reputation || 180} XP</span>
               </div>
 
@@ -139,12 +139,12 @@ export const Navbar: React.FC = () => {
                 onClick={() => setActiveTab("squad")}
                 className={`hidden md:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 text-xs font-extrabold tracking-tight transition-all cursor-pointer shrink-0 ${
                   activeTab === "squad"
-                    ? "bg-[#1A1A1A] dark:bg-[#F46653] border-[#1A1A1A] dark:border-[#F46653] text-white"
-                    : "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#364153] dark:text-[#D1D5DC] hover:border-[#FFBAAB] hover:bg-[#FFF6F2] hover:text-[#D73525] dark:hover:bg-[#222222]"
+                    ? "bg-[#1A1A1A] dark:bg-[#2BA29D] border-[#1A1A1A] dark:border-[#2BA29D] text-white"
+                    : "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#364153] dark:text-[#D1D5DC] hover:border-[#8FD0CC] hover:bg-[#EEF8F7] hover:text-[#1D7F7B] dark:hover:bg-[#222222]"
                 }`}
                 title="Accountability squad"
               >
-                <Users className={`w-3.5 h-3.5 ${activeTab === "squad" ? "text-[#F46653] dark:text-white" : "text-[#F46653]"}`} />
+                <Users className={`w-3.5 h-3.5 ${activeTab === "squad" ? "text-[#2BA29D] dark:text-white" : "text-[#2BA29D]"}`} />
                 <span>Squad</span>
               </button>
             </div>
@@ -175,7 +175,7 @@ export const Navbar: React.FC = () => {
               >
                 <Bell className="w-4 h-4" />
                 {unreadNotificationCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F46653]" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#2BA29D]" />
                 )}
               </button>
 
@@ -191,7 +191,7 @@ export const Navbar: React.FC = () => {
                         Notifications
                       </h3>
                       {unreadNotificationCount > 0 && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[11px] text-[#D73525] dark:text-[#FFBAAB] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[11px] text-[#1D7F7B] dark:text-[#8FD0CC] font-bold">
                           {unreadNotificationCount} unread
                         </span>
                       )}
@@ -209,7 +209,7 @@ export const Navbar: React.FC = () => {
                             className={`p-3 rounded-2xl cursor-pointer text-xs transition-colors ${
                               notification.read
                                 ? "text-[#6A7282] dark:text-[#99A1AF] hover:bg-[#FAFAF9] dark:hover:bg-[#222222]"
-                                : "bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#1A1A1A] dark:text-[#FAFAF9] border-2 border-[#FFD8CD] dark:border-[#F46653]/30"
+                                : "bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1A1A1A] dark:text-[#FAFAF9] border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30"
                             }`}
                           >
                             <div className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
@@ -317,7 +317,7 @@ export const Navbar: React.FC = () => {
                           setProfileDropdownOpen(false);
                           router.push("/auth/login");
                         }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#D73525] dark:text-[#FFBAAB] hover:bg-[#FFF6F2] dark:hover:bg-[#F46653]/15 text-left transition-colors cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#1D7F7B] dark:text-[#8FD0CC] hover:bg-[#EEF8F7] dark:hover:bg-[#2BA29D]/15 text-left transition-colors cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>Sign out</span>

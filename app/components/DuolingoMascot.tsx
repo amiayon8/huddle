@@ -63,7 +63,7 @@ export const DuolingoMascot: React.FC<DuolingoMascotProps> = ({
     >
       <div className="flex flex-col sm:flex-row items-start gap-4">
         <div className="flex items-center gap-3 sm:block shrink-0">
-          <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/15 p-1.5 flex items-center justify-center border-2 border-[#FFD8CD] dark:border-[#F46653]/30">
+          <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/15 p-1.5 flex items-center justify-center border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30">
             <img
               src={currentSvg}
               alt="Spark"
@@ -75,7 +75,7 @@ export const DuolingoMascot: React.FC<DuolingoMascotProps> = ({
               <span className="text-xs font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                 Spark
               </span>
-              <span className="text-[10px] text-[#F46653] font-bold uppercase tracking-wider">
+              <span className="text-[10px] text-[#2BA29D] font-bold uppercase tracking-wider">
                 AI Companion
               </span>
             </div>
@@ -88,7 +88,7 @@ export const DuolingoMascot: React.FC<DuolingoMascotProps> = ({
               <span className="text-xs font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                 Spark
               </span>
-              <span className="text-[10px] text-[#F46653] font-extrabold uppercase tracking-wider">
+              <span className="text-[10px] text-[#2BA29D] font-extrabold uppercase tracking-wider">
                 Your AI Companion
               </span>
             </div>
@@ -113,7 +113,7 @@ export const DuolingoMascot: React.FC<DuolingoMascotProps> = ({
 
               <button
                 onClick={() => setMascotOpen(true)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D] text-xs font-bold transition-colors cursor-pointer"
               >
                 <span>{primaryHobby} analogy</span>
                 <ChevronRight className="w-3 h-3 opacity-60" />
@@ -121,7 +121,7 @@ export const DuolingoMascot: React.FC<DuolingoMascotProps> = ({
 
               <button
                 onClick={() => setMascotOpen(true)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D] text-xs font-bold transition-colors cursor-pointer"
               >
                 <span>{targetProfession} context</span>
                 <ChevronRight className="w-3 h-3 opacity-60" />

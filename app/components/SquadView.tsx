@@ -167,13 +167,13 @@ export const SquadView: React.FC = () => {
     <div className="space-y-8 pb-12 animate-in fade-in duration-150">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-black/8 dark:border-white/10 pb-6">
         <div>
-          <div className="flex items-center gap-2 ds-eyebrow text-[#F46653]">
+          <div className="flex items-center gap-2 ds-eyebrow text-[#2BA29D]">
             <Users className="w-3.5 h-3.5" />
             <span>4-Person Micro Squad • Accountability & Peer Momentum</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] mt-1 leading-none">
             Micro{" "}
-            <span className="font-serif italic text-[#F46653] font-bold">
+            <span className="font-serif italic text-[#2BA29D] font-bold">
               Squad
             </span>
           </h1>
@@ -189,13 +189,13 @@ export const SquadView: React.FC = () => {
             onClick={() => setActiveTab("community")}
             className="duo-button-secondary px-4 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-[#F46653]" />
+            <Globe className="w-3.5 h-3.5 text-[#2BA29D]" />
             <span>Browse Communities</span>
           </button>
 
           <button
             onClick={() => setIsJoinModalOpen(true)}
-            className="px-4 py-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D] transition-colors cursor-pointer"
           >
             Join with code
           </button>
@@ -236,19 +236,19 @@ export const SquadView: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-6 rounded-[28px] border-2 border-[#FFD8CD] dark:border-[#F46653]/25 bg-[#FFF6F2] dark:bg-[#F46653]/12 space-y-1.5 shadow-soft">
-          <div className="ds-eyebrow text-[10px] text-[#D73525] dark:text-[#FFBAAB]">
+        <div className="p-6 rounded-[28px] border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 bg-[#EEF8F7] dark:bg-[#2BA29D]/12 space-y-1.5 shadow-soft">
+          <div className="ds-eyebrow text-[10px] text-[#1D7F7B] dark:text-[#8FD0CC]">
             Shared Weekly Target
           </div>
-          <div className="text-2xl font-black tracking-tight text-[#F46653]">
+          <div className="text-2xl font-black tracking-tight text-[#2BA29D]">
             {squad.currentProgress || 8} / {squad.targetProgress || 12}
           </div>
           <div className="text-xs font-semibold text-[#4A5565] dark:text-[#D1D5DC]">
             Milestones verified by members this sprint
           </div>
-          <div className="w-full bg-white/80 dark:bg-[#1A1A1A] h-2.5 rounded-full mt-2 overflow-hidden border border-[#FFD8CD] dark:border-[#F46653]/25">
+          <div className="w-full bg-white/80 dark:bg-[#1A1A1A] h-2.5 rounded-full mt-2 overflow-hidden border border-[#C5E3E3] dark:border-[#2BA29D]/25">
             <div
-              className="bg-[#F46653] h-full rounded-full transition-all"
+              className="bg-[#2BA29D] h-full rounded-full transition-all"
               style={{
                 width: `${Math.round(((squad.currentProgress || 8) / (squad.targetProgress || 12)) * 100)}%`,
               }}
@@ -272,7 +272,7 @@ export const SquadView: React.FC = () => {
             </span>
             <button
               onClick={copyInviteCode}
-              className="text-[#F46653] hover:text-[#D73525] font-extrabold hover:underline cursor-pointer"
+              className="text-[#2BA29D] hover:text-[#1D7F7B] font-extrabold hover:underline cursor-pointer"
             >
               {inviteCopied ? "Copied" : "Copy"}
             </button>
@@ -324,12 +324,12 @@ export const SquadView: React.FC = () => {
                             {member.name}
                           </span>
                           {isCurrentUser && (
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] font-extrabold border border-[#FFD8CD] dark:border-[#F46653]/30">
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] font-extrabold border border-[#C5E3E3] dark:border-[#2BA29D]/30">
                               You
                             </span>
                           )}
                           {member.role === "lead" && (
-                            <Shield className="w-3.5 h-3.5 text-[#F46653]" />
+                            <Shield className="w-3.5 h-3.5 text-[#2BA29D]" />
                           )}
                         </div>
                         <div className="flex items-center gap-2 text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5">
@@ -370,7 +370,7 @@ export const SquadView: React.FC = () => {
                             onClick={() =>
                               handleCheerMember(member.id, member.name)
                             }
-                            className="px-3 py-1 rounded-full border-2 border-black/10 dark:border-white/10 hover:border-[#F46653] hover:bg-[#FFF6F2] text-[#1A1A1A] dark:text-[#FAFAF9] dark:hover:bg-[#F46653]/15 text-xs font-bold transition-colors cursor-pointer"
+                            className="px-3 py-1 rounded-full border-2 border-black/10 dark:border-white/10 hover:border-[#2BA29D] hover:bg-[#EEF8F7] text-[#1A1A1A] dark:text-[#FAFAF9] dark:hover:bg-[#2BA29D]/15 text-xs font-bold transition-colors cursor-pointer"
                           >
                             Cheer
                           </button>
@@ -400,7 +400,7 @@ export const SquadView: React.FC = () => {
           <div className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] p-5 sm:p-6 shadow-soft space-y-4">
             <div className="flex items-center justify-between pb-3 border-b-2 border-black/8 dark:border-white/10">
               <h3 className="text-sm font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-[#F46653]" />
+                <MessageSquare className="w-4 h-4 text-[#2BA29D]" />
                 <span>Squad Discussions & Standups</span>
               </h3>
               <span className="text-[11px] font-bold text-[#6A7282] dark:text-[#99A1AF]">
@@ -440,7 +440,7 @@ export const SquadView: React.FC = () => {
                           </span>
                         )}
                         {msg.type === "standup" && (
-                          <span className="px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
+                          <span className="px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30">
                             Standup
                           </span>
                         )}
@@ -469,7 +469,7 @@ export const SquadView: React.FC = () => {
                     onClick={() => setDiscussionType(type)}
                     className={`px-3 py-1 rounded-full text-[11px] font-extrabold capitalize transition-colors cursor-pointer ${
                       discussionType === type
-                        ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white"
+                        ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white"
                         : "bg-[#F2F0E9] dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#1A1A1A] dark:hover:text-white"
                     }`}
                   >

@@ -50,7 +50,7 @@ export const MobileNav: React.FC = () => {
               onClick={() => setActiveTab(item.id)}
               className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl transition-all cursor-pointer ${
                 isActive
-                  ? "bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#F46653] font-extrabold"
+                  ? "bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#2BA29D] font-extrabold"
                   : "text-[#6A7282] dark:text-[#99A1AF] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9]"
               }`}
             >

@@ -324,7 +324,7 @@ export const ActivityCalendar: React.FC<ActivityCalendarProps> = ({
             onClick={() => setViewMode("heatmap")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${
               viewMode === "heatmap"
-                ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                 : "text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#1A1A1A] dark:hover:text-white"
             }`}
           >
@@ -335,7 +335,7 @@ export const ActivityCalendar: React.FC<ActivityCalendarProps> = ({
             onClick={() => setViewMode("monthly")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${
               viewMode === "monthly"
-                ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                 : "text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#1A1A1A] dark:hover:text-white"
             }`}
           >
@@ -360,15 +360,15 @@ export const ActivityCalendar: React.FC<ActivityCalendarProps> = ({
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-white dark:bg-[#1A1A1A] text-[#F46653] flex items-center justify-center shrink-0">
+        <div className="p-3.5 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 flex items-center gap-3">
+          <div className="w-8 h-8 rounded-xl bg-white dark:bg-[#1A1A1A] text-[#2BA29D] flex items-center justify-center shrink-0">
             <Target className="w-4 h-4" />
           </div>
           <div>
             <div className="text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
               {stats.activeDaysCount} Days ({stats.activeDaysRatio})
             </div>
-            <div className="text-[11px] text-[#D73525] dark:text-[#FFBAAB] font-bold">
+            <div className="text-[11px] text-[#1D7F7B] dark:text-[#8FD0CC] font-bold">
               Active Consistency
             </div>
           </div>
@@ -449,7 +449,7 @@ export const ActivityCalendar: React.FC<ActivityCalendarProps> = ({
                               isPad,
                             )} ${
                               isSelected
-                                ? "ring-2 ring-[#F46653] scale-125 z-10"
+                                ? "ring-2 ring-[#2BA29D] scale-125 z-10"
                                 : "hover:scale-115 hover:z-10"
                             }`}
                             title={
@@ -509,7 +509,7 @@ export const ActivityCalendar: React.FC<ActivityCalendarProps> = ({
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setMonthOffset((prev) => prev - 1)}
-                className="p-1.5 rounded-full border-2 border-black/10 dark:border-white/10 hover:border-[#F46653] text-[#1A1A1A] dark:text-[#FAFAF9] cursor-pointer"
+                className="p-1.5 rounded-full border-2 border-black/10 dark:border-white/10 hover:border-[#2BA29D] text-[#1A1A1A] dark:text-[#FAFAF9] cursor-pointer"
                 title="Previous Month"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -520,7 +520,7 @@ export const ActivityCalendar: React.FC<ActivityCalendarProps> = ({
                 className={`px-3 py-1 rounded-full text-xs font-extrabold border-2 border-black/10 dark:border-white/10 ${
                   monthOffset === 0
                     ? "opacity-40 cursor-not-allowed"
-                    : "hover:border-[#F46653] cursor-pointer text-[#1A1A1A] dark:text-[#FAFAF9]"
+                    : "hover:border-[#2BA29D] cursor-pointer text-[#1A1A1A] dark:text-[#FAFAF9]"
                 }`}
               >
                 Current
@@ -531,7 +531,7 @@ export const ActivityCalendar: React.FC<ActivityCalendarProps> = ({
                 className={`p-1.5 rounded-full border-2 border-black/10 dark:border-white/10 text-[#1A1A1A] dark:text-[#FAFAF9] ${
                   monthOffset >= 0
                     ? "opacity-40 cursor-not-allowed"
-                    : "hover:border-[#F46653] cursor-pointer"
+                    : "hover:border-[#2BA29D] cursor-pointer"
                 }`}
                 title="Next Month"
               >
@@ -571,8 +571,8 @@ export const ActivityCalendar: React.FC<ActivityCalendarProps> = ({
                   className={`h-14 p-1.5 rounded-2xl border-2 flex flex-col justify-between items-start text-left transition-all cursor-pointer ${
                     hasActivity
                       ? "bg-[#ECFFF5] dark:bg-[#00B875]/15 border-[#00B875]/30 hover:border-[#00B875]"
-                      : "bg-white dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#F46653]"
-                  } ${isSelected ? "ring-2 ring-[#F46653] shadow-xs" : ""}`}
+                      : "bg-white dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#2BA29D]"
+                  } ${isSelected ? "ring-2 ring-[#2BA29D] shadow-xs" : ""}`}
                 >
                   <span
                     className={`text-[11px] font-extrabold ${

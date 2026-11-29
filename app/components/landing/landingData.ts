@@ -47,11 +47,11 @@ export const HUDDLE_COURSES: HuddleCourse[] = [
     instructorAvatar: "/avatars/avatar-2.svg",
     minutesPerDay: 20,
     totalDays: 4,
-    bgClass: "bg-[#FFF6F2]",
-    darkBgClass: "dark:bg-[#241614]",
-    accentHex: "#F46653",
-    tintHex: "#FFD8CD",
-    darkTintHex: "#D73525",
+    bgClass: "bg-[#EEF8F7]",
+    darkBgClass: "dark:bg-[#13201F]",
+    accentHex: "#2BA29D",
+    tintHex: "#C5E3E3",
+    darkTintHex: "#1D7F7B",
     summary:
       "Design resilient read/write architectures with single-flight locking, transactional outbox pipelines, and Saga compensation workflows.",
     modules: [

@@ -127,11 +127,11 @@ export const Sidebar: React.FC = () => {
             onClick={() => handleNavClick(item.id)}
             className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-[13px] tracking-tight transition-all duration-150 cursor-pointer ${
               isMatch
-                ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white font-extrabold shadow-sm"
+                ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white font-extrabold shadow-sm"
                 : "text-[#4A5565] dark:text-[#99A1AF] font-bold hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9] hover:bg-[#F2F0E9] dark:hover:bg-[#222222]"
             }`}
           >
-            <Icon className={`w-4 h-4 shrink-0 transition-colors ${isMatch ? "text-[#F46653] dark:text-white" : "text-[#6A7282] dark:text-[#99A1AF]"}`} />
+            <Icon className={`w-4 h-4 shrink-0 transition-colors ${isMatch ? "text-[#2BA29D] dark:text-white" : "text-[#6A7282] dark:text-[#99A1AF]"}`} />
             <span>{item.label}</span>
           </button>
         );
@@ -178,9 +178,9 @@ export const Sidebar: React.FC = () => {
         <div className="p-3 border-t-2 border-black/8 dark:border-white/10 space-y-2">
           <button
             onClick={() => setMascotOpen(true)}
-            className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold tracking-tight bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 text-[#D73525] dark:text-[#FFBAAB] hover:bg-[#FFECE6] dark:hover:bg-[#F46653]/20 transition-colors cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold tracking-tight bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 text-[#1D7F7B] dark:text-[#8FD0CC] hover:bg-[#DDF1F0] dark:hover:bg-[#2BA29D]/20 transition-colors cursor-pointer"
           >
-            <Zap className="w-3.5 h-3.5 fill-[#F46653] text-[#F46653]" />
+            <Zap className="w-3.5 h-3.5 fill-[#2BA29D] text-[#2BA29D]" />
             <span>AI Companion</span>
           </button>
 
@@ -211,7 +211,7 @@ export const Sidebar: React.FC = () => {
                   await logout();
                   router.push("/auth/login");
                 }}
-                className="p-2 rounded-full hover:text-[#D73525] dark:hover:text-[#FFBAAB] hover:bg-[#FFF6F2] dark:hover:bg-[#F46653]/15 transition-colors cursor-pointer"
+                className="p-2 rounded-full hover:text-[#1D7F7B] dark:hover:text-[#8FD0CC] hover:bg-[#EEF8F7] dark:hover:bg-[#2BA29D]/15 transition-colors cursor-pointer"
                 title="Sign out"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -267,9 +267,9 @@ export const Sidebar: React.FC = () => {
               setMascotOpen(true);
               setSidebarOpen(false);
             }}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold tracking-tight bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 text-[#D73525] dark:text-[#FFBAAB] hover:bg-[#FFECE6] transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold tracking-tight bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 text-[#1D7F7B] dark:text-[#8FD0CC] hover:bg-[#DDF1F0] transition-colors cursor-pointer"
           >
-            <Zap className="w-3.5 h-3.5 fill-[#F46653] text-[#F46653]" />
+            <Zap className="w-3.5 h-3.5 fill-[#2BA29D] text-[#2BA29D]" />
             <span>AI Companion</span>
           </button>
         </div>

@@ -150,7 +150,7 @@ export const CommunityView: React.FC = () => {
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30">
             <MessageSquare className="w-3 h-3" />
             <span>Discussion</span>
           </span>
@@ -162,12 +162,12 @@ export const CommunityView: React.FC = () => {
     <div className="space-y-8 pb-12 animate-in fade-in duration-150">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-black/8 dark:border-white/10 pb-6">
         <div>
-          <div className="flex items-center gap-2 ds-eyebrow text-[#F46653]">
+          <div className="flex items-center gap-2 ds-eyebrow text-[#2BA29D]">
             <Globe className="w-3.5 h-3.5" />
             <span>Open Forum & Topic Communities</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] mt-1 leading-none">
-            <span className="font-serif italic text-[#F46653] font-bold">
+            <span className="font-serif italic text-[#2BA29D] font-bold">
               Communities
             </span>
           </h1>
@@ -183,7 +183,7 @@ export const CommunityView: React.FC = () => {
             onClick={() => setActiveTab("squad")}
             className="duo-button-secondary px-4 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
           >
-            <Users className="w-3.5 h-3.5 text-[#F46653]" />
+            <Users className="w-3.5 h-3.5 text-[#2BA29D]" />
             <span>View Micro Squad</span>
           </button>
 
@@ -202,7 +202,7 @@ export const CommunityView: React.FC = () => {
           <h2 className="ds-eyebrow text-[#6A7282] dark:text-[#99A1AF]">
             Explore Communities ({communities.length})
           </h2>
-          <span className="text-xs font-extrabold text-[#F46653]">
+          <span className="text-xs font-extrabold text-[#2BA29D]">
             You are a member of {joinedCommunities.length} communities
           </span>
         </div>
@@ -221,8 +221,8 @@ export const CommunityView: React.FC = () => {
                 }
                 className={`p-5 rounded-[24px] border-2 transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
                   isSelected
-                    ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15 shadow-xs"
-                    : "border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] hover:border-[#F46653]/60"
+                    ? "border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15 shadow-xs"
+                    : "border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] hover:border-[#2BA29D]/60"
                 }`}
               >
                 <div>
@@ -243,7 +243,7 @@ export const CommunityView: React.FC = () => {
                       className={`px-3 py-1 rounded-full text-[11px] font-extrabold transition-colors cursor-pointer ${
                         community.isJoined
                           ? "bg-[#ECFFF5] dark:bg-[#00B875]/15 text-[#007438] dark:text-[#6EE7B7] border border-[#00B875]/25"
-                          : "bg-[#F46653] hover:bg-[#D73525] text-white shadow-xs"
+                          : "bg-[#2BA29D] hover:bg-[#1D7F7B] text-white shadow-xs"
                       }`}
                     >
                       {community.isJoined ? "Joined" : "Join"}
@@ -281,7 +281,7 @@ export const CommunityView: React.FC = () => {
               onClick={() => setSelectedCommunityId("all")}
               className={`px-4 py-1.5 rounded-full font-extrabold transition-colors cursor-pointer border-2 ${
                 selectedCommunityId === "all"
-                  ? "bg-[#1A1A1A] dark:bg-[#F46653] border-[#1A1A1A] dark:border-[#F46653] text-white"
+                  ? "bg-[#1A1A1A] dark:bg-[#2BA29D] border-[#1A1A1A] dark:border-[#2BA29D] text-white"
                   : "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#4A5565] dark:text-[#D1D5DC] hover:border-black/25"
               }`}
             >
@@ -292,7 +292,7 @@ export const CommunityView: React.FC = () => {
               onClick={() => setSelectedCommunityId("joined")}
               className={`px-4 py-1.5 rounded-full font-extrabold transition-colors cursor-pointer border-2 ${
                 selectedCommunityId === "joined"
-                  ? "bg-[#1A1A1A] dark:bg-[#F46653] border-[#1A1A1A] dark:border-[#F46653] text-white"
+                  ? "bg-[#1A1A1A] dark:bg-[#2BA29D] border-[#1A1A1A] dark:border-[#2BA29D] text-white"
                   : "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#4A5565] dark:text-[#D1D5DC] hover:border-black/25"
               }`}
             >
@@ -307,7 +307,7 @@ export const CommunityView: React.FC = () => {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1 rounded-full text-xs font-bold capitalize transition-colors cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30 font-extrabold"
+                    ? "bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30 font-extrabold"
                     : "text-[#6A7282] hover:text-[#1A1A1A] dark:text-[#99A1AF] dark:hover:text-white"
                 }`}
               >
@@ -323,14 +323,14 @@ export const CommunityView: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search discussions & questions..."
-              className="w-full pl-9 pr-4 py-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-xs font-medium text-[#1A1A1A] dark:text-[#FAFAF9] placeholder:text-[#99A1AF] focus:outline-none focus:border-[#F46653]"
+              className="w-full pl-9 pr-4 py-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-xs font-medium text-[#1A1A1A] dark:text-[#FAFAF9] placeholder:text-[#99A1AF] focus:outline-none focus:border-[#2BA29D]"
             />
           </div>
         </div>
 
         {filteredPosts.length === 0 ? (
           <div className="p-12 text-center rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft space-y-3">
-            <MessageSquare className="w-8 h-8 text-[#F46653] mx-auto" />
+            <MessageSquare className="w-8 h-8 text-[#2BA29D] mx-auto" />
             <h3 className="text-base font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
               No discussions found
             </h3>
@@ -419,13 +419,13 @@ export const CommunityView: React.FC = () => {
                         onClick={() => toggleUpvotePost(post.id)}
                         className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 font-extrabold text-xs transition-colors cursor-pointer ${
                           post.userUpvoted
-                            ? "bg-[#FFF6F2] dark:bg-[#F46653]/15 border-[#F46653] text-[#D73525] dark:text-[#FFBAAB]"
-                            : "border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC] hover:border-[#F46653]/60"
+                            ? "bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-[#2BA29D] text-[#1D7F7B] dark:text-[#8FD0CC]"
+                            : "border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC] hover:border-[#2BA29D]/60"
                         }`}
                       >
                         <ThumbsUp
                           className={`w-3.5 h-3.5 ${
-                            post.userUpvoted ? "fill-[#F46653] text-[#F46653]" : ""
+                            post.userUpvoted ? "fill-[#2BA29D] text-[#2BA29D]" : ""
                           }`}
                         />
                         <span>{post.upvotes}</span>

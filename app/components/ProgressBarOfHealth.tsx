@@ -28,7 +28,7 @@ export const ProgressBarOfHealth: React.FC = () => {
             <h2 className="text-base font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
               Your progress
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30">
               {userLevel}
             </span>
             <span className="text-black/15 dark:text-white/15 hidden sm:inline">
@@ -47,7 +47,7 @@ export const ProgressBarOfHealth: React.FC = () => {
         </div>
 
         <div className="text-right">
-          <span className="text-3xl font-black tracking-tight tabular-nums text-[#F46653]">
+          <span className="text-3xl font-black tracking-tight tabular-nums text-[#2BA29D]">
             {progressPercent}%
           </span>
           <span className="block text-[11px] font-bold text-[#6A7282] dark:text-[#99A1AF]">
@@ -59,7 +59,7 @@ export const ProgressBarOfHealth: React.FC = () => {
       <div className="space-y-2">
         <div className="w-full h-2.5 bg-[#F2F0E9] dark:bg-[#222222] rounded-full overflow-hidden">
           <div
-            className="h-full rounded-full bg-[#F46653] transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-[#2BA29D] transition-all duration-500 ease-out"
             style={{ width: `${Math.max(4, progressPercent)}%` }}
           />
         </div>
@@ -104,7 +104,7 @@ export const ProgressBarOfHealth: React.FC = () => {
 
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex items-center gap-1.5 text-xs font-extrabold text-[#F46653] hover:text-[#D73525] transition-colors cursor-pointer shrink-0 self-end sm:self-auto"
+          className="flex items-center gap-1.5 text-xs font-extrabold text-[#2BA29D] hover:text-[#1D7F7B] transition-colors cursor-pointer shrink-0 self-end sm:self-auto"
         >
           <span>{expanded ? "Hide details" : "View details"}</span>
           {expanded ? (

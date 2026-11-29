@@ -308,7 +308,7 @@ export const MascotDrawer: React.FC = () => {
       <div className="w-full sm:w-[480px] bg-white dark:bg-[#1A1A1A] border-l-2 border-black/10 dark:border-white/10 shadow-soft-lg flex flex-col justify-between animate-in slide-in-from-right duration-150">
         <div className="p-4 sm:p-5 border-b-2 border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/15 border-2 border-[#FFD8CD] dark:border-[#F46653]/30 p-1 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30 p-1 flex items-center justify-center shrink-0">
               <img
                 src={mascotMap[currentMascotEmotion] || "/mascot_idle.svg"}
                 alt="Spark"
@@ -333,7 +333,7 @@ export const MascotDrawer: React.FC = () => {
           <div className="flex items-center gap-1.5">
             <button
               onClick={handleStartNewChat}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] text-xs font-extrabold transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D] text-xs font-extrabold transition-colors cursor-pointer"
               title="Start a new conversation"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -344,8 +344,8 @@ export const MascotDrawer: React.FC = () => {
               onClick={() => setShowHistory(!showHistory)}
               className={`p-2 rounded-full border-2 text-xs font-medium transition-colors cursor-pointer ${
                 showHistory
-                  ? "border-[#F46653] text-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15"
-                  : "border-black/10 dark:border-white/10 text-[#6A7282] dark:text-[#99A1AF] hover:border-[#F46653]"
+                  ? "border-[#2BA29D] text-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15"
+                  : "border-black/10 dark:border-white/10 text-[#6A7282] dark:text-[#99A1AF] hover:border-[#2BA29D]"
               }`}
               title="View conversation history"
             >
@@ -397,13 +397,13 @@ export const MascotDrawer: React.FC = () => {
                     onClick={() => handleSelectSession(sess.id)}
                     className={`p-3.5 rounded-2xl border-2 text-left transition-colors cursor-pointer flex items-center justify-between ${
                       isActive
-                        ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15"
-                        : "border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] hover:border-[#F46653]"
+                        ? "border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15"
+                        : "border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] hover:border-[#2BA29D]"
                     }`}
                   >
                     <div className="space-y-1 min-w-0 pr-3">
                       <div className="flex items-center gap-2">
-                        <MessageSquare className="w-3.5 h-3.5 text-[#F46653] shrink-0" />
+                        <MessageSquare className="w-3.5 h-3.5 text-[#2BA29D] shrink-0" />
                         <h5 className="font-extrabold text-xs text-[#1A1A1A] dark:text-[#FAFAF9] truncate">
                           {sess.title}
                         </h5>
@@ -440,7 +440,7 @@ export const MascotDrawer: React.FC = () => {
                 }`}
               >
                 {m.sender === "spark" && (
-                  <div className="w-8 h-8 rounded-xl bg-[#FFF6F2] dark:bg-[#F46653]/15 border border-[#FFD8CD] dark:border-[#F46653]/30 p-1 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border border-[#C5E3E3] dark:border-[#2BA29D]/30 p-1 flex items-center justify-center shrink-0">
                     <img
                       src={m.mascotSvg || "/mascot_idle.svg"}
                       alt="Spark"
@@ -453,7 +453,7 @@ export const MascotDrawer: React.FC = () => {
                   <div
                     className={`p-3.5 rounded-2xl leading-relaxed font-medium ${
                       m.sender === "user"
-                        ? "bg-[#F46653] text-white font-semibold"
+                        ? "bg-[#2BA29D] text-white font-semibold"
                         : "bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border-2 border-black/8 dark:border-white/10"
                     }`}
                   >
@@ -478,7 +478,7 @@ export const MascotDrawer: React.FC = () => {
 
             {isThinking && (
               <div className="flex items-center gap-2.5 text-[#6A7282] dark:text-[#99A1AF] text-xs py-2">
-                <div className="w-8 h-8 rounded-xl bg-[#FFF6F2] dark:bg-[#F46653]/15 border border-[#FFD8CD] dark:border-[#F46653]/30 p-1 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border border-[#C5E3E3] dark:border-[#2BA29D]/30 p-1 flex items-center justify-center shrink-0">
                   <img
                     src="/mascot_thinking.svg"
                     alt="Thinking"
@@ -486,7 +486,7 @@ export const MascotDrawer: React.FC = () => {
                   />
                 </div>
                 <div className="p-2.5 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border-2 border-black/8 dark:border-white/10 text-xs font-semibold flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 border-2 border-[#F46653] border-t-transparent rounded-full animate-spin" />
+                  <div className="w-2.5 h-2.5 border-2 border-[#2BA29D] border-t-transparent rounded-full animate-spin" />
                   <span>Thinking...</span>
                 </div>
               </div>
@@ -511,7 +511,7 @@ export const MascotDrawer: React.FC = () => {
                   key={index}
                   type="button"
                   onClick={() => handleQuickQuestion(prompt)}
-                  className="px-3 py-1.5 rounded-full bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 text-[#1A1A1A] dark:text-[#FAFAF9] text-[11px] font-bold hover:border-[#F46653] transition-colors shrink-0 cursor-pointer"
+                  className="px-3 py-1.5 rounded-full bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 text-[#1A1A1A] dark:text-[#FAFAF9] text-[11px] font-bold hover:border-[#2BA29D] transition-colors shrink-0 cursor-pointer"
                 >
                   {prompt}
                 </button>

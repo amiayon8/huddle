@@ -58,7 +58,7 @@ export const SearchModal: React.FC = () => {
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
       <div className="w-full max-w-2xl bg-white dark:bg-[#1A1A1A] border-[3px] border-black/15 dark:border-white/15 rounded-[28px] shadow-soft-lg overflow-hidden flex flex-col max-h-[80vh]">
         <div className="p-4 sm:p-5 border-b-2 border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] flex items-center gap-3">
-          <Search className="w-4 h-4 text-[#F46653] shrink-0" />
+          <Search className="w-4 h-4 text-[#2BA29D] shrink-0" />
           <input
             type="text"
             autoFocus
@@ -88,7 +88,7 @@ export const SearchModal: React.FC = () => {
                     <button
                       key={rs}
                       onClick={() => setQuery(rs)}
-                      className="px-3.5 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-bold text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-bold text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D] transition-colors cursor-pointer"
                     >
                       {rs}
                     </button>
@@ -108,7 +108,7 @@ export const SearchModal: React.FC = () => {
                         setSearchOpen(false);
                         setActiveTab("explore");
                       }}
-                      className="px-3.5 py-1.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 border-2 border-[#FFD8CD] dark:border-[#F46653]/30 text-[#D73525] dark:text-[#FFBAAB] text-xs font-extrabold hover:bg-[#FFECE6] transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30 text-[#1D7F7B] dark:text-[#8FD0CC] text-xs font-extrabold hover:bg-[#DDF1F0] transition-colors cursor-pointer"
                     >
                       {st}
                     </button>
@@ -131,7 +131,7 @@ export const SearchModal: React.FC = () => {
                           setSearchOpen(false);
                           setActiveTab("explore");
                         }}
-                        className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 hover:border-[#F46653] hover:bg-[#FFF6F2]/50 dark:hover:bg-[#222222] cursor-pointer flex items-center justify-between transition-colors"
+                        className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 hover:border-[#2BA29D] hover:bg-[#EEF8F7]/50 dark:hover:bg-[#222222] cursor-pointer flex items-center justify-between transition-colors"
                       >
                         <div className="flex items-center gap-3">
                           <img
@@ -148,7 +148,7 @@ export const SearchModal: React.FC = () => {
                             </div>
                           </div>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#F46653]" />
+                        <ArrowRight className="w-4 h-4 text-[#2BA29D]" />
                       </div>
                     ))}
                   </div>
@@ -168,7 +168,7 @@ export const SearchModal: React.FC = () => {
                           setSearchOpen(false);
                           setActiveTab("explore");
                         }}
-                        className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 hover:border-[#F46653] hover:bg-[#FFF6F2]/50 dark:hover:bg-[#222222] cursor-pointer transition-colors"
+                        className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 hover:border-[#2BA29D] hover:bg-[#EEF8F7]/50 dark:hover:bg-[#222222] cursor-pointer transition-colors"
                       >
                         <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                           {p.title}

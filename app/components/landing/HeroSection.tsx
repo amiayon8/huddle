@@ -17,9 +17,9 @@ const FLOATING_COURSE_CARDS = [
     title: "System Architecture",
     tag: "Day 1–4 Sprint",
     stat: "Redis • Outbox • Sagas",
-    bg: "bg-[#FFF6F2] dark:bg-[#241614]",
-    accent: "bg-[#F46653]",
-    textColor: "text-[#D73525] dark:text-[#FFBAAB]",
+    bg: "bg-[#EEF8F7] dark:bg-[#13201F]",
+    accent: "bg-[#2BA29D]",
+    textColor: "text-[#1D7F7B] dark:text-[#8FD0CC]",
     pos: "left-[-14%] top-[10%] w-[145px] md:left-[-1%] md:top-[18%] md:w-[210px] z-20",
     blur: "",
     rotate: -12,
@@ -180,7 +180,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="absolute top-0 left-0 right-0 cursor-pointer origin-center will-change-transform"
               >
                 <div className="relative bg-white/95 dark:bg-[#1A1A1A]/95 backdrop-blur-md border-[3px] border-black/8 dark:border-white/12 rounded-[1.5rem] p-2.5 pr-5 flex items-center gap-3 shadow-soft-lg hover:scale-[1.02] transition-transform">
-                  <div className="w-10 h-10 rounded-full bg-[#FFF6F2] dark:bg-[#222222] border border-[#FFBAAB]/50 dark:border-white/10 p-1 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#EEF8F7] dark:bg-[#222222] border border-[#8FD0CC]/50 dark:border-white/10 p-1 flex items-center justify-center shrink-0">
                     <img
                       src={notif.avatar}
                       alt={notif.title}
@@ -216,12 +216,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           >
             <span className="block lg:whitespace-nowrap">
               <span className="inline">Replace </span>
-              <span className="line-through decoration-[#F46653] decoration-[5px] md:decoration-[8px] text-[#6A7282] dark:text-[#99A1AF]">
+              <span className="line-through decoration-[#2BA29D] decoration-[5px] md:decoration-[8px] text-[#6A7282] dark:text-[#99A1AF]">
                 tutorial hell
               </span>
             </span>
             <span className="block lg:whitespace-nowrap">
-              with <span className="text-[#F46653]">focused sprints</span>
+              with <span className="text-[#2BA29D]">focused sprints</span>
             </span>
           </motion.h1>
 
@@ -244,7 +244,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {isAuthenticated ? (
               <Link
                 href="/app"
-                className="relative overflow-hidden font-extrabold transition-all duration-200 active:translate-y-[2px] active:border-b-2 flex items-center justify-center tracking-tight group bg-[#F46653] text-white border-[#D73525] hover:bg-[#D73525] hover:border-[#B20000] py-4 w-full sm:w-auto h-16 md:h-20 text-lg md:text-xl rounded-full px-10 md:px-12 shadow-xl shadow-[#F46653]/25 border-b-[6px]"
+                className="relative overflow-hidden font-extrabold transition-all duration-200 active:translate-y-[2px] active:border-b-2 flex items-center justify-center tracking-tight group bg-[#2BA29D] text-white border-[#1D7F7B] hover:bg-[#1D7F7B] hover:border-[#125C59] py-4 w-full sm:w-auto h-16 md:h-20 text-lg md:text-xl rounded-full px-10 md:px-12 shadow-xl shadow-[#2BA29D]/25 border-b-[6px]"
               >
                 <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-shine" />
                 <span className="relative z-10 flex items-center justify-center gap-2.5">
@@ -255,7 +255,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ) : (
               <Link
                 href="/auth/signup"
-                className="relative overflow-hidden font-extrabold transition-all duration-200 active:translate-y-[2px] active:border-b-2 flex items-center justify-center tracking-tight group bg-[#F46653] text-white border-[#D73525] hover:bg-[#D73525] hover:border-[#B20000] py-4 w-full sm:w-auto h-16 md:h-20 text-lg md:text-xl rounded-full px-10 md:px-12 shadow-xl shadow-[#F46653]/25 border-b-[6px]"
+                className="relative overflow-hidden font-extrabold transition-all duration-200 active:translate-y-[2px] active:border-b-2 flex items-center justify-center tracking-tight group bg-[#2BA29D] text-white border-[#1D7F7B] hover:bg-[#1D7F7B] hover:border-[#125C59] py-4 w-full sm:w-auto h-16 md:h-20 text-lg md:text-xl rounded-full px-10 md:px-12 shadow-xl shadow-[#2BA29D]/25 border-b-[6px]"
               >
                 <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-shine" />
                 <span className="relative z-10 flex items-center justify-center gap-2.5">
@@ -268,17 +268,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={isAuthenticated ? onBrowseCourses : onTryDemo}
-              className="relative overflow-hidden font-extrabold transition-all duration-200 active:translate-y-[2px] active:border-b-2 flex items-center justify-center tracking-tight group bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:bg-[#FFF6F2] dark:hover:bg-[#222222] hover:text-[#D73525] dark:hover:text-[#FFBAAB] shadow-sm py-4 w-full sm:w-auto h-16 md:h-20 text-lg md:text-xl rounded-full px-10 md:px-12 border-[3px] border-b-[6px] border-black/10 dark:border-white/15 hover:border-[#FFBAAB] cursor-pointer"
+              className="relative overflow-hidden font-extrabold transition-all duration-200 active:translate-y-[2px] active:border-b-2 flex items-center justify-center tracking-tight group bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:bg-[#EEF8F7] dark:hover:bg-[#222222] hover:text-[#1D7F7B] dark:hover:text-[#8FD0CC] shadow-sm py-4 w-full sm:w-auto h-16 md:h-20 text-lg md:text-xl rounded-full px-10 md:px-12 border-[3px] border-b-[6px] border-black/10 dark:border-white/15 hover:border-[#8FD0CC] cursor-pointer"
             >
               <span className="relative z-10 flex items-center justify-center gap-2.5">
                 {isAuthenticated ? (
                   <>
-                    <Compass className="w-5 h-5 text-[#F46653]" />
+                    <Compass className="w-5 h-5 text-[#2BA29D]" />
                     <span>Browse All Courses</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-5 h-5 fill-[#F46653] text-[#F46653]" />
+                    <Play className="w-5 h-5 fill-[#2BA29D] text-[#2BA29D]" />
                     <span>Try Live Demo</span>
                   </>
                 )}

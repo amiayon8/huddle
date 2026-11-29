@@ -97,7 +97,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
         );
       } else if (token.startsWith('`') && token.endsWith('`')) {
         pieces.push(
-          <code key={`${baseKey}-c-${count++}`} className="px-1.5 py-0.5 rounded-lg bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[11px] font-bold text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
+          <code key={`${baseKey}-c-${count++}`} className="px-1.5 py-0.5 rounded-lg bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[11px] font-bold text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30">
             {token.slice(1, -1)}
           </code>
         );
@@ -110,7 +110,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
             href={linkUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-[#F46653] hover:text-[#D73525] hover:underline font-bold inline-flex items-center gap-0.5"
+            className="text-[#2BA29D] hover:text-[#1D7F7B] hover:underline font-bold inline-flex items-center gap-0.5"
           >
             {linkText}
           </a>
@@ -190,7 +190,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
 
       if (line.startsWith('> ')) {
         result.push(
-          <blockquote key={`quote-${blockIndex++}`} className="my-2 pl-3.5 py-2 border-l-4 border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/12 text-xs italic font-serif text-[#4A5565] dark:text-[#D1D5DC] rounded-r-xl">
+          <blockquote key={`quote-${blockIndex++}`} className="my-2 pl-3.5 py-2 border-l-4 border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/12 text-xs italic font-serif text-[#4A5565] dark:text-[#D1D5DC] rounded-r-xl">
             {renderMathAndText(line.slice(2))}
           </blockquote>
         );
@@ -200,7 +200,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
       if (line.trim().startsWith('- ') || line.trim().startsWith('* ')) {
         result.push(
           <div key={`li-${blockIndex++}`} className="flex items-start gap-2.5 my-1 text-xs text-[#364153] dark:text-[#D1D5DC] pl-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F46653] mt-1.5 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2BA29D] mt-1.5 shrink-0" />
             <div className="flex-1 leading-relaxed">
               {renderMathAndText(line.trim().slice(2))}
             </div>
@@ -213,7 +213,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
       if (numMatch) {
         result.push(
           <div key={`num-${blockIndex++}`} className="flex items-start gap-2 my-1 text-xs text-[#364153] dark:text-[#D1D5DC] pl-1">
-            <span className="font-extrabold text-[#F46653] shrink-0 text-[11px]">{numMatch[1]}.</span>
+            <span className="font-extrabold text-[#2BA29D] shrink-0 text-[11px]">{numMatch[1]}.</span>
             <div className="flex-1 leading-relaxed">
               {renderMathAndText(numMatch[2])}
             </div>
