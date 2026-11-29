@@ -127,6 +127,11 @@ export function parseWatchTimeToMinutes(watchTime: string): number {
   return Math.max(1, Math.round(totalSeconds / 60));
 }
 
+export function getCourseVideoUrl(courseId: CourseId, videoId: number): string {
+  const folder = courseId === HTML_COURSE_ID ? "html" : "calculus";
+  return `/huddle/${folder}/${videoId}.mp4`;
+}
+
 export function getCourseTaskId(
   courseId: CourseId,
   dayNumber: number,
@@ -232,7 +237,10 @@ export function buildSprintTaskFromCourseDay(
     evidenceVerified: options?.evidenceVerified,
     courseId: course.id,
     totalWatchTime: day.totalWatchTime,
-    videos: day.videos,
+    videos: day.videos.map((v) => ({
+      ...v,
+      url: getCourseVideoUrl(course.id, v.videoId),
+    })),
     quiz: day.quiz,
     challenge,
   };

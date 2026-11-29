@@ -148,6 +148,7 @@ export interface CourseVideoItem {
   videoId: number;
   title: string;
   duration: string;
+  url?: string;
 }
 
 export type CourseQuizOptionKey = "A" | "B" | "C" | "D";

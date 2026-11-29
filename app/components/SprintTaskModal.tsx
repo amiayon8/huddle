@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useHuddle } from "../context/HuddleContext";
 import { SprintTask, PracticeSessionProgress } from "../types/huddle";
-import { getCourseDayByTaskId } from "../lib/courseCatalog";
+import { getCourseDayByTaskId, getCourseVideoUrl } from "../lib/courseCatalog";
 import type { CourseQuizOptionKey } from "../types/huddle";
 import { MathText } from "./MarkdownRenderer";
 
@@ -75,6 +75,8 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
   const challenge = day.challenge || null;
 
   const [stage, setStage] = useState<ModalStage>("videos");
+  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const [videoLoadError, setVideoLoadError] = useState(false);
   const [watchedVideoIds, setWatchedVideoIds] = useState<number[]>(() =>
     task.completed || savedProgress?.videoCompleted
       ? day.videos.map((v) => v.videoId)
@@ -287,32 +289,77 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
               </div>
 
               <div className="space-y-2.5">
-                {day.videos.map((v) => {
-                  const watched = watchedVideoIds.includes(v.videoId);
+                {day.videos.length > 0 && (() => {
+                  const activeVideo =
+                    day.videos[activeVideoIndex] || day.videos[0];
+                  const videoSrc =
+                    activeVideo.url ||
+                    getCourseVideoUrl(course.id, activeVideo.videoId);
                   return (
-                    <button
+                    <div className="rounded-2xl overflow-hidden border-2 border-black/15 dark:border-white/15 bg-black">
+                      <video
+                        key={videoSrc}
+                        src={videoSrc}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        onLoadedData={() => setVideoLoadError(false)}
+                        onError={() => setVideoLoadError(true)}
+                        onEnded={() => {
+                          if (!watchedVideoIds.includes(activeVideo.videoId)) {
+                            toggleVideoWatched(activeVideo.videoId);
+                          }
+                        }}
+                        className="w-full aspect-video bg-black"
+                      />
+                      <div className="px-4 py-2.5 bg-[#1A1A1A] text-white flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-bold truncate">
+                          Now Playing: #{activeVideo.videoId} {activeVideo.title}
+                        </span>
+                        <span className="text-[#99A1AF]">{videoSrc}</span>
+                      </div>
+                      {videoLoadError && (
+                        <div className="px-4 py-2.5 bg-[#FFFAE9] text-[#884B00] text-xs font-semibold border-t border-[#FFE2A9]">
+                          Video file not found at <code>public{videoSrc}</code>. Place your MP4 at{" "}
+                          <code>public{videoSrc}</code> to play it here.
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
+
+                {day.videos.map((v, vIdx) => {
+                  const watched = watchedVideoIds.includes(v.videoId);
+                  const isPlaying = vIdx === activeVideoIndex;
+                  return (
+                    <div
                       key={v.videoId}
-                      type="button"
-                      onClick={() => toggleVideoWatched(v.videoId)}
-                      className={`w-full p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-4 cursor-pointer ${
-                        watched
+                      className={`w-full p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${
+                        isPlaying
+                          ? "bg-[#FFF6F2] dark:bg-[#F46653]/12 border-[#F46653]"
+                          : watched
                           ? "bg-[#ECFFF5] dark:bg-[#00B875]/12 border-[#00B875]"
                           : "bg-[#FAFAF9] dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#F46653]/60"
                       }`}
                     >
-                      <div className="flex items-center gap-3.5 min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveVideoIndex(vIdx);
+                          setVideoLoadError(false);
+                        }}
+                        className="flex items-center gap-3.5 min-w-0 flex-1 text-left cursor-pointer"
+                      >
                         <div
                           className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${
-                            watched
+                            isPlaying
+                              ? "bg-[#F46653] text-white"
+                              : watched
                               ? "bg-[#00B875] text-white"
-                              : "bg-[#FFF6F2] dark:bg-[#2D2D2D] text-[#F46653] border border-[#FFD8CD] dark:border-white/10"
+                              : "bg-white dark:bg-[#2D2D2D] text-[#F46653] border border-[#FFD8CD] dark:border-white/10"
                           }`}
                         >
-                          {watched ? (
-                            <Check className="w-4 h-4 stroke-[3]" />
-                          ) : (
-                            `#${v.videoId}`
-                          )}
+                          #{v.videoId}
                         </div>
                         <div className="min-w-0">
                           <div className="text-sm font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2">
@@ -324,17 +371,21 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                             <span>Duration: {v.duration}</span>
                           </div>
                         </div>
-                      </div>
-                      <span
-                        className={`px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 ${
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleVideoWatched(v.videoId)}
+                        className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold shrink-0 cursor-pointer flex items-center gap-1 ${
                           watched
-                            ? "bg-[#00B875]/15 text-[#007438] dark:text-[#6EE7B7]"
-                            : "bg-white dark:bg-[#1A1A1A] text-[#6A7282] border border-black/10 dark:border-white/10"
+                            ? "bg-[#00B875] text-white"
+                            : "bg-white dark:bg-[#1A1A1A] text-[#6A7282] border border-black/10 dark:border-white/10 hover:border-[#00B875]"
                         }`}
                       >
-                        {watched ? "Watched" : "Mark Watched"}
-                      </span>
-                    </button>
+                        {watched && <Check className="w-3 h-3 stroke-[3]" />}
+                        <span>{watched ? "Watched" : "Mark Watched"}</span>
+                      </button>
+                    </div>
                   );
                 })}
               </div>
