@@ -87,7 +87,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="font-sans selection:bg-[#F46653] selection:text-white relative min-h-screen bg-[#FAFAF9] dark:bg-[#111111] text-[#1A1A1A] dark:text-[#FAFAF9] overflow-x-clip">
+    <div className="font-sans selection:bg-[#2BA29D] selection:text-white relative min-h-screen bg-[#FAFAF9] dark:bg-[#111111] text-[#1A1A1A] dark:text-[#FAFAF9] overflow-x-clip">
       <LandingNavbar
         shouldHideNav={shouldHideNav}
         isAuthenticated={isAuthenticated}

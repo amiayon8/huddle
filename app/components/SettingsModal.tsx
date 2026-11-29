@@ -106,7 +106,7 @@ export const SettingsModal: React.FC = () => {
             onClick={() => setActiveTab("account")}
             className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold text-left transition-colors cursor-pointer ${
               activeTab === "account"
-                ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                 : "text-[#4A5565] dark:text-[#D1D5DC] hover:bg-[#F2F0E9] dark:hover:bg-[#2D2D2D]"
             }`}
           >
@@ -118,7 +118,7 @@ export const SettingsModal: React.FC = () => {
             onClick={() => setActiveTab("appearance")}
             className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold text-left transition-colors cursor-pointer ${
               activeTab === "appearance"
-                ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                 : "text-[#4A5565] dark:text-[#D1D5DC] hover:bg-[#F2F0E9] dark:hover:bg-[#2D2D2D]"
             }`}
           >
@@ -130,7 +130,7 @@ export const SettingsModal: React.FC = () => {
             onClick={() => setActiveTab("assistant")}
             className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold text-left transition-colors cursor-pointer ${
               activeTab === "assistant"
-                ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                 : "text-[#4A5565] dark:text-[#D1D5DC] hover:bg-[#F2F0E9] dark:hover:bg-[#2D2D2D]"
             }`}
           >
@@ -143,7 +143,7 @@ export const SettingsModal: React.FC = () => {
               onClick={() => setActiveTab("demo")}
               className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-extrabold text-left transition-colors cursor-pointer ${
                 activeTab === "demo"
-                  ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                  ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                   : "text-[#4A5565] dark:text-[#D1D5DC] hover:bg-[#F2F0E9] dark:hover:bg-[#2D2D2D]"
               }`}
             >
@@ -155,7 +155,7 @@ export const SettingsModal: React.FC = () => {
           <div className="pt-2 border-t-2 border-black/8 dark:border-white/10">
             <button
               onClick={handleSignOut}
-              className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-bold text-[#D73525] dark:text-[#FFBAAB] hover:bg-[#FFF6F2] dark:hover:bg-[#F46653]/15 text-left transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-bold text-[#1D7F7B] dark:text-[#8FD0CC] hover:bg-[#EEF8F7] dark:hover:bg-[#2BA29D]/15 text-left transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign out</span>
@@ -259,8 +259,8 @@ export const SettingsModal: React.FC = () => {
                   onClick={() => setTheme("light")}
                   className={`p-4 rounded-2xl border-2 text-left flex flex-col gap-2 transition-colors cursor-pointer ${
                     theme === "light"
-                      ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15"
-                      : "border-black/10 dark:border-white/10 hover:border-[#F46653]"
+                      ? "border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15"
+                      : "border-black/10 dark:border-white/10 hover:border-[#2BA29D]"
                   }`}
                 >
                   <Sun className="w-5 h-5 text-[#EBAB23]" />
@@ -278,11 +278,11 @@ export const SettingsModal: React.FC = () => {
                   onClick={() => setTheme("dark")}
                   className={`p-4 rounded-2xl border-2 text-left flex flex-col gap-2 transition-colors cursor-pointer ${
                     theme === "dark"
-                      ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15"
-                      : "border-black/10 dark:border-white/10 hover:border-[#F46653]"
+                      ? "border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15"
+                      : "border-black/10 dark:border-white/10 hover:border-[#2BA29D]"
                   }`}
                 >
-                  <Moon className="w-5 h-5 text-[#F46653]" />
+                  <Moon className="w-5 h-5 text-[#2BA29D]" />
                   <div>
                     <span className="font-black block text-[#1A1A1A] dark:text-[#FAFAF9]">
                       Dark
@@ -313,7 +313,7 @@ export const SettingsModal: React.FC = () => {
                   onClick={toggleSparkDismissal}
                   className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${
                     !isSparkDismissed
-                      ? "bg-[#F46653]"
+                      ? "bg-[#2BA29D]"
                       : "bg-[#D1D5DC] dark:bg-[#2D2D2D]"
                   }`}
                 >

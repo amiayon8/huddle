@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center p-4 sm:p-6 selection:bg-[#F46653] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center p-4 sm:p-6 selection:bg-[#2BA29D] selection:text-white">
       <div className="w-full max-w-md bg-white dark:bg-[#1A1A1A] border-[2px] border-black/10 dark:border-white/10 rounded-[32px] shadow-soft-lg p-7 sm:p-9 space-y-6 animate-in fade-in duration-150">
         <div className="flex items-center gap-3.5">
           <img
@@ -52,9 +52,9 @@ export default function ForgotPasswordPage() {
             className="w-10 h-10 rounded-2xl object-contain shrink-0"
           />
           <div>
-            <span className="ds-eyebrow text-[#F46653] block mb-0.5">Account Recovery</span>
+            <span className="ds-eyebrow text-[#2BA29D] block mb-0.5">Account Recovery</span>
             <h1 className="text-2xl font-black tracking-tighter leading-none text-[#1A1A1A] dark:text-[#FAFAF9]">
-              Reset your <span className="font-serif italic text-[#F46653] font-bold">password</span>
+              Reset your <span className="font-serif italic text-[#2BA29D] font-bold">password</span>
             </h1>
             <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-1">
               Enter your account email to receive a recovery link.
@@ -87,7 +87,7 @@ export default function ForgotPasswordPage() {
             <div className="pt-2">
               <Link
                 href="/auth/login"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F46653] hover:text-[#D73525] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2BA29D] hover:text-[#1D7F7B] hover:underline"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to sign in</span>

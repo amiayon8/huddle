@@ -126,7 +126,7 @@ export const AuthModal: React.FC = () => {
         </button>
 
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-11 h-11 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/15 border-2 border-[#FFD8CD] dark:border-[#F46653]/30 p-1.5 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30 p-1.5 flex items-center justify-center shrink-0">
             <img
               src="/mascot_idle.svg"
               alt="Spark"
@@ -180,7 +180,7 @@ export const AuthModal: React.FC = () => {
 
             <button
               onClick={handleDemoLogin}
-              className="w-full py-2 flex items-center justify-center gap-2 text-center text-xs font-bold text-[#6A7282] hover:text-[#F46653] dark:text-[#99A1AF] transition-colors cursor-pointer"
+              className="w-full py-2 flex items-center justify-center gap-2 text-center text-xs font-bold text-[#6A7282] hover:text-[#2BA29D] dark:text-[#99A1AF] transition-colors cursor-pointer"
             >
               <span>Continue with demo account</span>
             </button>
@@ -238,7 +238,7 @@ export const AuthModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setMode("forgot")}
-                    className="text-[11px] font-bold text-[#F46653] hover:underline cursor-pointer"
+                    className="text-[11px] font-bold text-[#2BA29D] hover:underline cursor-pointer"
                   >
                     Forgot password?
                   </button>
@@ -277,7 +277,7 @@ export const AuthModal: React.FC = () => {
                 setErrorMessage(null);
                 setMode(mode === "signup" ? "login" : "signup");
               }}
-              className="w-full text-center text-xs font-bold text-[#6A7282] hover:text-[#F46653] dark:text-[#99A1AF] pt-1 cursor-pointer"
+              className="w-full text-center text-xs font-bold text-[#6A7282] hover:text-[#2BA29D] dark:text-[#99A1AF] pt-1 cursor-pointer"
             >
               {mode === "signup"
                 ? "Already have an account? Sign in"
@@ -320,7 +320,7 @@ export const AuthModal: React.FC = () => {
             <button
               type="button"
               onClick={() => setMode("login")}
-              className="w-full text-center text-xs font-bold text-[#6A7282] hover:text-[#F46653] dark:text-[#99A1AF] pt-1 cursor-pointer"
+              className="w-full text-center text-xs font-bold text-[#6A7282] hover:text-[#2BA29D] dark:text-[#99A1AF] pt-1 cursor-pointer"
             >
               Return to sign in
             </button>

@@ -73,7 +73,7 @@ export const DailyNudgeModal: React.FC = () => {
       <div className="relative w-full max-w-lg rounded-[28px] border-[3px] border-black/15 dark:border-white/15 bg-white dark:bg-[#1A1A1A] p-6 sm:p-7 shadow-soft-lg space-y-6 animate-in zoom-in-95 duration-150">
         <div className="flex items-start justify-between gap-4 border-b-2 border-black/8 dark:border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/15 border-2 border-[#FFD8CD] dark:border-[#F46653]/30 flex items-center justify-center text-[#F46653]">
+            <div className="w-10 h-10 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30 flex items-center justify-center text-[#2BA29D]">
               <Bell className="w-4 h-4" />
             </div>
             <div>
@@ -111,7 +111,7 @@ export const DailyNudgeModal: React.FC = () => {
             }
             className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${
               dailyNudgeSettings.enabled
-                ? "bg-[#F46653]"
+                ? "bg-[#2BA29D]"
                 : "bg-[#D1D5DC] dark:bg-[#2D2D2D]"
             }`}
           >
@@ -127,7 +127,7 @@ export const DailyNudgeModal: React.FC = () => {
           <div className="space-y-5 animate-in fade-in duration-150">
             <div className="space-y-2.5">
               <label className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#F46653]" />
+                <Clock className="w-3.5 h-3.5 text-[#2BA29D]" />
                 <span>Preferred time of day</span>
               </label>
 
@@ -142,8 +142,8 @@ export const DailyNudgeModal: React.FC = () => {
                       }
                       className={`p-3.5 rounded-2xl border-2 text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] font-extrabold"
-                          : "border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653]"
+                          ? "border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] font-extrabold"
+                          : "border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D]"
                       }`}
                     >
                       <div className="font-extrabold text-xs">{opt.label}</div>
@@ -172,8 +172,8 @@ export const DailyNudgeModal: React.FC = () => {
                       }
                       className={`p-4 rounded-2xl border-2 cursor-pointer transition-colors ${
                         isSelected
-                          ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15"
-                          : "border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] hover:border-[#F46653]"
+                          ? "border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15"
+                          : "border-black/10 dark:border-white/10 bg-white dark:bg-[#222222] hover:border-[#2BA29D]"
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -181,7 +181,7 @@ export const DailyNudgeModal: React.FC = () => {
                           {vibe.title}
                         </span>
                         {isSelected && (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#F46653]" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#2BA29D]" />
                         )}
                       </div>
                       <p className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5">
@@ -199,7 +199,7 @@ export const DailyNudgeModal: React.FC = () => {
             <div className="flex items-center justify-between pt-2">
               <button
                 onClick={handleTestTrigger}
-                className="text-xs text-[#F46653] hover:text-[#D73525] hover:underline font-extrabold cursor-pointer"
+                className="text-xs text-[#2BA29D] hover:text-[#1D7F7B] hover:underline font-extrabold cursor-pointer"
               >
                 {testSent ? "Sample reminder triggered" : "Preview sample reminder"}
               </button>

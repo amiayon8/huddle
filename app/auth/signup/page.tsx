@@ -61,13 +61,13 @@ export default function SignupPage() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center">
-        <div className="w-6 h-6 border-[3px] border-[#F46653] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-[3px] border-[#2BA29D] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center p-4 sm:p-6 selection:bg-[#F46653] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center p-4 sm:p-6 selection:bg-[#2BA29D] selection:text-white">
       <div className="w-full max-w-md bg-white dark:bg-[#1A1A1A] border-[2px] border-black/10 dark:border-white/10 rounded-[32px] shadow-soft-lg p-7 sm:p-9 space-y-6 animate-in fade-in duration-150">
         <div className="flex items-center gap-3.5">
           <img
@@ -76,9 +76,9 @@ export default function SignupPage() {
             className="w-10 h-10 rounded-2xl object-contain shrink-0"
           />
           <div>
-            <span className="ds-eyebrow text-[#F46653] block mb-0.5">Get Started</span>
+            <span className="ds-eyebrow text-[#2BA29D] block mb-0.5">Get Started</span>
             <h1 className="text-2xl font-black tracking-tighter leading-none text-[#1A1A1A] dark:text-[#FAFAF9]">
-              Create an <span className="font-serif italic text-[#F46653] font-bold">account</span>
+              Create an <span className="font-serif italic text-[#2BA29D] font-bold">account</span>
             </h1>
             <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-1">
               Start your deliberate practice plan.
@@ -188,7 +188,7 @@ export default function SignupPage() {
             Already have an account?{" "}
             <Link
               href="/auth/login"
-              className="text-[#F46653] hover:text-[#D73525] font-bold hover:underline"
+              className="text-[#2BA29D] hover:text-[#1D7F7B] font-bold hover:underline"
             >
               Sign in
             </Link>

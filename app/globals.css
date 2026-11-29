@@ -14,16 +14,17 @@
   --color-brand-charcoal: #2D2D2D;
   --color-brand-night: #111111;
 
-  /* Primary Brand Accent — Coral / Orange */
-  --color-brand-orange: #F46653;
-  --color-brand-orange-dark: #B20000;
-  --color-coral-50: #FFF6F2;
-  --color-coral-100: #FFECE6;
-  --color-coral-200: #FFD8CD;
-  --color-coral-300: #FFBAAB;
-  --color-coral-500: #F46653;
-  --color-coral-600: #D73525;
-  --color-coral-700: #B20000;
+  /* Primary Brand Accent — Lagoon / Cyan, matched to the mascot */
+  --color-brand-lagoon: #2BA29D;
+  --color-brand-lagoon-dark: #125C59;
+  --color-lagoon-50: #EEF8F7;
+  --color-lagoon-100: #DDF1F0;
+  --color-lagoon-200: #C5E3E3;
+  --color-lagoon-300: #8FD0CC;
+  --color-lagoon-400: #7BC3BF;
+  --color-lagoon-500: #2BA29D;
+  --color-lagoon-600: #1D7F7B;
+  --color-lagoon-700: #125C59;
 
   /* Secondary Brand Accents — Amber / Mustard */
   --color-brand-yellow: #EBAB23;
@@ -102,10 +103,10 @@
   --border: rgba(0, 0, 0, 0.10);
   --border-subtle: rgba(0, 0, 0, 0.06);
   --border-strong: rgba(0, 0, 0, 0.20);
-  --accent: #F46653;
-  --accent-hover: #D73525;
-  --accent-dark: #B20000;
-  --accent-soft: #FFF6F2;
+  --accent: #2BA29D;
+  --accent-hover: #1D7F7B;
+  --accent-dark: #125C59;
+  --accent-soft: #EEF8F7;
   --streak: #EBAB23;
   --streak-soft: #FFFAE9;
   --success: #00B875;
@@ -130,10 +131,10 @@
   --border: rgba(255, 255, 255, 0.10);
   --border-subtle: rgba(255, 255, 255, 0.06);
   --border-strong: rgba(255, 255, 255, 0.22);
-  --accent: #F46653;
-  --accent-hover: #D73525;
-  --accent-dark: #B20000;
-  --accent-soft: rgba(244, 102, 83, 0.14);
+  --accent: #2BA29D;
+  --accent-hover: #1D7F7B;
+  --accent-dark: #125C59;
+  --accent-soft: rgba(43, 162, 157, 0.14);
   --streak: #EBAB23;
   --streak-soft: rgba(235, 171, 35, 0.14);
   --success: #00B875;
@@ -171,7 +172,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(244, 102, 83, 0.45);
+  background: rgba(43, 162, 157, 0.45);
 }
 
 .dark ::-webkit-scrollbar-thumb {
@@ -179,7 +180,7 @@ body {
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(244, 102, 83, 0.5);
+  background: rgba(43, 162, 157, 0.5);
 }
 
 /* ============================================================================
@@ -239,32 +240,32 @@ body {
 
 .ds-input:focus {
   outline: none;
-  border-color: #F46653;
-  box-shadow: 0 0 0 4px rgba(244, 102, 83, 0.12);
+  border-color: #2BA29D;
+  box-shadow: 0 0 0 4px rgba(43, 162, 157, 0.12);
 }
 
 /* Tactile 3D Pill Action Buttons (Matching deepstash.com border-b-4 pills) */
 .duo-button-primary {
-  background-color: #F46653;
+  background-color: #2BA29D;
   color: #FFFFFF;
   font-weight: 800;
   letter-spacing: -0.025em;
-  border: 2px solid #D73525;
+  border: 2px solid #1D7F7B;
   border-bottom-width: 4px;
   border-radius: 9999px;
-  box-shadow: 0 10px 24px -6px rgba(244, 102, 83, 0.28);
+  box-shadow: 0 10px 24px -6px rgba(43, 162, 157, 0.28);
   transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .duo-button-primary:hover {
-  background-color: #D73525;
-  border-color: #B20000;
+  background-color: #1D7F7B;
+  border-color: #125C59;
 }
 
 .duo-button-primary:active {
   transform: translateY(2px);
   border-bottom-width: 2px;
-  box-shadow: 0 4px 12px -4px rgba(244, 102, 83, 0.25);
+  box-shadow: 0 4px 12px -4px rgba(43, 162, 157, 0.25);
 }
 
 .duo-button-dark {
@@ -332,9 +333,9 @@ body {
 }
 
 .duo-button-secondary:hover {
-  background-color: #FFF6F2;
-  color: #D73525;
-  border-color: #FFBAAB;
+  background-color: #EEF8F7;
+  color: #1D7F7B;
+  border-color: #8FD0CC;
 }
 
 .duo-button-secondary:active {
@@ -349,9 +350,9 @@ body {
 }
 
 .dark .duo-button-secondary:hover {
-  background-color: rgba(244, 102, 83, 0.14);
-  color: #FFBAAB;
-  border-color: rgba(244, 102, 83, 0.45);
+  background-color: rgba(43, 162, 157, 0.14);
+  color: #8FD0CC;
+  border-color: rgba(43, 162, 157, 0.45);
 }
 
 /* Stepping Stone Node Styling (Geometry strictly preserved for DashboardView roadmap) */
@@ -383,8 +384,8 @@ body {
 }
 
 .duo-node-active {
-  background-color: #F46653;
-  box-shadow: 0 6px 0 #D73525;
+  background-color: #2BA29D;
+  box-shadow: 0 6px 0 #1D7F7B;
   color: #FFFFFF;
 }
 
@@ -394,7 +395,7 @@ body {
 
 .duo-node-active:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 #D73525;
+  box-shadow: 0 2px 0 #1D7F7B;
 }
 
 .duo-node-locked {

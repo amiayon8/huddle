@@ -72,7 +72,7 @@ export default function AppPage() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] flex items-center justify-center">
-        <div className="w-6 h-6 border-[3px] border-[#F46653] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-[3px] border-[#2BA29D] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }

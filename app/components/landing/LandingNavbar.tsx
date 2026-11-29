@@ -85,7 +85,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             <button
               type="button"
               onClick={() => setCoursesOpen((prev) => !prev)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 border bg-[#F2F0E9] dark:bg-[#222222] border-black/8 dark:border-white/10 text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653]/40 cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 border bg-[#F2F0E9] dark:bg-[#222222] border-black/8 dark:border-white/10 text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D]/40 cursor-pointer"
             >
               <span>Courses</span>
               <ChevronDown
@@ -116,14 +116,14 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                         className="w-full text-left px-3 py-2.5 rounded-2xl hover:bg-[#F2F0E9] dark:hover:bg-[#222222] transition-colors flex items-center justify-between gap-3 cursor-pointer group"
                       >
                         <div className="min-w-0">
-                          <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] group-hover:text-[#F46653] transition-colors truncate">
+                          <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] group-hover:text-[#2BA29D] transition-colors truncate">
                             {course.title}
                           </div>
                           <div className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] truncate">
                             {course.category} • {course.badge}
                           </div>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#99A1AF] group-hover:text-[#F46653] group-hover:translate-x-0.5 transition-all shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#99A1AF] group-hover:text-[#2BA29D] group-hover:translate-x-0.5 transition-all shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -137,24 +137,24 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
         <div className="hidden md:flex items-center gap-5">
           <a
             href="#features-showcase"
-            className="text-sm font-bold text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#F46653] transition-colors relative group/link"
+            className="text-sm font-bold text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#2BA29D] transition-colors relative group/link"
           >
             Features
-            <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-[#F46653] transition-all duration-300 group-hover/link:w-full" />
+            <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-[#2BA29D] transition-all duration-300 group-hover/link:w-full" />
           </a>
           <a
             href="#browse-courses"
-            className="text-sm font-bold text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#F46653] transition-colors relative group/link"
+            className="text-sm font-bold text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#2BA29D] transition-colors relative group/link"
           >
             Sprints
-            <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-[#F46653] transition-all duration-300 group-hover/link:w-full" />
+            <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-[#2BA29D] transition-all duration-300 group-hover/link:w-full" />
           </a>
           <a
             href="#faq"
-            className="text-sm font-bold text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#F46653] transition-colors relative group/link"
+            className="text-sm font-bold text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#2BA29D] transition-colors relative group/link"
           >
             FAQ
-            <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-[#F46653] transition-all duration-300 group-hover/link:w-full" />
+            <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-[#2BA29D] transition-all duration-300 group-hover/link:w-full" />
           </a>
         </div>
 
@@ -163,7 +163,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
           {isAuthenticated ? (
             <Link
               href="/app"
-              className="relative overflow-hidden font-extrabold active:translate-y-[2px] active:border-b-2 items-center justify-center tracking-tight group bg-[#F46653] text-white border-b-4 border-[#D73525] hover:bg-[#D73525] hover:border-[#B20000] py-2 text-sm hidden sm:flex transition-all duration-300 h-10 px-5 rounded-full"
+              className="relative overflow-hidden font-extrabold active:translate-y-[2px] active:border-b-2 items-center justify-center tracking-tight group bg-[#2BA29D] text-white border-b-4 border-[#1D7F7B] hover:bg-[#1D7F7B] hover:border-[#125C59] py-2 text-sm hidden sm:flex transition-all duration-300 h-10 px-5 rounded-full"
             >
               <div className="absolute top-0 -inset-full h-full w-1/2 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-shine" />
               <span className="relative z-10 flex items-center gap-1.5">
@@ -175,7 +175,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             <>
               <Link
                 href="/auth/signup"
-                className="relative overflow-hidden font-extrabold active:translate-y-[2px] active:border-b-2 items-center justify-center tracking-tight group bg-[#F46653] text-white border-b-4 border-[#D73525] hover:bg-[#D73525] hover:border-[#B20000] py-2 text-sm hidden sm:flex transition-all duration-300 h-10 px-4 rounded-full"
+                className="relative overflow-hidden font-extrabold active:translate-y-[2px] active:border-b-2 items-center justify-center tracking-tight group bg-[#2BA29D] text-white border-b-4 border-[#1D7F7B] hover:bg-[#1D7F7B] hover:border-[#125C59] py-2 text-sm hidden sm:flex transition-all duration-300 h-10 px-4 rounded-full"
               >
                 <div className="absolute top-0 -inset-full h-full w-1/2 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-shine" />
                 <span className="relative z-10">Get started</span>
@@ -183,7 +183,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
 
               <Link
                 href="/auth/login"
-                className="font-extrabold active:translate-y-[2px] active:border-b-2 items-center justify-center tracking-tight bg-white dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border-2 border-black/10 dark:border-white/15 border-b-4 hover:bg-[#FFF6F2] hover:text-[#D73525] hover:border-[#FFBAAB] py-2 text-sm flex transition-all duration-300 h-10 px-4 sm:px-5 rounded-full"
+                className="font-extrabold active:translate-y-[2px] active:border-b-2 items-center justify-center tracking-tight bg-white dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border-2 border-black/10 dark:border-white/15 border-b-4 hover:bg-[#EEF8F7] hover:text-[#1D7F7B] hover:border-[#8FD0CC] py-2 text-sm flex transition-all duration-300 h-10 px-4 sm:px-5 rounded-full"
               >
                 Log in
               </Link>
@@ -290,7 +290,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                     }}
                     className="duo-button-secondary w-full py-2.5 text-center text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#F46653]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#2BA29D]" />
                     <span>Launch Live Demo</span>
                   </button>
                 </>

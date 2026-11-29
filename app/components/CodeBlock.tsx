@@ -118,7 +118,7 @@ const highlightSyntax = (rawCode: string): React.ReactNode[] => {
 
             if (/^(true|false|null|undefined|nil|None)$/.test(token)) {
               return (
-                <span key={tokenIndex} className="text-[#F46653] font-semibold">
+                <span key={tokenIndex} className="text-[#2BA29D] font-semibold">
                   {token}
                 </span>
               );
@@ -206,7 +206,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ code, language, filename }
     <div className="rounded-[20px] border-2 border-black/15 dark:border-white/15 bg-[#1A1A1A] text-[#FAFAF9] overflow-hidden shadow-soft my-2 text-xs">
       <div className="flex items-center justify-between px-4 py-2.5 bg-[#222222] border-b border-white/10 text-[11px]">
         <div className="flex items-center gap-2 text-[#99A1AF] font-medium">
-          <Terminal className="w-3.5 h-3.5 text-[#F46653]" />
+          <Terminal className="w-3.5 h-3.5 text-[#2BA29D]" />
           <span className="font-bold text-[#FAFAF9]">{filename || detected}</span>
         </div>
 
