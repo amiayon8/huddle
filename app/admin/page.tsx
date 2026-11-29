@@ -121,8 +121,8 @@ export default function AdminDashboardPage() {
     handle: "",
     role: "user" as "user" | "moderator" | "admin",
     status: "active" as "active" | "suspended" | "flagged",
-    primaryGoal: "Master System Architecture",
-    careerMilestone: "Software Engineer",
+    primaryGoal: "Basic HTML: 7-Day Interactive Sprint",
+    careerMilestone: "Complete Basic HTML & Essence of Calculus",
   });
 
   const [squadsList, setSquadsList] = useState<any[]>([]);
@@ -132,9 +132,9 @@ export default function AdminDashboardPage() {
     useState<boolean>(false);
   const [squadForm, setSquadForm] = useState({
     name: "",
-    skillFocus: "System Architecture",
-    sharedGoal: "Ship 12 deliberate practice tasks this week",
-    targetProgress: 12,
+    skillFocus: "Basic HTML: 7-Day Interactive Sprint",
+    sharedGoal: "Complete daily lessons and concept checks",
+    targetProgress: 7,
     inviteCode: "",
   });
 
@@ -144,14 +144,14 @@ export default function AdminDashboardPage() {
   const [showCreateTaskModal, setShowCreateTaskModal] =
     useState<boolean>(false);
   const [taskForm, setTaskForm] = useState({
-    skillCategory: "System Architecture",
+    skillCategory: "Basic HTML: 7-Day Interactive Sprint",
     dayNumber: 1,
     title: "",
     description: "",
     estimatedMinutes: 20,
     taskType: "learn" as "learn" | "build" | "real_world_proof",
-    creatorName: "Staff Engineer",
-    creatorHandle: "@staff.eng",
+    creatorName: "Basic HTML",
+    creatorHandle: "@huddle.admin",
     producesArtifact: true,
     artifactTitle: "",
   });
@@ -165,7 +165,7 @@ export default function AdminDashboardPage() {
     title: "",
     content: "",
     category: "discussion" as "question" | "discussion" | "code-review" | "tip",
-    skillTitle: "System Architecture",
+    skillTitle: "Basic HTML: 7-Day Interactive Sprint",
   });
 
   const [reportsList, setReportsList] = useState<AnonymousSquadReport[]>([]);
@@ -325,8 +325,8 @@ export default function AdminDashboardPage() {
           handle: "",
           role: "user",
           status: "active",
-          primaryGoal: "Master System Architecture",
-          careerMilestone: "Software Engineer",
+          primaryGoal: "Basic HTML: 7-Day Interactive Sprint",
+          careerMilestone: "Complete Basic HTML & Essence of Calculus",
         });
         const updatedStats = await fetchAdminStats();
         setStats(updatedStats);
@@ -455,9 +455,9 @@ export default function AdminDashboardPage() {
         setShowCreateSquadModal(false);
         setSquadForm({
           name: "",
-          skillFocus: "System Architecture",
-          sharedGoal: "Ship 12 deliberate practice tasks this week",
-          targetProgress: 12,
+          skillFocus: "Basic HTML: 7-Day Interactive Sprint",
+          sharedGoal: "Complete daily lessons and concept checks",
+          targetProgress: 7,
           inviteCode: "",
         });
         const updatedStats = await fetchAdminStats();
@@ -571,14 +571,14 @@ export default function AdminDashboardPage() {
         setTasksList((prev) => [res.task!, ...prev]);
         setShowCreateTaskModal(false);
         setTaskForm({
-          skillCategory: "System Architecture",
+          skillCategory: "Basic HTML: 7-Day Interactive Sprint",
           dayNumber: 1,
           title: "",
           description: "",
           estimatedMinutes: 20,
           taskType: "learn",
-          creatorName: "Staff Engineer",
-          creatorHandle: "@staff.eng",
+          creatorName: "Basic HTML",
+          creatorHandle: "@huddle.admin",
           producesArtifact: true,
           artifactTitle: "",
         });
@@ -701,7 +701,7 @@ export default function AdminDashboardPage() {
           title: "",
           content: "",
           category: "discussion",
-          skillTitle: "System Architecture",
+          skillTitle: "Basic HTML: 7-Day Interactive Sprint",
         });
         const updatedStats = await fetchAdminStats();
         setStats(updatedStats);
@@ -920,7 +920,7 @@ export default function AdminDashboardPage() {
             </h1>
             <p className="text-xs text-[#666666] dark:text-[#A3A3A3] leading-relaxed">
               This area requires administrator permissions. Signed in as{" "}
-              <span className="font-mono text-[#1A1A1A] dark:text-[#FAFAF9]">{maskEmail(user?.email || "")}</span>.
+              <span className="text-[#1A1A1A] dark:text-[#FAFAF9]">{maskEmail(user?.email || "")}</span>.
             </p>
           </div>
           <div className="pt-2 flex gap-2.5">
@@ -1003,7 +1003,7 @@ export default function AdminDashboardPage() {
                 setPrivacySafeMode(!privacySafeMode);
                 setRevealedItemIds(new Set());
               }}
-              className={`px-2.5 py-1 rounded-lg border text-xs font-mono transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg border text-xs transition-colors cursor-pointer ${
                 privacySafeMode
                   ? "border-[#FFBAAB] dark:border-[#F46653]/40 bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#F46653]"
                   : "border-amber-400 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
@@ -1024,7 +1024,7 @@ export default function AdminDashboardPage() {
               />
             </button>
 
-            <div className="text-[#666666] dark:text-[#A3A3A3] font-mono text-[11px] pl-3 border-l border-black/10 dark:border-white/10 hidden sm:block">
+            <div className="text-[#666666] dark:text-[#A3A3A3] text-[11px] pl-3 border-l border-black/10 dark:border-white/10 hidden sm:block">
               {user?.email || "admin"}
             </div>
           </div>
@@ -1104,7 +1104,7 @@ export default function AdminDashboardPage() {
                 <span>{tab.label}</span>
                 {tab.count !== undefined && tab.count !== null && (
                   <span
-                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
                       tab.urgent
                         ? "bg-[#D73525] text-white font-bold"
                         : "bg-[#F2F0E9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border border-black/10 dark:border-white/10"
@@ -1155,7 +1155,7 @@ export default function AdminDashboardPage() {
                           <span className="text-[#666666] dark:text-[#A3A3A3]">
                             "{report.details || "No details provided"}"
                           </span>
-                          <div className="text-[11px] text-[#666666] dark:text-[#A3A3A3] font-mono">
+                          <div className="text-[11px] text-[#666666] dark:text-[#A3A3A3]">
                             Report ID: {maskId(reportId)} • Squad:{" "}
                             {report.squadId || "Unassigned"}
                           </div>
@@ -1189,7 +1189,7 @@ export default function AdminDashboardPage() {
                   All systems normal. No pending safety reports or actions
                   required.
                 </span>
-                <span className="font-mono text-[11px] text-[#666666] dark:text-[#A3A3A3]">
+                <span className="text-[11px] text-[#666666] dark:text-[#A3A3A3]">
                   Queue clear
                 </span>
               </div>
@@ -1200,7 +1200,7 @@ export default function AdminDashboardPage() {
                 <div className="text-xs text-[#666666] dark:text-[#A3A3A3] font-bold">
                   Engineers
                 </div>
-                <div className="text-2xl font-black font-mono tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
+                <div className="text-2xl font-black tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
                   {stats.totalUsers}
                 </div>
               </div>
@@ -1209,7 +1209,7 @@ export default function AdminDashboardPage() {
                 <div className="text-xs text-[#666666] dark:text-[#A3A3A3] font-bold">
                   Micro-Squads
                 </div>
-                <div className="text-2xl font-black font-mono tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
+                <div className="text-2xl font-black tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
                   {stats.totalSquads}
                 </div>
               </div>
@@ -1218,7 +1218,7 @@ export default function AdminDashboardPage() {
                 <div className="text-xs text-[#666666] dark:text-[#A3A3A3] font-bold">
                   Active Sprints
                 </div>
-                <div className="text-2xl font-black font-mono tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
+                <div className="text-2xl font-black tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
                   {stats.totalSprints}
                 </div>
               </div>
@@ -1227,7 +1227,7 @@ export default function AdminDashboardPage() {
                 <div className="text-xs text-[#666666] dark:text-[#A3A3A3] font-bold">
                   Curriculum Tasks
                 </div>
-                <div className="text-2xl font-black font-mono tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
+                <div className="text-2xl font-black tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
                   {stats.totalCurriculumTasks}
                 </div>
               </div>
@@ -1236,7 +1236,7 @@ export default function AdminDashboardPage() {
                 <div className="text-xs text-[#666666] dark:text-[#A3A3A3] font-bold">
                   Discussions
                 </div>
-                <div className="text-2xl font-black font-mono tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
+                <div className="text-2xl font-black tabular-nums text-[#1A1A1A] dark:text-[#FAFAF9] mt-1">
                   {stats.totalDiscussions}
                 </div>
               </div>
@@ -1258,7 +1258,7 @@ export default function AdminDashboardPage() {
                   Pending Reports
                 </div>
                 <div
-                  className={`text-xl font-semibold font-mono tabular-nums mt-1 ${
+                  className={`text-xl font-semibold tabular-nums mt-1 ${
                     stats.pendingReports > 0
                       ? "text-rose-700 dark:text-rose-400"
                       : "text-[#1A1A1A] dark:text-[#FAFAF9]"
@@ -1317,7 +1317,7 @@ export default function AdminDashboardPage() {
                   View full audit log →
                 </button>
               </div>
-              <table className="w-full text-left text-xs font-mono">
+              <table className="w-full text-left text-xs">
                 <thead className="border-b border-black/10 dark:border-white/10 bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] text-[11px] font-bold uppercase tracking-wider">
                   <tr>
                     <th className="py-2.5 px-4 font-medium">Timestamp</th>
@@ -1340,7 +1340,7 @@ export default function AdminDashboardPage() {
                         {log.adminName}
                       </td>
                       <td className="py-2 px-4">
-                        <span className="px-2 py-0.5 rounded-full bg-[#F2F0E9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border border-black/10 dark:border-white/10 font-mono text-[10px]">
+                        <span className="px-2 py-0.5 rounded-full bg-[#F2F0E9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border border-black/10 dark:border-white/10 text-[10px]">
                           {log.action}
                         </span>
                       </td>
@@ -1410,7 +1410,7 @@ export default function AdminDashboardPage() {
                     <tr>
                       <th className="py-2.5 px-4">User</th>
                       <th className="py-2.5 px-4">Email</th>
-                      <th className="py-2.5 px-4 font-mono">User ID</th>
+                      <th className="py-2.5 px-4">User ID</th>
                       <th className="py-2.5 px-4">Role</th>
                       <th className="py-2.5 px-4">Status</th>
                       <th className="py-2.5 px-4">Focus Goal</th>
@@ -1436,14 +1436,14 @@ export default function AdminDashboardPage() {
                                 <div className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                                   {u.name}
                                 </div>
-                                <div className="text-[11px] text-[#666666] dark:text-[#A3A3A3] font-mono">
+                                <div className="text-[11px] text-[#666666] dark:text-[#A3A3A3]">
                                   {u.handle}
                                 </div>
                               </div>
                             </div>
                           </td>
 
-                          <td className="py-2.5 px-4 font-mono text-[#666666] dark:text-[#A3A3A3]">
+                          <td className="py-2.5 px-4 text-[#666666] dark:text-[#A3A3A3]">
                             <div className="flex items-center gap-1.5">
                               <span>{maskEmail(u.email, u.id)}</span>
                               <button
@@ -1460,7 +1460,7 @@ export default function AdminDashboardPage() {
                             </div>
                           </td>
 
-                          <td className="py-2.5 px-4 font-mono text-[#666666] dark:text-[#A3A3A3] text-[11px]">
+                          <td className="py-2.5 px-4 text-[#666666] dark:text-[#A3A3A3] text-[11px]">
                             <div className="flex items-center gap-1.5">
                               <span className="tabular-nums">
                                 {maskId(u.id, u.id)}
@@ -1502,22 +1502,22 @@ export default function AdminDashboardPage() {
 
                           <td className="py-2.5 px-4">
                             {u.status === "suspended" ? (
-                              <span className="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-medium font-mono text-[11px]">
+                              <span className="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-medium text-[11px]">
                                 suspended
                               </span>
                             ) : u.status === "flagged" ? (
-                              <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-medium font-mono text-[11px]">
+                              <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-medium text-[11px]">
                                 flagged
                               </span>
                             ) : (
-                              <span className="text-[#666666] dark:text-[#A3A3A3] font-mono text-[11px]">
+                              <span className="text-[#666666] dark:text-[#A3A3A3] text-[11px]">
                                 active
                               </span>
                             )}
                           </td>
 
                           <td className="py-2.5 px-4 text-[#666666] dark:text-[#A3A3A3] max-w-xs truncate">
-                            {u.primaryGoal || "Master System Architecture"}
+                            {u.primaryGoal || "Basic HTML: 7-Day Interactive Sprint"}
                           </td>
 
                           <td className="py-2.5 px-4 text-right">
@@ -1533,9 +1533,9 @@ export default function AdminDashboardPage() {
                                     status: (u.status as any) || "active",
                                     primaryGoal:
                                       u.primaryGoal ||
-                                      "Master System Architecture",
+                                      "Basic HTML: 7-Day Interactive Sprint",
                                     careerMilestone:
-                                      u.careerMilestone || "Software Engineer",
+                                      u.careerMilestone || "Complete Course Sprint",
                                   });
                                 }}
                                 className="duo-button-secondary px-3 py-1 text-xs font-bold cursor-pointer"
@@ -1612,7 +1612,7 @@ export default function AdminDashboardPage() {
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="text-[11px] font-mono text-[#666666] dark:text-[#A3A3A3]">
+                          <div className="text-[11px] text-[#666666] dark:text-[#A3A3A3]">
                             {sq.skillFocus}
                           </div>
                           <h4 className="text-sm font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] mt-0.5">
@@ -1660,7 +1660,7 @@ export default function AdminDashboardPage() {
                     <div className="pt-3 border-t border-black/10 dark:border-white/10 space-y-1.5 text-[11px]">
                       <div className="flex items-center justify-between text-[#666666] dark:text-[#A3A3A3]">
                         <span>Target</span>
-                        <span className="font-mono text-[#1A1A1A] dark:text-[#FAFAF9]">
+                        <span className="text-[#1A1A1A] dark:text-[#FAFAF9]">
                           {sq.currentProgress || 0} / {sq.targetProgress}{" "}
                           Milestones
                         </span>
@@ -1668,7 +1668,7 @@ export default function AdminDashboardPage() {
 
                       <div className="flex items-center justify-between text-[#666666] dark:text-[#A3A3A3]">
                         <span>Invite Code</span>
-                        <div className="flex items-center gap-1 font-mono text-[#1A1A1A] dark:text-[#FAFAF9]">
+                        <div className="flex items-center gap-1 text-[#1A1A1A] dark:text-[#FAFAF9]">
                           <span>{maskCode(sq.inviteCode, sq.id)}</span>
                           <button
                             onClick={() => toggleRevealItem(sq.id)}
@@ -1701,20 +1701,14 @@ export default function AdminDashboardPage() {
                   className="ds-input px-3 py-2 text-xs text-[#1A1A1A] dark:text-[#FAFAF9] font-medium"
                 >
                   <option value="all">All Tracks</option>
-                  <option value="System Architecture">
-                    System Architecture
+                  <option value="Basic HTML: 7-Day Interactive Sprint">
+                    Basic HTML: 7-Day Interactive Sprint
                   </option>
-                  <option value="Next.js 15 & React 19">
-                    Next.js 15 & React 19
-                  </option>
-                  <option value="Advanced TypeScript Patterns">
-                    Advanced TypeScript
-                  </option>
-                  <option value="API Design & Performance">
-                    API Design & Performance
+                  <option value="Essence of Calculus: 12-Day Visual & Intuitive Deep-Dive">
+                    Essence of Calculus: 12-Day Deep-Dive
                   </option>
                 </select>
-                <span className="text-xs text-[#666666] dark:text-[#A3A3A3] font-mono">
+                <span className="text-xs text-[#666666] dark:text-[#A3A3A3]">
                   {filteredTasks.length} templates
                 </span>
               </div>
@@ -1737,7 +1731,7 @@ export default function AdminDashboardPage() {
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="text-[11px] font-mono text-[#666666] dark:text-[#A3A3A3]">
+                        <div className="text-[11px] text-[#666666] dark:text-[#A3A3A3]">
                           Lesson {t.dayNumber} • {t.taskType} •{" "}
                           {t.skillCategory}
                         </div>
@@ -1756,8 +1750,8 @@ export default function AdminDashboardPage() {
                               description: t.description,
                               estimatedMinutes: t.estimatedMinutes,
                               taskType: t.taskType,
-                              creatorName: t.creatorName || "Staff Engineer",
-                              creatorHandle: t.creatorHandle || "@staff.eng",
+                              creatorName: t.creatorName || "Basic HTML",
+                              creatorHandle: t.creatorHandle || "@huddle.admin",
                               producesArtifact: t.producesArtifact ?? true,
                               artifactTitle: t.artifactTitle || "",
                             });
@@ -1788,7 +1782,7 @@ export default function AdminDashboardPage() {
                     </p>
                   </div>
 
-                  <div className="pt-2.5 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] text-[#666666] dark:text-[#A3A3A3] font-mono">
+                  <div className="pt-2.5 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] text-[#666666] dark:text-[#A3A3A3]">
                     <span>{t.estimatedMinutes} mins</span>
                     <span>{t.creatorName}</span>
                   </div>
@@ -1822,7 +1816,7 @@ export default function AdminDashboardPage() {
                 >
                   <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-full bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] font-mono text-[10px] uppercase">
+                      <span className="px-2 py-0.5 rounded-full bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] text-[10px] uppercase">
                         {post.category || "discussion"}
                       </span>
                       <h4 className="text-sm font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] truncate">
@@ -1837,10 +1831,10 @@ export default function AdminDashboardPage() {
                     <div className="flex items-center gap-3 text-[11px] text-[#666666] dark:text-[#A3A3A3]">
                       <span>By {post.authorName}</span>
                       <span>•</span>
-                      <span className="flex items-center gap-1 font-mono">
+                      <span className="flex items-center gap-1">
                         <ThumbsUp className="w-3 h-3" /> {post.upvotes || 0}
                       </span>
-                      <span className="flex items-center gap-1 font-mono">
+                      <span className="flex items-center gap-1">
                         <MessageCircle className="w-3 h-3" />{" "}
                         {post.repliesCount || 0}
                       </span>
@@ -1855,7 +1849,7 @@ export default function AdminDashboardPage() {
                           title: post.title,
                           content: post.content,
                           category: (post.category as any) || "discussion",
-                          skillTitle: post.skillTitle || "System Architecture",
+                          skillTitle: post.skillTitle || "Basic HTML: 7-Day Interactive Sprint",
                         });
                       }}
                       className="duo-button-secondary px-3 py-1 text-xs font-bold cursor-pointer"
@@ -1896,7 +1890,7 @@ export default function AdminDashboardPage() {
                   <button
                     key={st}
                     onClick={() => setReportFilter(st)}
-                    className={`px-2.5 py-1 rounded text-xs font-mono capitalize transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded text-xs capitalize transition-colors cursor-pointer ${
                       reportFilter === st
                         ? "bg-[#1A1A1A] text-[#FAFAF9] dark:bg-[#FAFAF9] dark:text-[#1A1A1A] font-bold"
                         : "bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] hover:text-[#1A1A1A] dark:hover:text-[#FAFAF9]"
@@ -1924,7 +1918,7 @@ export default function AdminDashboardPage() {
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`px-1.5 py-0.5 rounded font-mono text-[10px] uppercase font-semibold ${
+                            className={`px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold ${
                               rep.status === "pending"
                                 ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200"
                                 : "bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3]"
@@ -1980,7 +1974,7 @@ export default function AdminDashboardPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-[#666666] dark:text-[#A3A3A3] font-mono pt-2 border-t border-black/10 dark:border-white/10">
+                    <div className="flex items-center justify-between text-[11px] text-[#666666] dark:text-[#A3A3A3] pt-2 border-t border-black/10 dark:border-white/10">
                       <span>Squad: {rep.squadId || "Unassigned"}</span>
                       <span>Report ID: {maskId(repId)}</span>
                     </div>
@@ -2012,12 +2006,12 @@ export default function AdminDashboardPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between text-xs text-[#666666] dark:text-[#A3A3A3]">
               <span>Audit record of administrative modifications</span>
-              <span className="font-mono">{auditLogs.length} events</span>
+              <span className="">{auditLogs.length} events</span>
             </div>
 
             <div className="border-2 border-black/10 dark:border-white/10 rounded-[24px] bg-[#FFFFFF] dark:bg-[#1A1A1A] shadow-soft overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs font-mono">
+                <table className="w-full text-left text-xs">
                   <thead className="border-b border-black/10 dark:border-white/10 bg-[#F2F0E9] dark:bg-[#222222] text-[#666666] dark:text-[#A3A3A3] text-[11px] font-bold uppercase tracking-wider">
                     <tr>
                       <th className="py-2.5 px-4 font-medium">Timestamp</th>
@@ -2091,7 +2085,7 @@ export default function AdminDashboardPage() {
                   onChange={(e) =>
                     setUserForm({ ...userForm, name: e.target.value })
                   }
-                  placeholder="e.g. Sarah Jenkins"
+                  placeholder="e.g. Learner"
                   className="ds-input w-full p-2.5 text-xs text-[#1A1A1A] dark:text-[#FAFAF9]"
                 />
               </div>
@@ -2107,7 +2101,7 @@ export default function AdminDashboardPage() {
                   onChange={(e) =>
                     setUserForm({ ...userForm, email: e.target.value })
                   }
-                  placeholder="e.g. sarah@example.com"
+                  placeholder="e.g. learner@huddle.local"
                   className="ds-input w-full p-2.5 text-xs text-[#1A1A1A] dark:text-[#FAFAF9]"
                 />
               </div>
@@ -2324,7 +2318,7 @@ export default function AdminDashboardPage() {
                   onChange={(e) =>
                     setSquadForm({ ...squadForm, name: e.target.value })
                   }
-                  placeholder="e.g. Distributed Systems Cohort A"
+                  placeholder="e.g. Basic HTML Study Group"
                   className="ds-input w-full p-2.5 text-xs text-[#1A1A1A] dark:text-[#FAFAF9]"
                 />
               </div>
@@ -2581,17 +2575,11 @@ export default function AdminDashboardPage() {
                   }
                   className="ds-input w-full p-2.5 text-xs text-[#1A1A1A] dark:text-[#FAFAF9]"
                 >
-                  <option value="System Architecture">
-                    System Architecture
+                  <option value="Basic HTML: 7-Day Interactive Sprint">
+                    Basic HTML: 7-Day Interactive Sprint
                   </option>
-                  <option value="Next.js 15 & React 19">
-                    Next.js 15 & React 19
-                  </option>
-                  <option value="Advanced TypeScript Patterns">
-                    Advanced TypeScript Patterns
-                  </option>
-                  <option value="API Design & Performance">
-                    API Design & Performance
+                  <option value="Essence of Calculus: 12-Day Visual & Intuitive Deep-Dive">
+                    Essence of Calculus: 12-Day Deep-Dive
                   </option>
                 </select>
               </div>
@@ -2714,17 +2702,11 @@ export default function AdminDashboardPage() {
                   }
                   className="ds-input w-full p-2.5 text-xs text-[#1A1A1A] dark:text-[#FAFAF9]"
                 >
-                  <option value="System Architecture">
-                    System Architecture
+                  <option value="Basic HTML: 7-Day Interactive Sprint">
+                    Basic HTML: 7-Day Interactive Sprint
                   </option>
-                  <option value="Next.js 15 & React 19">
-                    Next.js 15 & React 19
-                  </option>
-                  <option value="Advanced TypeScript Patterns">
-                    Advanced TypeScript Patterns
-                  </option>
-                  <option value="API Design & Performance">
-                    API Design & Performance
+                  <option value="Essence of Calculus: 12-Day Visual & Intuitive Deep-Dive">
+                    Essence of Calculus: 12-Day Deep-Dive
                   </option>
                 </select>
               </div>

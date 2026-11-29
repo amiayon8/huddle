@@ -13,10 +13,10 @@ interface HeroSectionProps {
 
 const FLOATING_COURSE_CARDS = [
   {
-    id: "sys",
-    title: "System Architecture",
-    tag: "Day 1–4 Sprint",
-    stat: "Redis • Outbox • Sagas",
+    id: "html",
+    title: "Basic HTML: 7-Day Sprint",
+    tag: "22 Videos • 43m 18s",
+    stat: "Tags • Forms • Media • ByteBurger",
     bg: "bg-[#FFF6F2] dark:bg-[#241614]",
     accent: "bg-[#F46653]",
     textColor: "text-[#D73525] dark:text-[#FFBAAB]",
@@ -27,10 +27,10 @@ const FLOATING_COURSE_CARDS = [
     delay: 0.15,
   },
   {
-    id: "next",
-    title: "Next.js App Router",
-    tag: "RSC & Edge",
-    stat: "Streaming • Actions",
+    id: "html-cp",
+    title: "The Space-Bar Trap",
+    tag: "HTML Checkpoint 1",
+    stat: "Headings • Attributes • Breaks",
     bg: "bg-[#EDFEFF] dark:bg-[#122026]",
     accent: "bg-[#0088C5]",
     textColor: "text-[#0088C5] dark:text-[#2CC8FF]",
@@ -41,13 +41,13 @@ const FLOATING_COURSE_CARDS = [
     delay: 0.25,
   },
   {
-    id: "ts",
-    title: "TypeScript Core",
-    tag: "Typecraft",
-    stat: "DSLs • Discriminated Unions",
-    bg: "bg-[#FAF0FF] dark:bg-[#1E1626]",
-    accent: "bg-[#8F53DD]",
-    textColor: "text-[#8F53DD] dark:text-[#AC7BF6]",
+    id: "calc",
+    title: "Essence of Calculus",
+    tag: "12-Day Deep-Dive",
+    stat: "Derivatives • Integrals • Taylor",
+    bg: "bg-[#ECFFF5] dark:bg-[#12241B]",
+    accent: "bg-[#00B875]",
+    textColor: "text-[#007438] dark:text-[#6EE7B7]",
     pos: "right-[-16%] top-[12%] w-[155px] md:right-[-1%] md:top-[13%] md:w-[225px] z-20",
     blur: "",
     rotate: 8,
@@ -55,13 +55,13 @@ const FLOATING_COURSE_CARDS = [
     delay: 0.2,
   },
   {
-    id: "ui",
-    title: "UI Engineering",
-    tag: "Design Tokens",
-    stat: "60fps GPU • A11y",
-    bg: "bg-[#ECFFF5] dark:bg-[#12241B]",
-    accent: "bg-[#00B875]",
-    textColor: "text-[#007438] dark:text-[#6EE7B7]",
+    id: "calc-cp",
+    title: "Inventor's Notebook",
+    tag: "Calculus Checkpoint",
+    stat: "Puddle 1/x • Expanding Square",
+    bg: "bg-[#FAF0FF] dark:bg-[#1E1626]",
+    accent: "bg-[#8F53DD]",
+    textColor: "text-[#8F53DD] dark:text-[#AC7BF6]",
     pos: "right-[14%] top-[19%] w-[135px] hidden md:block z-10 opacity-90",
     blur: "blur-[1.5px]",
     rotate: 15,
@@ -69,10 +69,10 @@ const FLOATING_COURSE_CARDS = [
     delay: 0.3,
   },
   {
-    id: "pitch",
-    title: "Pitch & Slides",
-    tag: "3-Act Narrative",
-    stat: "Hierarchy • Delivery",
+    id: "capstone",
+    title: "ByteBurger Capstone",
+    tag: "Final Boss Project",
+    stat: "Day 7 Smart-Order Portal",
     bg: "bg-[#FFFAE9] dark:bg-[#241E11]",
     accent: "bg-[#EBAB23]",
     textColor: "text-[#AA6B00] dark:text-[#FEC96B]",
@@ -88,16 +88,16 @@ const HERO_NOTIFICATIONS = [
   {
     id: 1,
     avatar: "/mascot_encouragement.svg",
-    title: "Welcome to focused sprints",
-    desc: "Replace endless tutorials with 15-min daily engineering proof.",
-    time: "now",
+    title: "Basic HTML: 7-Day Interactive Sprint",
+    desc: "22 short video lessons, 3 checkpoints, and the ByteBurger Capstone.",
+    time: "43m 18s",
   },
   {
     id: 2,
     avatar: "/mascot_planning.svg",
-    title: "Zero-penalty rescheduling active",
-    desc: "Miss a day? Spark shifts your sprint without breaking momentum.",
-    time: "2m ago",
+    title: "Essence of Calculus: 12-Day Deep-Dive",
+    desc: "12 visual math lessons, concept checks, and geometric proofs.",
+    time: "3h 17m",
   },
 ];
 
@@ -231,8 +231,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
             className="text-base sm:text-lg md:text-2xl font-bold mb-10 md:mb-10 max-w-xl md:max-w-4xl mx-auto leading-relaxed text-[#4A5565] dark:text-[#D1D5DC]"
           >
-            Build engineering craft through 4-day deliberate sprints, Spark AI
-            coaching, and verified real-world proof in minutes a day.
+            Master Basic HTML in 7 interactive days or explore Essence of
+            Calculus across 12 visual deep-dives — with daily quizzes,
+            checkpoints, and capstones.
           </motion.p>
 
           <motion.div

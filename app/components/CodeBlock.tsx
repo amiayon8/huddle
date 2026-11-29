@@ -229,7 +229,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ code, language, filename }
         </button>
       </div>
 
-      <div className="p-4 overflow-x-auto font-mono leading-relaxed select-text">
+      <div className="p-4 overflow-x-auto leading-relaxed select-text">
         <div className="table w-full">
           {highlightSyntax(code)}
         </div>

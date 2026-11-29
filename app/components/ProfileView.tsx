@@ -7,104 +7,53 @@ import {
   Calendar,
   ArrowRight,
   Award,
-  Check,
 } from "lucide-react";
 import { useHuddle } from "../context/HuddleContext";
 import { getUserAvatarUrl } from "../lib/gravatar";
+import { COURSES } from "../lib/courseCatalog";
+import { MathText } from "./MarkdownRenderer";
 
 export const ProfileView: React.FC = () => {
-  const { user, sprint, setActiveTab } = useHuddle();
+  const { user, activeCourseId, courseCompletedDays, switchCourse, setActiveTab } =
+    useHuddle();
 
-  const completedTasks = sprint?.tasks?.filter((t) => t.completed) || [];
-  const currentSkill =
-    sprint?.skillTitle || user.surveyData?.skill || "Modern Web Architecture";
-  const userLevel = user.surveyData?.level || "Intermediate";
+  const courseCards = COURSES.map((course) => {
+    const doneDays = courseCompletedDays[course.id] || [];
+    const totalDays = course.courseMetadata.totalDays;
+    return {
+      id: course.id,
+      name: course.courseMetadata.courseTitle,
+      category: course.category,
+      badge: course.badge,
+      status: doneDays.length >= totalDays ? "Completed" : course.id === activeCourseId ? "Active" : "Available",
+      progress: Math.round((doneDays.length / Math.max(1, totalDays)) * 100),
+      completedTasksCount: doneDays.length,
+      totalTasksCount: totalDays,
+      watchTime: course.courseMetadata.totalWatchTime,
+      accentColor: course.accentColor,
+      isActiveCourse: course.id === activeCourseId,
+    };
+  });
 
-  const skills = [
-    {
-      id: "skill-current",
-      name: currentSkill,
-      level: userLevel,
-      status:
-        completedTasks.length === (sprint?.tasks?.length || 6)
-          ? "Completed"
-          : "In progress",
-      progress: Math.round(
-        (completedTasks.length / Math.max(1, sprint?.tasks?.length || 6)) * 100,
-      ),
-      completedTasksCount: completedTasks.length,
-      totalTasksCount: sprint?.tasks?.length || 6,
-      category: "Active focus",
-      verifiedDate: "Active today",
-    },
-    {
-      id: "skill-foundation",
-      name: "JavaScript Event Loop and Concurrency",
-      level: "Intermediate",
-      status: "Completed",
-      progress: 100,
-      completedTasksCount: 6,
-      totalTasksCount: 6,
-      category: "Web fundamentals",
-      verifiedDate: "Completed 2 weeks ago",
-    },
-    {
-      id: "skill-react-patterns",
-      name: "React Component Composition and Hooks",
-      level: "Intermediate",
-      status: "Completed",
-      progress: 100,
-      completedTasksCount: 7,
-      totalTasksCount: 7,
-      category: "Frontend engineering",
-      verifiedDate: "Completed last month",
-    },
-  ];
-
-  const completedProjects = [
-    ...completedTasks.map((t) => ({
-      id: `proj-${t.id}`,
-      title: t.artifactTitle || t.title,
-      summary: t.realWorldActionDescription || t.description,
-      skillTag: currentSkill,
-      completedAt: t.completedAt
-        ? `Completed on ${new Date(t.completedAt).toLocaleDateString()}`
-        : "Completed during current sprint",
-      type: "Practical exercise",
-      criteria: [
-        "Type-safe implementation",
-        "Clean architecture and error boundaries",
-      ],
-    })),
-    {
-      id: "proj-prev-1",
-      title: "Optimistic State Mutation Pipeline",
-      summary:
-        "Built a zero-latency UI update system with rollbacks and conflict resolution for asynchronous actions.",
-      skillTag: "React Component Composition and Hooks",
-      completedAt: "Completed Oct 24",
-      type: "Architecture project",
-      criteria: [
-        "Instant UI feedback",
-        "Network failure rollback",
-        "Deterministic state guards",
-      ],
-    },
-    {
-      id: "proj-prev-2",
-      title: "Async Task Queue Profiler",
-      summary:
-        "Implemented an in-browser task scheduler measuring event loop delays under heavy DOM mutations.",
-      skillTag: "JavaScript Event Loop and Concurrency",
-      completedAt: "Completed Sep 12",
-      type: "Performance benchmark",
-      criteria: [
-        "High-resolution timing",
-        "Memory allocation monitoring",
-        "Smooth rendering",
-      ],
-    },
-  ];
+  const completedExercises = COURSES.flatMap((course) => {
+    const doneSet = new Set(courseCompletedDays[course.id] || []);
+    return course.schedule
+      .filter((day) => doneSet.has(day.day))
+      .map((day) => ({
+        id: `${course.id}-day-${day.day}`,
+        courseId: course.id,
+        title: day.challenge ? day.challenge.title : `Day ${day.day}: ${day.title}`,
+        summary: day.challenge
+          ? day.challenge.description
+          : `${day.videos.length} video(s) (${day.totalWatchTime}) · ${day.quiz.length} MCQs`,
+        courseTitle: course.shortTitle,
+        type: day.challenge
+          ? day.challenge.type === "capstone"
+            ? "Final Capstone"
+            : `Checkpoint ${day.challenge.challengeId}`
+          : `Day ${day.day} Lesson`,
+      }));
+  });
 
   return (
     <div className="space-y-8 pb-12 animate-in fade-in duration-150 select-none">
@@ -122,13 +71,13 @@ export const ProfileView: React.FC = () => {
                   {user.name}
                 </h1>
                 <span className="px-3 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 border border-[#FFD8CD] dark:border-[#F46653]/30 text-[#D73525] dark:text-[#FFBAAB] text-xs font-extrabold uppercase tracking-wider">
-                  {userLevel}
+                  {courseCards.find((c) => c.isActiveCourse)?.badge || courseCards[0].badge}
                 </span>
               </div>
               <p className="text-xs sm:text-sm font-medium text-[#6A7282] dark:text-[#99A1AF] mt-1">
                 {user.handle} • Currently focusing on{" "}
                 <strong className="font-serif italic text-[#F46653] font-bold">
-                  {currentSkill}
+                  {courseCards.find((c) => c.isActiveCourse)?.name || courseCards[0].name}
                 </strong>
               </p>
               <div className="flex items-center gap-3 mt-2 text-xs font-semibold text-[#6A7282] dark:text-[#99A1AF]">
@@ -155,7 +104,7 @@ export const ProfileView: React.FC = () => {
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-[#F46653]" />
             <h2 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
-              Skills ({skills.length})
+              Courses ({courseCards.length})
             </h2>
           </div>
           <span className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
@@ -163,8 +112,8 @@ export const ProfileView: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {skills.map((skill) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {courseCards.map((skill) => (
             <div
               key={skill.id}
               className="p-6 rounded-[28px] bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 shadow-soft flex flex-col justify-between space-y-4"
@@ -172,7 +121,7 @@ export const ProfileView: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2.5">
                   <span className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
-                    {skill.category}
+                    {skill.category} · {skill.badge}
                   </span>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
@@ -189,7 +138,7 @@ export const ProfileView: React.FC = () => {
                   {skill.name}
                 </h3>
                 <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-1">
-                  Level: {skill.level}
+                  Total watch time: {skill.watchTime}
                 </p>
               </div>
 
@@ -197,22 +146,33 @@ export const ProfileView: React.FC = () => {
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-[#6A7282] dark:text-[#99A1AF]">Progress</span>
                   <span className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
-                    {skill.completedTasksCount} of {skill.totalTasksCount} lessons
+                    {skill.completedTasksCount} of {skill.totalTasksCount} days
                   </span>
                 </div>
                 <div className="w-full h-2 rounded-full bg-[#F2F0E9] dark:bg-[#222222] overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all duration-300 ${
-                      skill.status === "Completed"
-                        ? "bg-[#00B875]"
-                        : "bg-[#F46653]"
-                    }`}
-                    style={{ width: `${skill.progress}%` }}
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${skill.progress}%`,
+                      backgroundColor: skill.accentColor,
+                    }}
                   />
                 </div>
-                <div className="text-[11px] font-semibold text-[#6A7282] dark:text-[#99A1AF] flex items-center gap-1.5 pt-0.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#00B875]" />
-                  <span>{skill.verifiedDate}</span>
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-[11px] font-semibold text-[#6A7282] dark:text-[#99A1AF] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00B875]" />
+                    <span>{skill.progress}% complete</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      switchCourse(skill.id);
+                      setActiveTab("dashboard");
+                    }}
+                    className="text-xs font-extrabold text-[#F46653] hover:underline cursor-pointer"
+                  >
+                    {skill.isActiveCourse ? "Open Sprint" : "Switch to Course"}
+                  </button>
                 </div>
               </div>
             </div>
@@ -225,61 +185,55 @@ export const ProfileView: React.FC = () => {
           <div className="flex items-center gap-2">
             <FolderGit2 className="w-4 h-4 text-[#F46653]" />
             <h2 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
-              Completed exercises ({completedProjects.length})
+              Completed lessons &amp; challenges ({completedExercises.length})
             </h2>
           </div>
           <span className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
-            Code and architecture projects you have built
+            Verified lessons across Basic HTML &amp; Essence of Calculus
           </span>
         </div>
 
-        <div className="space-y-3.5">
-          {completedProjects.map((proj) => (
-            <div
-              key={proj.id}
-              className="p-6 rounded-[28px] bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 hover:border-[#F46653] shadow-soft transition-all"
+        {completedExercises.length === 0 ? (
+          <div className="p-6 rounded-[28px] bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 text-center space-y-3">
+            <p className="text-xs sm:text-sm font-medium text-[#6A7282] dark:text-[#99A1AF]">
+              No lessons completed yet. Start a day on your Dashboard to record real course progress here.
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveTab("dashboard")}
+              className="duo-button-primary px-5 py-2.5 text-xs uppercase tracking-wider cursor-pointer"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h3 className="text-base font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
-                    {proj.title}
-                  </h3>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EDFEFF] dark:bg-[#2CC8FF]/15 text-[#0088C5] dark:text-[#2CC8FF] text-[11px] font-extrabold border border-[#DEFAFF] dark:border-[#2CC8FF]/30">
-                    {proj.type}
+              Go to Sprint Pathway
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-3.5">
+            {completedExercises.map((proj) => (
+              <div
+                key={proj.id}
+                className="p-6 rounded-[28px] bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 hover:border-[#F46653] shadow-soft transition-all"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <h3 className="text-base font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
+                      <MathText text={proj.title} />
+                    </h3>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EDFEFF] dark:bg-[#2CC8FF]/15 text-[#0088C5] dark:text-[#2CC8FF] text-[11px] font-extrabold border border-[#DEFAFF] dark:border-[#2CC8FF]/30">
+                      {proj.type}
+                    </span>
+                  </div>
+                  <span className="text-xs font-bold text-[#007438] dark:text-[#6EE7B7]">
+                    {proj.courseTitle}
                   </span>
                 </div>
-                <span className="text-xs font-mono font-bold text-[#6A7282] dark:text-[#99A1AF]">
-                  {proj.completedAt}
-                </span>
-              </div>
 
-              <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
-                {proj.summary}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t-2 border-black/8 dark:border-white/10 text-xs">
-                <span className="font-medium text-[#6A7282] dark:text-[#99A1AF]">
-                  Topic:{" "}
-                  <strong className="text-[#1A1A1A] dark:text-[#FAFAF9] font-extrabold">
-                    {proj.skillTag}
-                  </strong>
-                </span>
-                <span className="text-black/20 dark:text-white/20">•</span>
-                <div className="flex flex-wrap gap-1.5">
-                  {proj.criteria?.map((c: string, i: number) => (
-                    <span
-                      key={i}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] border border-black/10 dark:border-white/10"
-                    >
-                      <Check className="w-3 h-3 text-[#00B875]" />
-                      <span>{c}</span>
-                    </span>
-                  ))}
-                </div>
+                <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
+                  <MathText text={proj.summary} />
+                </p>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

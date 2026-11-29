@@ -24,16 +24,21 @@ import {
   Activity,
   Flame,
   ChevronRight,
+  Flag,
 } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useHuddle } from "../context/HuddleContext";
 import { SprintTaskModal } from "./SprintTaskModal";
 import { SprintTask } from "../types/huddle";
+import { COURSES, getCourseById } from "../lib/courseCatalog";
+import { MathText } from "./MarkdownRenderer";
 
 export const DashboardView: React.FC = () => {
   const {
     user,
     sprint,
+    activeCourseId,
+    switchCourse,
     reshuffleSprint,
     setActiveTab,
     squad,
@@ -53,23 +58,23 @@ export const DashboardView: React.FC = () => {
   const [isGuidebookOpen, setIsGuidebookOpen] = useState(false);
   const [isReshuffling, setIsReshuffling] = useState(false);
 
+  const activeCourse = getCourseById(activeCourseId || sprint?.skillTitle);
   const tasks = sprint?.tasks || [];
   const completedCount = tasks.filter((task) => task.completed).length;
-  const totalTasks = tasks.length || 6;
+  const totalTasks = tasks.length || activeCourse.courseMetadata.totalDays;
   const isSprintComplete = totalTasks > 0 && completedCount === totalTasks;
 
   const activeTask =
     tasks.find((task) => !task.completed) ||
     (tasks.length > 0 ? tasks[tasks.length - 1] : null);
 
-  const userSkill =
-    sprint?.skillTitle || user.surveyData?.skill || "Software Architecture";
-  const userLevel = user.surveyData?.level || "Intermediate";
-  const dailyTime = user.surveyData?.dailyTime || "20 mins / day";
+  const userSkill = activeCourse.courseMetadata.courseTitle;
+  const targetShowcase = activeCourse.courseMetadata.targetShowcase;
+  const totalWatchTime = activeCourse.courseMetadata.totalWatchTime;
 
-  const squadMembersCount = squad?.members?.length || 4;
+  const squadMembersCount = squad?.members?.length ?? 0;
   const squadCheckedIn =
-    squad?.members?.filter((member) => member.checkedInToday).length || 2;
+    squad?.members?.filter((member) => member.checkedInToday).length ?? 0;
 
   const isLessonCompleted = activeTask ? activeTask.completed : false;
   const isUserCheckedIn =
@@ -106,8 +111,8 @@ export const DashboardView: React.FC = () => {
     if (task.completed) {
       return <Check className="w-8 h-8 stroke-[3.5] text-white" />;
     }
-    if (task.type === "build") {
-      return <FileCode className="w-7 h-7 text-white" />;
+    if (task.challenge?.type === "checkpoint" || task.type === "build") {
+      return <Flag className="w-7 h-7 text-white" />;
     }
     if (task.type === "real_world_proof") {
       return <Award className="w-7 h-7 text-white" />;
@@ -125,16 +130,15 @@ export const DashboardView: React.FC = () => {
     setTimeout(() => setIsReshuffling(false), 600);
   };
 
-  // Days of consistency tracking for the 7-day strip
-  const cadenceDays = [
-    { label: "M", active: true },
-    { label: "T", active: true },
-    { label: "W", active: true },
-    { label: "T", active: false, today: true },
-    { label: "F", active: false },
-    { label: "S", active: false },
-    { label: "S", active: false },
-  ];
+  // Real 7-day cadence derived from active completions/streak (no fabricated history)
+  const dayNames = ["M", "T", "W", "T", "F", "S", "S"];
+  const todayDow = (new Date().getDay() + 6) % 7; // Mon=0 .. Sun=6
+  const activeDaySpan = Math.min(todayDow + 1, user.streak || (completedCount > 0 ? 1 : 0));
+  const cadenceDays = dayNames.map((label, idx) => ({
+    label,
+    today: idx === todayDow,
+    active: idx <= todayDow && idx > todayDow - activeDaySpan,
+  }));
 
   return (
     <div className="space-y-6 sm:space-y-8 w-full pb-16">
@@ -151,29 +155,56 @@ export const DashboardView: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 pl-1 sm:pl-2 items-center">
           {/* Left Wing (lg:col-span-7 xl:col-span-7): Heading, Thesis, Progress Telemetry */}
           <div className="lg:col-span-7 xl:col-span-7 space-y-4">
-            
+            {/* 2-Course Switcher */}
+            <div className="flex flex-wrap gap-2">
+              {COURSES.map((courseOption) => {
+                const isSelectedCourse = courseOption.id === activeCourse.id;
+                return (
+                  <button
+                    key={courseOption.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedNodeTask(null);
+                      switchCourse(courseOption.id);
+                    }}
+                    className={`px-3.5 py-2 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center gap-2 ${
+                      isSelectedCourse
+                        ? "bg-[#1A1A1A] border-[#1A1A1A] text-white dark:bg-[#FAFAF9] dark:border-[#FAFAF9] dark:text-[#1A1A1A] shadow-sm"
+                        : "bg-[#FAFAF9] dark:bg-[#222222] border-black/10 dark:border-white/10 text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653]"
+                    }`}
+                  >
+                    <span
+                      className="w-2.5 h-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: courseOption.accentColor }}
+                    />
+                    <span className="text-xs font-extrabold">
+                      {courseOption.shortTitle}
+                    </span>
+                    <span className="text-[10px] opacity-75">
+                      ({courseOption.courseMetadata.totalDays}d · {courseOption.courseMetadata.totalVideos}v)
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
             <div className="space-y-2">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] leading-[0.95]">
-                Deliberate Practice{" "}
-                <span className="font-serif italic text-[#F46653] font-bold">
-                  Sprints
-                </span>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] leading-[1.02]">
+                {activeCourse.courseMetadata.courseTitle}
               </h1>
               <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed max-w-2xl">
-                Progress through sequential stepping-stone units, build
-                production artifacts, and verify engineering proofs with your
-                accountability cohort.
+                {activeCourse.courseMetadata.pedagogicalDesign.pacing} ·{" "}
+                {activeCourse.courseMetadata.pedagogicalDesign.assessments}
               </p>
             </div>
 
             {/* Linear Progress Telemetry */}
             <div className="space-y-1.5 pt-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-mono text-[11px] uppercase tracking-wider font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
+                <span className="text-[11px] uppercase tracking-wider font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Unit Mastery Telemetry
                 </span>
-                <span className="font-mono text-[11px] font-black text-[#F46653]">
+                <span className="text-[11px] font-black text-[#F46653]">
                   [{progressPercentage}% COMPLETE]
                 </span>
               </div>
@@ -185,7 +216,7 @@ export const DashboardView: React.FC = () => {
                 />
               </div>
 
-              <div className="flex justify-between items-center text-[10px] font-mono font-bold text-[#6A7282] dark:text-[#99A1AF] pt-0.5">
+              <div className="flex justify-between items-center text-[10px] font-bold text-[#6A7282] dark:text-[#99A1AF] pt-0.5">
                 <span>Start Unit</span>
                 <span>Milestone {completedCount} / {totalTasks}</span>
                 <span>Unit Capstone</span>
@@ -221,27 +252,27 @@ export const DashboardView: React.FC = () => {
             {/* 2x2 Deepstash Pastel Stat Matrix */}
             <div className="grid grid-cols-2 gap-2.5">
               <div className="p-3.5 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D73525] dark:text-[#FFBAAB] flex items-center gap-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#D73525] dark:text-[#FFBAAB] flex items-center gap-1">
                   <Target className="w-3 h-3" />
-                  <span>Tier</span>
+                  <span>Showcase</span>
                 </div>
                 <div className="text-xs sm:text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9] mt-0.5 truncate">
-                  {userLevel}
+                  {targetShowcase}
                 </div>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-[#FFFAE9] dark:bg-[#EBAB23]/12 border-2 border-[#FFE2A9] dark:border-[#EBAB23]/25">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#AA6B00] dark:text-[#FEC96B] flex items-center gap-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#AA6B00] dark:text-[#FEC96B] flex items-center gap-1">
                   <Clock className="w-3 h-3" />
-                  <span>Cadence</span>
+                  <span>Watch Time</span>
                 </div>
                 <div className="text-xs sm:text-sm font-black text-[#672C00] dark:text-[#FAFAF9] mt-0.5 truncate">
-                  {dailyTime}
+                  {totalWatchTime} ({activeCourse.courseMetadata.totalVideos} videos)
                 </div>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-[#EDFEFF] dark:bg-[#2CC8FF]/12 border-2 border-[#DEFAFF] dark:border-[#2CC8FF]/25">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0088C5] dark:text-[#2CC8FF] flex items-center gap-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#0088C5] dark:text-[#2CC8FF] flex items-center gap-1">
                   <Layers className="w-3 h-3" />
                   <span>Proofs</span>
                 </div>
@@ -251,7 +282,7 @@ export const DashboardView: React.FC = () => {
               </div>
 
               <div className="p-3.5 rounded-2xl bg-[#ECFFF5] dark:bg-[#00B875]/12 border-2 border-[#00B875]/20">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#007438] dark:text-[#6EE7B7] flex items-center gap-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#007438] dark:text-[#6EE7B7] flex items-center gap-1">
                   <Activity className="w-3 h-3" />
                   <span>Status</span>
                 </div>
@@ -288,7 +319,7 @@ export const DashboardView: React.FC = () => {
         <div className="lg:col-span-7 xl:col-span-7 space-y-4">
           {/* Editorial Section Anchor for Roadmap */}
           <div className="flex items-center justify-between px-2 pt-2 pb-2 border-b-2 border-black/8 dark:border-white/10">
-            <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-[#4A5565] dark:text-[#99A1AF]">
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#4A5565] dark:text-[#99A1AF]">
               <Layers className="w-3.5 h-3.5 text-[#F46653]" />
               <span>Pathway</span>
             </div>
@@ -321,8 +352,8 @@ export const DashboardView: React.FC = () => {
                   task.id === activeTask?.id &&
                   !isCompleted &&
                   !isSprintComplete;
-                const isLocked = !isCompleted && !isActive;
-                const isBossNode = index === tasks.length - 1;
+                const isBossNode =
+                  task.challenge?.type === "capstone" || index === tasks.length - 1;
                 const horizontalOffset = getNodeHorizontalOffset(index);
                 const isSelected = selectedNodeTask?.id === task.id;
 
@@ -353,23 +384,18 @@ export const DashboardView: React.FC = () => {
 
                     <button
                       onClick={() => handleNodeClick(task)}
-                      aria-label={`Milestone ${task.dayNumber}: ${task.title}`}
-                      className={`duo-node-base ${isBossNode && !isLocked
-                        ? "w-24 h-24 duo-node-trophy"
-                        : isCompleted
-                          ? "w-20 h-20 duo-node-completed"
-                          : isActive
-                            ? "w-22 h-22 duo-node-active animate-pulse-ripple"
-                            : "w-20 h-20 duo-node-locked"
-                        }`}
+                      aria-label={`Day ${task.dayNumber}: ${task.title}`}
+                      className={`duo-node-base cursor-pointer ${
+                        isBossNode
+                          ? "w-24 h-24 duo-node-trophy"
+                          : isCompleted
+                            ? "w-20 h-20 duo-node-completed"
+                            : isActive
+                              ? "w-22 h-22 duo-node-active animate-pulse-ripple"
+                              : "w-20 h-20 duo-node-active opacity-90"
+                      }`}
                     >
                       {getTaskIcon(task, isBossNode && !isCompleted)}
-
-                      {isLocked && !isBossNode && (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <Lock className="w-6 h-6 text-[#6A7282]" />
-                        </div>
-                      )}
                     </button>
 
                     <div className="mt-2.5 text-center max-w-[140px]">
@@ -436,20 +462,22 @@ export const DashboardView: React.FC = () => {
                         </div>
 
                         <p className="text-xs font-medium text-[#4A5565] dark:text-[#D1D5DC] mt-3 leading-relaxed">
-                          {task.description}
+                          <MathText text={task.description} />
                         </p>
 
                         <div className="mt-3 py-2.5 px-3 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10 text-[11px] text-[#6A7282] dark:text-[#99A1AF] space-y-1">
                           <div className="flex justify-between">
-                            <span>Estimated time:</span>
+                            <span>Watch time:</span>
                             <span className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
-                              {task.estimatedMinutes} minutes
+                              {task.totalWatchTime || `${task.estimatedMinutes} mins`}
                             </span>
                           </div>
                           <div className="flex justify-between">
-                            <span>Format:</span>
+                            <span>Includes:</span>
                             <span className="font-bold text-[#F46653]">
-                              Video Lesson & Knowledge Test
+                              {task.videos?.length || 1} video{(task.videos?.length || 1) === 1 ? "" : "s"} ·{" "}
+                              {task.quiz?.length || 0} MCQs
+                              {task.challenge ? ` · ${task.challenge.challengeId}` : ""}
                             </span>
                           </div>
                         </div>
@@ -460,28 +488,21 @@ export const DashboardView: React.FC = () => {
                               setSelectedNodeTask(null);
                               openTaskRunner(task);
                             }}
-                            className={`w-full py-3 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 ${isCompleted
-                              ? "duo-button-success"
-                              : isLocked
-                                ? "duo-button-secondary opacity-60 cursor-not-allowed"
+                            className={`w-full py-3 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer ${
+                              isCompleted
+                                ? "duo-button-success"
                                 : "duo-button-primary"
-                              }`}
-                            disabled={isLocked}
+                            }`}
                           >
                             {isCompleted ? (
                               <>
                                 <CheckCircle2 className="w-4 h-4" />
-                                <span>Review Submission</span>
-                              </>
-                            ) : isLocked ? (
-                              <>
-                                <Lock className="w-4 h-4" />
-                                <span>Locked Milestone</span>
+                                <span>Review Day {task.dayNumber}</span>
                               </>
                             ) : (
                               <>
                                 <Play className="w-4 h-4 fill-white" />
-                                <span>Start Exercise (+20 XP)</span>
+                                <span>Start Day {task.dayNumber} (+20 XP)</span>
                               </>
                             )}
                           </button>
@@ -524,7 +545,7 @@ export const DashboardView: React.FC = () => {
 
                 <div className="flex items-baseline justify-between">
                   <div>
-                    <div className="text-3xl sm:text-4xl font-black font-mono tracking-tight text-[#672C00] dark:text-[#FEC96B]">
+                    <div className="text-3xl sm:text-4xl font-black tracking-tight text-[#672C00] dark:text-[#FEC96B]">
                       {String(user.streak || 1).padStart(2, "0")}
                     </div>
                     <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#AA6B00] dark:text-[#EBAB23] mt-0.5">
@@ -543,7 +564,7 @@ export const DashboardView: React.FC = () => {
 
                 {/* 7-Day Consistency Cadence */}
                 <div className="pt-1">
-                  <div className="text-[10px] font-mono font-bold text-[#6A7282] dark:text-[#99A1AF] mb-1.5">
+                  <div className="text-[10px] font-bold text-[#6A7282] dark:text-[#99A1AF] mb-1.5">
                     Last 7 Days Execution:
                   </div>
                   <div className="grid grid-cols-7 gap-1">
@@ -559,7 +580,7 @@ export const DashboardView: React.FC = () => {
                         >
                           {day.active ? "✓" : ""}
                         </div>
-                        <span className="text-[9px] font-mono font-bold text-[#6A7282] dark:text-[#99A1AF]">
+                        <span className="text-[9px] font-bold text-[#6A7282] dark:text-[#99A1AF]">
                           {day.label}
                         </span>
                       </div>
@@ -594,34 +615,43 @@ export const DashboardView: React.FC = () => {
 
                 {/* Squad Members Roster Visualizer */}
                 <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10">
-                  <div className="flex items-center -space-x-2">
-                    {Array.from({ length: squadMembersCount }).map((_, i) => (
-                      <div
-                        key={i}
-                        className={`relative w-7 h-7 rounded-full border-2 border-white dark:border-[#1A1A1A] flex items-center justify-center text-[10px] font-extrabold ${i < squadCheckedIn
-                          ? "bg-[#F46653] text-white"
-                          : "bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#4A5565] dark:text-[#D1D5DC]"
-                          }`}
-                      >
-                        {String.fromCharCode(65 + i)}
-                        {i < squadCheckedIn && (
-                          <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#00B875] border border-white dark:border-[#1A1A1A]" />
-                        )}
+                  {squadMembersCount > 0 ? (
+                    <>
+                      <div className="flex items-center -space-x-2">
+                        {Array.from({ length: squadMembersCount }).map((_, i) => (
+                          <div
+                            key={i}
+                            className={`relative w-7 h-7 rounded-full border-2 border-white dark:border-[#1A1A1A] flex items-center justify-center text-[10px] font-extrabold ${
+                              i < squadCheckedIn
+                                ? "bg-[#F46653] text-white"
+                                : "bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#4A5565] dark:text-[#D1D5DC]"
+                            }`}
+                          >
+                            {String.fromCharCode(65 + i)}
+                            {i < squadCheckedIn && (
+                              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#00B875] border border-white dark:border-[#1A1A1A]" />
+                            )}
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                  <div className="text-right">
-                    <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
-                      Cohort Sync
+                      <div className="text-right">
+                        <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
+                          {squad?.name || "Study Group"}
+                        </div>
+                        <div className="text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
+                          {Math.round((squadCheckedIn / squadMembersCount) * 100)}% checked in
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="text-xs font-semibold text-[#6A7282] dark:text-[#99A1AF] w-full text-center py-1">
+                      No study group members yet. Create or join a squad in Squad Room.
                     </div>
-                    <div className="text-[10px] font-mono text-[#6A7282] dark:text-[#99A1AF]">
-                      {Math.round((squadCheckedIn / squadMembersCount) * 100)}% attendance
-                    </div>
-                  </div>
+                  )}
                 </div>
 
                 <p className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] leading-relaxed">
-                  4-person deliberate practice squad sharing milestone updates and code reviews.
+                  Study alongside peers working through {activeCourse.shortTitle}.
                 </p>
               </div>
 
@@ -696,10 +726,10 @@ export const DashboardView: React.FC = () => {
               <div className="flex items-start justify-between pb-4 border-b-2 border-black/8 dark:border-white/10 shrink-0">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] text-[10px] font-mono font-bold uppercase tracking-widest border border-[#FFD8CD] dark:border-[#F46653]/30">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] text-[10px] font-bold uppercase tracking-widest border border-[#FFD8CD] dark:border-[#F46653]/30">
                       Huddle Spec // Dossier 1.0
                     </span>
-                    <span className="text-[11px] font-mono font-bold text-[#6A7282] dark:text-[#99A1AF]">
+                    <span className="text-[11px] font-bold text-[#6A7282] dark:text-[#99A1AF]">
                       Unit 01
                     </span>
                   </div>
@@ -726,22 +756,22 @@ export const DashboardView: React.FC = () => {
               <div className="space-y-5 overflow-y-auto pr-1 text-xs text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed flex-1">
                 {/* Methodological Foundation */}
                 <div className="p-4 rounded-2xl bg-[#FFFAE9] dark:bg-[#EBAB23]/12 border-2 border-[#FFE2A9] dark:border-[#EBAB23]/30 space-y-1.5">
-                  <h4 className="font-extrabold text-[#672C00] dark:text-[#FEC96B] flex items-center gap-1.5 text-xs uppercase tracking-wider font-mono">
+                  <h4 className="font-extrabold text-[#672C00] dark:text-[#FEC96B] flex items-center gap-1.5 text-xs uppercase tracking-wider">
                     <BookOpen className="w-3.5 h-3.5" />
-                    <span>Primary Learning Objective</span>
+                    <span>Pedagogical Design · {activeCourse.courseMetadata.targetShowcase}</span>
                   </h4>
                   <p className="text-xs font-medium text-[#441600] dark:text-[#FAFAF9] leading-relaxed">
-                    Master practical implementation of {userSkill}. Each unit
-                    requires tangible artifact submission and knowledge checks rather
-                    than passive video consumption.
+                    <strong>Pacing:</strong> {activeCourse.courseMetadata.pedagogicalDesign.pacing}
+                    <br />
+                    <strong>Assessments:</strong> {activeCourse.courseMetadata.pedagogicalDesign.assessments}
                   </p>
                 </div>
 
                 {/* Curriculum Milestones List */}
                 <div className="space-y-2.5">
-                  <h4 className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] text-xs uppercase tracking-wider font-mono flex items-center gap-1.5">
+                  <h4 className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] text-xs uppercase tracking-wider flex items-center gap-1.5">
                     <Layers className="w-3.5 h-3.5 text-[#F46653]" />
-                    <span>Curriculum Milestones Manifest ({tasks.length})</span>
+                    <span>Course Syllabus ({tasks.length} Days · {activeCourse.courseMetadata.totalVideos} Videos)</span>
                   </h4>
 
                   <div className="space-y-2">
@@ -751,7 +781,7 @@ export const DashboardView: React.FC = () => {
                         className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="w-7 h-7 rounded-xl bg-[#FFF6F2] dark:bg-[#F46653]/15 border border-[#FFD8CD] dark:border-[#F46653]/30 text-[#D73525] dark:text-[#FFBAAB] flex items-center justify-center font-mono font-bold text-xs shrink-0">
+                          <span className="w-7 h-7 rounded-xl bg-[#FFF6F2] dark:bg-[#F46653]/15 border border-[#FFD8CD] dark:border-[#F46653]/30 text-[#D73525] dark:text-[#FFBAAB] flex items-center justify-center font-bold text-xs shrink-0">
                             {task.dayNumber}
                           </span>
                           <div>
@@ -759,7 +789,8 @@ export const DashboardView: React.FC = () => {
                               {task.title}
                             </div>
                             <div className="text-[11px] text-[#6A7282] dark:text-[#99A1AF]">
-                              {task.estimatedMinutes} mins • {task.type.replace("_", " ")}
+                              {task.videos?.length || 1} video(s) · {task.totalWatchTime || `${task.estimatedMinutes}m`} · {task.quiz?.length || 0} MCQs
+                              {task.challenge ? ` · ${task.challenge.challengeId}` : ""}
                             </div>
                           </div>
                         </div>
@@ -773,7 +804,7 @@ export const DashboardView: React.FC = () => {
                             Active
                           </span>
                         ) : (
-                          <span className="text-[10px] font-mono text-[#6A7282] dark:text-[#99A1AF] shrink-0">
+                          <span className="text-[10px] text-[#6A7282] dark:text-[#99A1AF] shrink-0">
                             Queued
                           </span>
                         )}
@@ -784,7 +815,7 @@ export const DashboardView: React.FC = () => {
 
                 {/* Verification Criteria */}
                 <div className="p-4 rounded-2xl bg-[#F2F0E9] dark:bg-[#222222] border-2 border-black/8 dark:border-white/10 text-[11px] space-y-1">
-                  <span className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] uppercase tracking-wider font-mono">
+                  <span className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] uppercase tracking-wider">
                     Unit Capstone Benchmark:
                   </span>
                   <p className="font-medium text-[#4A5565] dark:text-[#D1D5DC]">

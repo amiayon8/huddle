@@ -116,52 +116,13 @@ export const SquadView: React.FC = () => {
     setTimeout(() => setCheerNotice(null), 2500);
   };
 
-  const members =
-    squad.members && squad.members.length > 0
-      ? squad.members
-      : [
-          {
-            id: user.id || "user-me",
-            name: user.name || "Ayon",
-            handle: user.handle || "@sarkerayon",
-            avatar: getUserAvatarUrl(user, 72),
-            role: "lead" as const,
-            completedToday: true,
-            checkedInToday: true,
-            weeklyMilestonesCompleted: 3,
-            currentStreak: user.streak || 1,
-            lastCheckInTime: "10 mins ago",
-          },
-          {
-            id: "member-2",
-            name: "Rahat Chowdhury",
-            handle: "@rahat.infra",
-            avatar: getGravatarUrl("rahat.infra@example.com", 72),
-            role: "member" as const,
-            completedToday: true,
-            checkedInToday: true,
-            weeklyMilestonesCompleted: 2,
-            currentStreak: 4,
-            lastCheckInTime: "1 hour ago",
-          },
-          {
-            id: "member-3",
-            name: "Nusrat Jahan",
-            handle: "@nusrat.jahan",
-            avatar: getGravatarUrl("nusrat.jahan@example.com", 72),
-            role: "member" as const,
-            completedToday: false,
-            checkedInToday: false,
-            weeklyMilestonesCompleted: 2,
-            currentStreak: 3,
-            lastCheckInTime: "Yesterday",
-          },
-        ];
+  const members = squad.members && squad.members.length > 0 ? squad.members : [];
 
   const completedTodayCount = members.filter((m) => m.completedToday).length;
-  const executionRate = Math.round(
-    (completedTodayCount / Math.max(1, members.length)) * 100,
-  );
+  const executionRate =
+    members.length > 0
+      ? Math.round((completedTodayCount / members.length) * 100)
+      : 0;
 
   return (
     <div className="space-y-8 pb-12 animate-in fade-in duration-150">
@@ -261,14 +222,14 @@ export const SquadView: React.FC = () => {
             Squad Focus Track
           </div>
           <div className="text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] truncate">
-            {squad.name || "Engineering Crew"}
+            {squad.name || "Study Group"}
           </div>
           <div className="text-xs font-semibold text-[#4A5565] dark:text-[#D1D5DC] truncate">
-            {squad.skillFocus || "System Architecture"}
+            {squad.skillFocus || "Basic HTML: 7-Day Interactive Sprint"}
           </div>
           <div className="pt-1 flex items-center justify-between text-[11px]">
-            <span className="font-mono font-bold text-[#6A7282] dark:text-[#99A1AF]">
-              Code: {squad.inviteCode || "HUDDLE-SYS-01"}
+            <span className="font-bold text-[#6A7282] dark:text-[#99A1AF]">
+              Code: {squad.inviteCode || "HUDDLE-HTML-07"}
             </span>
             <button
               onClick={copyInviteCode}
@@ -445,7 +406,7 @@ export const SquadView: React.FC = () => {
                           </span>
                         )}
                       </div>
-                      <span className="text-[10px] font-mono text-[#6A7282] dark:text-[#99A1AF]">
+                      <span className="text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
                         {msg.timestamp}
                       </span>
                     </div>
@@ -519,8 +480,8 @@ export const SquadView: React.FC = () => {
                 type="text"
                 value={joinCodeInput}
                 onChange={(e) => setJoinCodeInput(e.target.value)}
-                placeholder="e.g. HUDDLE-SYS-01"
-                className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-mono font-bold"
+                placeholder="e.g. HUDDLE-HTML-07"
+                className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-bold"
               />
 
               {joinError && (

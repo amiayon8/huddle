@@ -304,7 +304,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-[#6A7282] dark:text-[#99A1AF] font-mono truncate">
+                          <div className="text-[11px] text-[#6A7282] dark:text-[#99A1AF] truncate">
                             {maskEmail(u.email, u.id)}
                           </div>
                         </div>
@@ -446,7 +446,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                       ({selectedUser.handle})
                     </span>
                   </h3>
-                  <div className="text-[11px] text-[#6A7282] dark:text-[#99A1AF] font-mono">
+                  <div className="text-[11px] text-[#6A7282] dark:text-[#99A1AF]">
                     User ID: {selectedUser.id}
                   </div>
                 </div>
@@ -501,7 +501,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                         <div className="ds-eyebrow text-[9.5px] text-[#6A7282] dark:text-[#99A1AF]">
                           Submitted Timestamp
                         </div>
-                        <div className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5 font-mono">
+                        <div className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5">
                           {new Date(
                             selectedUser.surveyData.completedAt,
                           ).toLocaleString()}
@@ -583,13 +583,13 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
 
                 <div className="p-4 rounded-2xl bg-[#1A1A1A] text-[#FAFAF9] border border-black/15 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] text-[#99A1AF] flex items-center gap-1.5">
+                    <span className="text-[11px] text-[#99A1AF] flex items-center gap-1.5">
                       <Code2 className="w-3.5 h-3.5 text-[#F46653]" />
                       <span>Raw Database Payload (`profiles.survey_data`)</span>
                     </span>
                     <button
                       onClick={() => handleCopyJson(selectedUser.surveyData)}
-                      className="px-2.5 py-1 rounded-full bg-[#2D2D2D] hover:bg-[#3A3A3A] text-[10px] font-mono text-[#FAFAF9] flex items-center gap-1 transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-full bg-[#2D2D2D] hover:bg-[#3A3A3A] text-[10px] text-[#FAFAF9] flex items-center gap-1 transition-colors cursor-pointer"
                     >
                       {copiedJson ? (
                         <>
@@ -604,7 +604,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                       )}
                     </button>
                   </div>
-                  <pre className="p-3 rounded-xl bg-black/50 font-mono text-[10.5px] text-[#2CC8FF] overflow-x-auto max-h-48 leading-relaxed">
+                  <pre className="p-3 rounded-xl bg-black/50 text-[10.5px] text-[#2CC8FF] overflow-x-auto max-h-48 leading-relaxed">
                     {JSON.stringify(selectedUser.surveyData, null, 2)}
                   </pre>
                 </div>

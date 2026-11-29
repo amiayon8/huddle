@@ -158,7 +158,7 @@ export const Navbar: React.FC = () => {
           >
             <Search className="w-3.5 h-3.5" />
             <span className="hidden lg:inline text-xs">Search</span>
-            <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] bg-[#F2F0E9] dark:bg-[#2D2D2D] rounded-full font-mono text-[#6A7282] dark:text-[#99A1AF]">
+            <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] bg-[#F2F0E9] dark:bg-[#2D2D2D] rounded-full text-[#6A7282] dark:text-[#99A1AF]">
               Ctrl K
             </kbd>
           </button>
@@ -218,7 +218,7 @@ export const Navbar: React.FC = () => {
                             <div className="mt-0.5 leading-relaxed text-[11px] text-[#4A5565] dark:text-[#D1D5DC]">
                               {notification.description}
                             </div>
-                            <div className="mt-1 text-[10px] font-mono text-[#6A7282] dark:text-[#99A1AF]">
+                            <div className="mt-1 text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
                               {notification.timestamp}
                             </div>
                           </div>

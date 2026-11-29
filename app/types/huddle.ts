@@ -142,6 +142,71 @@ export interface TaskEvidenceRequirement {
   verificationQuestion: string;
 }
 
+export type CourseId = "basic-html" | "essence-of-calculus";
+
+export interface CourseVideoItem {
+  videoId: number;
+  title: string;
+  duration: string;
+}
+
+export type CourseQuizOptionKey = "A" | "B" | "C" | "D";
+
+export interface CourseQuizItem {
+  questionId: string;
+  question: string;
+  options: Record<CourseQuizOptionKey, string>;
+  correctAnswer: CourseQuizOptionKey;
+}
+
+export interface CourseCheckpointChallenge {
+  type: "checkpoint";
+  challengeId: string;
+  title: string;
+  description: string;
+  requirements: string[];
+}
+
+export interface CourseCapstoneSection {
+  sectionName: string;
+  videosCovered: number[];
+  tasks: string[];
+}
+
+export interface CourseCapstoneChallenge {
+  type: "capstone";
+  challengeId: string;
+  title: string;
+  description: string;
+  sections: CourseCapstoneSection[];
+}
+
+export type CourseChallenge = CourseCheckpointChallenge | CourseCapstoneChallenge;
+
+export interface CourseScheduleDay {
+  day: number;
+  title: string;
+  totalWatchTime: string;
+  videos: CourseVideoItem[];
+  quiz: CourseQuizItem[];
+  challenge: CourseChallenge | null;
+}
+
+export interface CoursePedagogicalDesign {
+  pacing: string;
+  assessments: string;
+  milestones: string;
+}
+
+export interface CourseMetadata {
+  courseTitle: string;
+  targetShowcase: string;
+  totalDays: number;
+  totalVideos: number;
+  totalWatchTime: string;
+  pedagogicalDesign: CoursePedagogicalDesign;
+}
+
 export interface SprintTask {
   id: string;
   dayNumber: number;
@@ -164,6 +229,11 @@ export interface SprintTask {
   evidenceRequirement?: TaskEvidenceRequirement;
   submittedEvidence?: string;
   evidenceVerified?: boolean;
+  courseId?: CourseId;
+  totalWatchTime?: string;
+  videos?: CourseVideoItem[];
+  quiz?: CourseQuizItem[];
+  challenge?: CourseChallenge | null;
 }
 
 export interface TaskTemplate {
@@ -193,6 +263,8 @@ export interface SprintChecklist {
   mascotNarration: string;
   reshuffleCount: number;
   lastReshuffledAt?: string;
+  courseId?: CourseId;
+  courseMetadata?: CourseMetadata;
 }
 
 export interface PortfolioItem {

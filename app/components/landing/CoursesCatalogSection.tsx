@@ -2,7 +2,18 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, Clock, Layers, X, Play } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Clock,
+  Layers,
+  X,
+  Play,
+  Flag,
+  Trophy,
+  Video,
+  CheckSquare,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HorizontalStickyTrack } from "./MotionPrimitives";
 import {
@@ -11,6 +22,7 @@ import {
   HUDDLE_COURSES,
   HuddleCourse,
 } from "./landingData";
+import { MathText } from "../MarkdownRenderer";
 
 interface CoursesCatalogSectionProps {
   activeCategory: CourseCategoryFilter;
@@ -37,7 +49,7 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
   const sectionTitle = (
     <a href="#browse-courses" className="inline-block group">
       <span className="inline-flex flex-col items-start gap-2">
-        <span>Browse all</span>
+        <span>Browse the</span>
         <span className="font-serif italic text-[#F46653] inline-flex items-center gap-3 md:gap-4">
           Courses
           <ArrowUpRight className="w-10 h-10 md:w-14 md:h-14 lg:w-16 lg:h-16 transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-2" />
@@ -90,6 +102,14 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
     </div>
   );
 
+  const handleLaunchDemoCourse = (courseId: string) => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("huddle_active_course", courseId);
+    }
+    onSelectCourseModal(null);
+    onTryDemo();
+  };
+
   return (
     <>
       <HorizontalStickyTrack
@@ -110,7 +130,6 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
         ))}
       </HorizontalStickyTrack>
 
-      {/* Course Detail Quick-Preview Modal */}
       <AnimatePresence>
         {selectedCourse && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
@@ -119,7 +138,7 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              className="w-full max-w-xl bg-white dark:bg-[#1A1A1A] rounded-[32px] border-[3px] border-black/12 dark:border-white/15 p-6 sm:p-8 shadow-soft-lg relative max-h-[90vh] overflow-y-auto"
+              className="w-full max-w-2xl bg-white dark:bg-[#1A1A1A] rounded-[32px] border-[3px] border-black/12 dark:border-white/15 p-6 sm:p-8 shadow-soft-lg relative max-h-[90vh] overflow-y-auto"
             >
               <button
                 type="button"
@@ -131,7 +150,7 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
               </button>
 
               <div className="space-y-5">
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5 pr-10">
                   <span
                     className="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-white"
                     style={{ backgroundColor: selectedCourse.accentHex }}
@@ -140,7 +159,8 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
                   </span>
                   <span className="text-xs font-bold text-[#6A7282] dark:text-[#99A1AF] flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
-                    {selectedCourse.totalDays} days • {selectedCourse.minutesPerDay}m/day
+                    {selectedCourse.totalDays} days · {selectedCourse.totalVideos} videos ·{" "}
+                    {selectedCourse.totalWatchTime}
                   </span>
                 </div>
 
@@ -148,77 +168,118 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
                   <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                     {selectedCourse.title}
                   </h3>
-                  <p className="text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] mt-2 leading-relaxed">
-                    {selectedCourse.summary}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F2F0E9] dark:bg-[#222222] border border-black/8 dark:border-white/10">
-                  <img
-                    src={selectedCourse.instructorAvatar}
-                    alt={selectedCourse.instructor}
-                    className="w-10 h-10 rounded-full object-cover border border-black/10"
-                  />
-                  <div>
-                    <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
-                      Led by {selectedCourse.instructor}
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                    <div className="p-3 rounded-2xl bg-[#F2F0E9] dark:bg-[#222222] border border-black/8 dark:border-white/10">
+                      <span className="ds-eyebrow text-[9px] text-[#6A7282] dark:text-[#99A1AF] block mb-1">
+                        Pacing
+                      </span>
+                      <p className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
+                        {selectedCourse.courseMetadata.pedagogicalDesign.pacing}
+                      </p>
                     </div>
-                    <div className="text-[11px] font-mono text-[#6A7282] dark:text-[#99A1AF]">
-                      {selectedCourse.instructorHandle}
+                    <div className="p-3 rounded-2xl bg-[#F2F0E9] dark:bg-[#222222] border border-black/8 dark:border-white/10">
+                      <span className="ds-eyebrow text-[9px] text-[#6A7282] dark:text-[#99A1AF] block mb-1">
+                        Assessments
+                      </span>
+                      <p className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
+                        {selectedCourse.courseMetadata.pedagogicalDesign.assessments}
+                      </p>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-[#F2F0E9] dark:bg-[#222222] border border-black/8 dark:border-white/10">
+                      <span className="ds-eyebrow text-[9px] text-[#6A7282] dark:text-[#99A1AF] block mb-1">
+                        Milestones
+                      </span>
+                      <p className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
+                        {selectedCourse.courseMetadata.pedagogicalDesign.milestones}
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2.5">
                   <div className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
-                    4-Day Deliberate Sprint Syllabus
+                    Complete {selectedCourse.totalDays}-Day Roadmap Syllabus
                   </div>
-                  {selectedCourse.modules.map((mod) => (
-                    <div
-                      key={mod.day}
-                      className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222]/60 flex items-center justify-between gap-3"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-7 h-7 rounded-full bg-[#1A1A1A] dark:bg-[#FAFAF9] text-white dark:text-[#1A1A1A] text-xs font-black flex items-center justify-center shrink-0">
-                          D{mod.day}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="text-xs sm:text-sm font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] truncate">
-                            {mod.title}
+                  <div className="space-y-2 max-h-[42vh] overflow-y-auto pr-1">
+                    {selectedCourse.schedule.map((day) => (
+                      <div
+                        key={day.day}
+                        className="p-3.5 rounded-2xl border-2 border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222]/60 space-y-2"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-start gap-3 min-w-0">
+                            <span
+                              className="w-7 h-7 rounded-full text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5"
+                              style={{ backgroundColor: selectedCourse.accentHex }}
+                            >
+                              D{day.day}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-xs sm:text-sm font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
+                                {day.title}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] mt-0.5">
+                                <span className="inline-flex items-center gap-1">
+                                  <Video className="w-3 h-3" /> {day.videos.length} video
+                                  {day.videos.length === 1 ? "" : "s"} ({day.totalWatchTime})
+                                </span>
+                                <span className="inline-flex items-center gap-1">
+                                  <CheckSquare className="w-3 h-3" /> {day.quiz.length} MCQs
+                                </span>
+                              </div>
+                            </div>
                           </div>
-                          <div className="text-[11px] font-medium text-[#6A7282] dark:text-[#99A1AF] truncate">
-                            Deliverable: {mod.artifactTitle}
-                          </div>
+                          {day.challenge && (
+                            <span
+                              className={`text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ${
+                                day.challenge.type === "capstone"
+                                  ? "bg-[#FFFAE9] text-[#884B00] border border-[#FFE2A9]"
+                                  : "bg-[#EDFEFF] text-[#0088C5] border border-[#0088C5]/20"
+                              }`}
+                            >
+                              {day.challenge.type === "capstone" ? (
+                                <Trophy className="w-3 h-3" />
+                              ) : (
+                                <Flag className="w-3 h-3" />
+                              )}
+                              {day.challenge.type}
+                            </span>
+                          )}
                         </div>
+                        {day.challenge && (
+                          <div className="text-[11px] font-semibold text-[#4A5565] dark:text-[#D1D5DC] pl-10">
+                            <MathText text={day.challenge.title} />
+                          </div>
+                        )}
                       </div>
-                      <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 text-[#4A5565] dark:text-[#D1D5DC] shrink-0">
-                        {mod.taskType}
-                      </span>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
 
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <Link
-                    href={isAuthenticated ? "/app?tab=explore" : "/auth/signup"}
+                    href={
+                      isAuthenticated
+                        ? `/app?course=${selectedCourse.id}`
+                        : "/auth/signup"
+                    }
                     className="duo-button-primary flex-1 py-3.5 text-center text-sm flex items-center justify-center gap-2"
                   >
                     <span>
-                      {isAuthenticated ? "Open in Explore" : "Start This Sprint Free"}
+                      {isAuthenticated
+                        ? "Open Course in Workspace"
+                        : "Sign Up to Save Progress"}
                     </span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   {!isAuthenticated && (
                     <button
                       type="button"
-                      onClick={() => {
-                        onSelectCourseModal(null);
-                        onTryDemo();
-                      }}
+                      onClick={() => handleLaunchDemoCourse(selectedCourse.id)}
                       className="duo-button-secondary px-5 py-3.5 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5 fill-[#F46653] text-[#F46653]" />
-                      <span>Preview in Demo</span>
+                      <span>Preview {selectedCourse.shortTitle} in Demo</span>
                     </button>
                   )}
                 </div>
@@ -234,7 +295,7 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
 interface CourseBookCardProps {
   course: HuddleCourse;
   isActive?: boolean;
-  onClick: () => void;
+  onClick?: () => void;
 }
 
 const CourseBookCard: React.FC<CourseBookCardProps> = ({
@@ -248,20 +309,17 @@ const CourseBookCard: React.FC<CourseBookCardProps> = ({
       onClick={onClick}
       className="relative group flex-shrink-0 cursor-pointer h-full text-left focus:outline-none"
     >
-      {/* Deepstash LibraryBook rounded-r-[2rem] rounded-l-xl cover with spine fold */}
       <div
-        className={`relative w-[240px] sm:w-[260px] md:w-[290px] h-[360px] sm:h-[395px] md:h-[435px] ${course.bgClass} ${course.darkBgClass} rounded-r-[2rem] rounded-l-xl shadow-[2px_8px_20px_rgba(0,0,0,0.14)] transition-all duration-500 transform-gpu ring-1 ring-black/8 dark:ring-white/12 overflow-hidden flex flex-col justify-between p-6 pl-8 lg:group-hover:-translate-y-4 lg:group-hover:shadow-[10px_20px_40px_rgba(0,0,0,0.24)] lg:group-hover:rotate-[1deg] ${
+        className={`relative w-[270px] sm:w-[310px] md:w-[340px] h-[400px] sm:h-[430px] md:h-[460px] ${course.bgClass} ${course.darkBgClass} rounded-r-[2rem] rounded-l-xl shadow-[2px_8px_20px_rgba(0,0,0,0.14)] transition-all duration-500 transform-gpu ring-1 ring-black/8 dark:ring-white/12 overflow-hidden flex flex-col justify-between p-6 pl-8 lg:group-hover:-translate-y-4 lg:group-hover:shadow-[10px_20px_40px_rgba(0,0,0,0.24)] lg:group-hover:rotate-[1deg] ${
           isActive
             ? "-translate-y-4 shadow-[10px_20px_40px_rgba(0,0,0,0.24)] rotate-[1deg]"
             : ""
         }`}
       >
-        {/* Spine Shadow & Crease Highlights (Exact Deepstash Book Cover Depth) */}
         <div className="absolute left-0 top-0 bottom-0 w-[5%] bg-gradient-to-r from-black/30 via-black/10 to-transparent z-10 pointer-events-none rounded-l-xl" />
         <div className="absolute left-[5%] top-0 bottom-0 w-[1px] bg-black/15 z-20 pointer-events-none" />
         <div className="absolute left-[5.6%] top-0 bottom-0 w-[1px] bg-white/30 z-20 pointer-events-none" />
 
-        {/* Gloss Overlay on Hover */}
         <div
           className={`absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/0 transition-opacity duration-500 pointer-events-none z-30 ${
             isActive ? "opacity-100" : "opacity-0 lg:group-hover:opacity-100"
@@ -277,12 +335,12 @@ const CourseBookCard: React.FC<CourseBookCardProps> = ({
               <Layers className="w-3 h-3" />
               {course.badge}
             </span>
-            <span className="text-[11px] font-mono font-bold text-[#6A7282] dark:text-[#99A1AF]">
-              {course.minutesPerDay}m/d
+            <span className="text-[11px] font-bold text-[#6A7282] dark:text-[#99A1AF]">
+              {course.totalWatchTime}
             </span>
           </div>
 
-          <h3 className="text-2xl md:text-3xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] leading-[0.95]">
+          <h3 className="text-2xl md:text-3xl font-black tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] leading-[1.0]">
             {course.title}
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#4A5565] dark:text-[#D1D5DC] leading-snug line-clamp-2">
@@ -290,9 +348,8 @@ const CourseBookCard: React.FC<CourseBookCardProps> = ({
           </p>
         </div>
 
-        {/* Mini Syllabus Preview Stack */}
         <div className="relative z-20 space-y-1.5 my-3">
-          {course.modules.slice(0, 3).map((m) => (
+          {course.modules.slice(0, 4).map((m) => (
             <div
               key={m.day}
               className="px-3 py-2 rounded-xl bg-white/85 dark:bg-[#1A1A1A]/85 border border-black/8 dark:border-white/10 text-[11px] font-bold text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2 truncate"
@@ -301,23 +358,21 @@ const CourseBookCard: React.FC<CourseBookCardProps> = ({
                 className="w-2 h-2 rounded-full shrink-0"
                 style={{ backgroundColor: course.accentHex }}
               />
-              <span className="truncate">{m.title}</span>
+              <span className="truncate">
+                D{m.day}: {m.title}
+              </span>
             </div>
           ))}
         </div>
 
         <div className="relative z-20 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <img
-              src={course.instructorAvatar}
-              alt={course.instructor}
-              className="w-7 h-7 rounded-full object-cover border border-black/10 shrink-0"
-            />
-            <span className="text-[11px] font-bold text-[#1A1A1A] dark:text-[#FAFAF9] truncate">
-              {course.instructor}
-            </span>
-          </div>
-          <span className="text-[11px] font-extrabold text-[#F46653] flex items-center gap-0.5 shrink-0">
+          <span className="text-[11px] font-bold text-[#6A7282] dark:text-[#99A1AF]">
+            {course.totalDays} days · {course.totalVideos} videos
+          </span>
+          <span
+            className="text-[11px] font-extrabold flex items-center gap-0.5 shrink-0"
+            style={{ color: course.accentHex }}
+          >
             Inspect <ArrowUpRight className="w-3.5 h-3.5" />
           </span>
         </div>

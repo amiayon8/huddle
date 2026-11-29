@@ -43,7 +43,7 @@ export const MascotDrawer: React.FC = () => {
   const getStorageKey = () => `huddle_spark_sessions_${user.id || "user-1"}`;
 
   const createDefaultMessages = (): SparkChatMessage[] => {
-    const skill = sprint?.skillTitle || "System Architecture";
+    const skill = sprint?.skillTitle || "Basic HTML: 7-Day Interactive Sprint";
     const currentTime = new Date().toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
@@ -53,7 +53,7 @@ export const MascotDrawer: React.FC = () => {
       {
         id: `msg-${Date.now()}-1`,
         sender: "spark",
-        text: `Hi ${user.name || "there"}! I'm Spark - your AI Companion for **${skill}**.\n\nWhether you need task-specific instructions broken down step by step, help verifying your progress, or advice on your long-term Growth Map, I am right here by your side. What can we tackle today?`,
+        text: `Hi ${user.name || "there"}! I'm Spark — your AI Companion for **${skill}**.\n\nAsk me about any daily video, quiz question, Checkpoint Challenge, or Final Boss Capstone in Basic HTML or Essence of Calculus.`,
         mascotSvg: "/mascot_idle.svg",
         timestamp: currentTime,
       },
@@ -465,7 +465,7 @@ export const MascotDrawer: React.FC = () => {
                   </div>
                   {m.timestamp && (
                     <div
-                      className={`text-[10px] font-mono text-[#6A7282] dark:text-[#99A1AF] px-1 ${
+                      className={`text-[10px] text-[#6A7282] dark:text-[#99A1AF] px-1 ${
                         m.sender === "user" ? "text-right" : "text-left"
                       }`}
                     >

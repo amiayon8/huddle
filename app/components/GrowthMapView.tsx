@@ -36,6 +36,8 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useHuddle } from "../context/HuddleContext";
 import { fetchUserActivityDays, UserActivityDay } from "../lib/supabase";
 import { getUserAvatarUrl } from "../lib/gravatar";
+import { COURSES, getCourseById, getCourseMilestones } from "../lib/courseCatalog";
+import { MathText } from "./MarkdownRenderer";
 
 interface CapabilityDimension {
   id: string;
@@ -67,7 +69,10 @@ export const GrowthMapView: React.FC = () => {
   const {
     user,
     sprint,
+    activeCourseId,
+    courseCompletedDays,
     practiceProgressMap,
+    switchCourse,
     portfolioItems,
     realWorldProofs,
     updateUserProfile,
@@ -97,10 +102,10 @@ export const GrowthMapView: React.FC = () => {
   // Goal Editor Modal state
   const [isEditingGoals, setIsEditingGoals] = useState<boolean>(false);
   const [goalInput, setGoalInput] = useState<string>(
-    user.primaryGoal || "Build resilient production software",
+    user.primaryGoal || COURSES[0].courseMetadata.courseTitle,
   );
   const [milestoneInput, setMilestoneInput] = useState<string>(
-    user.careerMilestone || "Staff Backend & Distributed Systems Architect",
+    user.careerMilestone || COURSES[0].courseMetadata.pedagogicalDesign.milestones,
   );
   const [dailyTimeInput, setDailyTimeInput] = useState<string>(
     user.surveyData?.dailyTime || "20 mins / day",
@@ -140,32 +145,37 @@ export const GrowthMapView: React.FC = () => {
     };
   }, [user.id]);
 
-  // Derived user statistics
-  const currentSkillTrack =
-    sprint?.skillTitle || user.surveyData?.skill || "System Architecture";
-  const userLevel = user.surveyData?.level || "Intermediate";
+  // Derived user statistics strictly from canonical course + logged sessions
+  const activeCourse = getCourseById(activeCourseId || sprint?.skillTitle);
+  const currentSkillTrack = activeCourse.courseMetadata.courseTitle;
+  const completedDaySet = useMemo(
+    () => new Set(courseCompletedDays[activeCourse.id] || []),
+    [courseCompletedDays, activeCourse.id]
+  );
   const tasks = sprint?.tasks || [];
-  const completedTasks = tasks.filter((t) => t.completed);
-  const completedTasksCount = completedTasks.length;
-  const totalTasksCount = Math.max(1, tasks.length);
+  const completedTasksCount = completedDaySet.size;
+  const totalTasksCount = Math.max(1, activeCourse.courseMetadata.totalDays);
 
   // Total deliberate focus minutes
   const totalFocusMinutes = Math.round(
-    (user.totalFocusSeconds || user.focusSecondsToday || 1080) / 60,
+    (user.totalFocusSeconds || user.focusSecondsToday || 0) / 60,
   );
   const totalFocusHoursFormatted = (totalFocusMinutes / 60).toFixed(1);
 
-  // Calculated overall growth progress (defensible weighted formula)
-  const taskProgressWeight = (completedTasksCount / totalTasksCount) * 45;
-  const consistencyWeight = Math.min(
-    30,
-    ((user.streak || 1) / Math.max(user.streak || 1, 14)) * 30,
+  const courseCompletionPercent = Math.round(
+    (completedTasksCount / totalTasksCount) * 100
   );
-  const focusDepthWeight = Math.min(25, (totalFocusMinutes / 120) * 25);
-  const overallGrowthScore = Math.min(
-    96,
-    Math.max(38, Math.round(taskProgressWeight + consistencyWeight + focusDepthWeight)),
-  );
+  const quizScores = useMemo(() => {
+    const scores = Object.values(practiceProgressMap || {})
+      .filter((p) => p.taskId.includes(`${activeCourse.id}-day-`) && typeof p.quizScore === "number")
+      .map((p) => p.quizScore as number);
+    return scores.length > 0
+      ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
+      : 0;
+  }, [practiceProgressMap, activeCourse.id]);
+
+  // Real overall growth alignment from actual lesson completion (no fabricated floor)
+  const overallGrowthScore = courseCompletionPercent;
 
   // Practice Rhythm date formatting & calendar generation
   const formatFullDate = (dateStr: string) => {
@@ -233,12 +243,12 @@ export const GrowthMapView: React.FC = () => {
 
       let cellData = dayMap.get(fullDateStr);
       if (isToday && (!cellData || cellData.activeMinutes === 0)) {
-        const liveMinutes = Math.round((user.focusSecondsToday || 1080) / 60);
+        const liveMinutes = Math.round((user.focusSecondsToday || 0) / 60);
         if (liveMinutes > 0) {
           cellData = {
             date: fullDateStr,
             activeMinutes: liveMinutes,
-            drillsCount: Math.max(completedTasksCount, 1),
+            drillsCount: completedTasksCount,
             intensity: (liveMinutes >= 60 ? 4 : liveMinutes >= 40 ? 3 : liveMinutes >= 20 ? 2 : 1) as 0 | 1 | 2 | 3 | 4,
           };
         }
@@ -287,223 +297,65 @@ export const GrowthMapView: React.FC = () => {
     if (activityDays.length > 0) return activityDays[activityDays.length - 1];
     return {
       date: todayStr,
-      activeMinutes: Math.round((user.focusSecondsToday || 1080) / 60),
-      drillsCount: Math.max(completedTasksCount, 1),
-      intensity: 2 as const,
+      activeMinutes: Math.round((user.focusSecondsToday || 0) / 60),
+      drillsCount: completedTasksCount,
+      intensity: (completedTasksCount > 0 ? 1 : 0) as 0 | 1 | 2 | 3 | 4,
     };
   }, [selectedActivityDay, activityDays, user.focusSecondsToday, completedTasksCount]);
 
-  // Construct domain capability dimensions dynamically
+  // Construct 5-axis capability dimensions strictly from the active course's schedule
   const capabilityDimensions: CapabilityDimension[] = useMemo(() => {
-    const isPresentation =
-      currentSkillTrack.toLowerCase().includes("presentation") ||
-      currentSkillTrack.toLowerCase().includes("slide");
-    const isVideo =
-      currentSkillTrack.toLowerCase().includes("video") ||
-      currentSkillTrack.toLowerCase().includes("edit");
+    const groups =
+      activeCourse.id === "basic-html"
+        ? [
+            { id: "cap-1", name: "Foundations & Markup", dayNums: [1], category: "Days 1" },
+            { id: "cap-2", name: "Typography, Links & Tables", dayNums: [2, 3], category: "Days 2–3 · CP1" },
+            { id: "cap-3", name: "Semantic Structure & Forms", dayNums: [4], category: "Day 4 · CP2" },
+            { id: "cap-4", name: "Responsive Media & APIs", dayNums: [5, 6], category: "Days 5–6 · CP3" },
+            { id: "cap-5", name: "ByteBurger Final Capstone", dayNums: [7], category: "Day 7 Capstone" },
+          ]
+        : [
+            { id: "cap-1", name: "Geometric Intuition & Derivatives", dayNums: [1, 2, 3], category: "Days 1–3 · CP1" },
+            { id: "cap-2", name: "Chain Rule, Product & e^x", dayNums: [4, 5, 6], category: "Days 4–6 · CP2" },
+            { id: "cap-3", name: "Limits, Integration & Area", dayNums: [7, 8, 9], category: "Days 7–9 · CP3" },
+            { id: "cap-4", name: "Higher Order & Taylor Series", dayNums: [10, 11], category: "Days 10–11" },
+            { id: "cap-5", name: "Calculus Synthesis Capstone", dayNums: [12], category: "Day 12 Capstone" },
+          ];
 
-    const baseOffset = userLevel === "Advanced" ? 60 : userLevel === "Intermediate" ? 45 : 25;
-    const taskBonus = completedTasksCount * 12;
+    return groups.map((g) => {
+      const days = activeCourse.schedule.filter((d) => g.dayNums.includes(d.day));
+      const doneInGroup = days.filter((d) => completedDaySet.has(d.day)).length;
+      const pct = days.length > 0 ? Math.round((doneInGroup / days.length) * 100) : 0;
+      const abilities = days.flatMap((d) => d.videos.map((v) => `${v.title} (${v.duration})`)).slice(0, 4);
+      const checkpointDay = days.find((d) => Boolean(d.challenge));
 
-    if (isPresentation) {
-      return [
-        {
-          id: "cap-1",
-          name: "Visual Hierarchy & Layout",
-          category: "Visual Architecture",
-          description:
-            "Deconstructing complex content into single-focus visual anchors with strict contrast and font sizing rules.",
-          baselineScore: baseOffset,
-          currentScore: Math.min(94, baseOffset + (completedTasksCount >= 1 ? 25 : 8)),
-          targetScore: 90,
-          status: completedTasksCount >= 1 ? "solidified" : "active_frontier",
-          demonstratedAbilities: [
-            "Craft 3-second scannable headline & hook compositions",
-            "Establish 1:3 contrast hierarchy between headlines and body text",
-            "Eliminate visual clutter and redundant bullet hierarchies",
-          ],
-          evidenceArtifact: "Headline & Hook Slide Deck Spec",
-          proofType: "Visual Artifact Verified",
-          lastPracticedText: "Day 1 Practice Drill",
-        },
-        {
-          id: "cap-2",
-          name: "Data Synthesis & Metrics",
-          category: "Quantitative Framing",
-          description:
-            "Translating multi-column raw figures and metrics into comparative, decision-driving statistics.",
-          baselineScore: baseOffset - 5,
-          currentScore: Math.min(92, baseOffset + (completedTasksCount >= 2 ? 30 : 6)),
-          targetScore: 88,
-          status: completedTasksCount >= 2 ? "solidified" : "active_frontier",
-          demonstratedAbilities: [
-            "Pair executive statistics with contextual anchor comparisons",
-            "Select optimal chart topology for trend vs distribution data",
-            "Maintain monochrome discipline with a single high-priority accent",
-          ],
-          evidenceArtifact: "Data Visualization Benchmark Slide",
-          proofType: "Chart Synthesis Verified",
-          lastPracticedText: "Day 2 Practice Drill",
-        },
-        {
-          id: "cap-3",
-          name: "Narrative Arc & Persuasion",
-          category: "Communication Strategy",
-          description:
-            "Structuring 3-act storytelling frameworks that build inevitable momentum toward actionable conclusions.",
-          baselineScore: baseOffset - 10,
-          currentScore: Math.min(90, baseOffset + (completedTasksCount >= 3 ? 28 : 5)),
-          targetScore: 92,
-          status: completedTasksCount >= 3 ? "solidified" : "active_frontier",
-          demonstratedAbilities: [
-            "Sequence problem-complication-resolution narrative spines",
-            "Formulate frictionless cognitive bridges between adjacent points",
-            "Direct audience attention toward an unambiguous call to action",
-          ],
-          evidenceArtifact: "5-Part Narrative Progression Spec",
-          proofType: "Story Blueprint Verified",
-          lastPracticedText: "Day 3 Practice Drill",
-        },
-        {
-          id: "cap-4",
-          name: "Delivery Cadence & Presence",
-          category: "Live Execution",
-          description:
-            "Commanding executive meetings with controlled vocal pacing, deliberate pauses, and zero filler pauses.",
-          baselineScore: baseOffset - 15,
-          currentScore: Math.min(88, baseOffset + (completedTasksCount >= 4 ? 32 : 4)),
-          targetScore: 85,
-          status: completedTasksCount >= 4 ? "solidified" : "target_horizon",
-          demonstratedAbilities: [
-            "Execute timed 3-minute delivery trials without verbal filler",
-            "Deploy deliberate 2-second silences to let pivotal points land",
-            "Manage live question-and-answer deflections without losing composure",
-          ],
-          evidenceArtifact: "Timed Executive Rehearsal Recording",
-          proofType: "Real-World Delivery Proof",
-          lastPracticedText: "Day 4 Capstone Drill",
-        },
-        {
-          id: "cap-5",
-          name: "Audience Calibration & Objections",
-          category: "Stakeholder Alignment",
-          description:
-            "Anticipating technical and financial stakeholder pushback before entering the presentation chamber.",
-          baselineScore: baseOffset - 8,
-          currentScore: Math.min(85, baseOffset + 10),
-          targetScore: 95,
-          status: "target_horizon",
-          demonstratedAbilities: [
-            "Preemptively neutralize resource constraint objections",
-            "Align technical implementation details with business outcomes",
-            "Synthesize multi-team consensus in under 10 minutes",
-          ],
-          evidenceArtifact: "Pre-Emptive Stakeholder Friction Matrix",
-          proofType: "Executive Alignment RFC",
-          lastPracticedText: "Upcoming Frontier Milestone",
-        },
-      ];
-    }
-
-    // Default System Architecture & Engineering Track
-    return [
-      {
-        id: "cap-1",
-        name: "Distributed Topology & Decomp",
-        category: "System Architecture",
+      return {
+        id: g.id,
+        name: g.name,
+        category: g.category,
         description:
-          "Designing resilient service boundaries, avoiding distributed monolith anti-patterns, and isolating failure domains.",
-        baselineScore: 50,
-        currentScore: Math.min(94, 50 + (completedTasksCount >= 1 ? 28 : 10)),
-        targetScore: 92,
-        status: completedTasksCount >= 1 ? "solidified" : "active_frontier",
-        demonstratedAbilities: [
-          "Deconstruct monolithic domains into autonomous bounded contexts",
-          "Map synchronous dependencies and establish bulkhead isolation",
-          "Specify asynchronous event-driven state transitions with zero coupling",
-        ],
-        evidenceArtifact: "Core Foundations & Architecture Spec",
-        proofType: "Architecture Spec Verified",
-        lastPracticedText: "Day 1 Verification Drill",
-      },
-      {
-        id: "cap-2",
-        name: "State Coherence & Idempotency",
-        category: "Data Consistency",
-        description:
-          "Guaranteeing at-least-once message processing without data duplication through fencing tokens and atomic ledgers.",
-        baselineScore: 42,
-        currentScore: Math.min(90, 42 + (completedTasksCount >= 2 ? 32 : 8)),
-        targetScore: 95,
-        status: completedTasksCount >= 2 ? "solidified" : "active_frontier",
-        demonstratedAbilities: [
-          "Implement distributed locks with Redlock algorithm and fencing keys",
-          "Architect idempotent transaction ledgers handling duplicated network payloads",
-          "Design transactional outbox patterns with PostgreSQL and Debezium CDC",
-        ],
-        evidenceArtifact: "Working Implementation & Idempotency Engine",
-        proofType: "Code Implementation Verified",
-        lastPracticedText: "Day 2 Implementation Drill",
-      },
-      {
-        id: "cap-3",
-        name: "Resilience & Failover Chaos",
-        category: "Fault Tolerance",
-        description:
-          "Injecting network latency, partition cascades, and circuit breakers into production services without downtime.",
-        baselineScore: 35,
-        currentScore: Math.min(86, 35 + (completedTasksCount >= 3 ? 35 : 12)),
-        targetScore: 90,
-        status: completedTasksCount >= 3 ? "solidified" : "active_frontier",
-        demonstratedAbilities: [
-          "Configure adaptive exponential backoffs with jitter algorithms",
-          "Implement token-bucket load shedding under 10x traffic spikes",
-          "Isolate failing third-party dependencies using half-open circuit breakers",
-        ],
-        evidenceArtifact: "Resilience Harness & Chaos Test Suite",
-        proofType: "Failure Injection Verified",
-        lastPracticedText: "Day 3 Chaos Drill",
-      },
-      {
-        id: "cap-4",
-        name: "Throughput & In-Memory Caching",
-        category: "Scale & Latency",
-        description:
-          "Eliminating hot keys, dogpiling, and cache stampedes through multi-tiered L1/L2 coherence hierarchies.",
-        baselineScore: 48,
-        currentScore: Math.min(88, 48 + (completedTasksCount >= 4 ? 30 : 6)),
-        targetScore: 88,
-        status: completedTasksCount >= 4 ? "solidified" : "target_horizon",
-        demonstratedAbilities: [
-          "Design two-layer cache invalidation using Redis pub/sub backplanes",
-          "Prevent cache stampedes using probabilistic early expiration (XFetch)",
-          "Optimize p99 latency distributions down to sub-15ms under high concurrency",
-        ],
-        evidenceArtifact: "Low-Latency Cache Invalidation RFC",
-        proofType: "Performance Benchmark Verified",
-        lastPracticedText: "Day 4 Capstone Drill",
-      },
-      {
-        id: "cap-5",
-        name: "Production Verification & Proof",
-        category: "Operability & Audits",
-        description:
-          "Proving distributed invariant correctness through formal verification, telemetry instrumentation, and open review.",
-        baselineScore: 30,
-        currentScore: Math.min(82, 30 + (completedTasksCount >= 4 ? 28 : 8)),
-        targetScore: 94,
-        status: "target_horizon",
-        demonstratedAbilities: [
-          "Define distributed tracing spans with OpenTelemetry context propagation",
-          "Publish reproducible architecture RFCs reviewed by senior peers",
-          "Audit database deadlocks and connection pooling exhaustion bottlenecks",
-        ],
-        evidenceArtifact: "Public Production Readiness Audit RFC",
-        proofType: "Real-World Proof Verified",
-        lastPracticedText: "Target Frontier Benchmark",
-      },
-    ];
-  }, [currentSkillTrack, userLevel, completedTasksCount]);
+          checkpointDay?.challenge?.description ||
+          days.map((d) => `Day ${d.day}: ${d.title}`).join(" · "),
+        baselineScore: 0,
+        currentScore: pct,
+        targetScore: 100,
+        status:
+          pct >= 100
+            ? "solidified"
+            : doneInGroup > 0
+            ? "active_frontier"
+            : "target_horizon",
+        demonstratedAbilities: abilities,
+        evidenceArtifact:
+          checkpointDay?.challenge?.title ||
+          days.map((d) => d.title).join(" & "),
+        proofType: checkpointDay?.challenge
+          ? `${checkpointDay.challenge.challengeId} Challenge`
+          : "Video & MCQ Module",
+        lastPracticedText: `${doneInGroup}/${days.length} days completed`,
+      };
+    });
+  }, [activeCourse, completedDaySet]);
 
   // Selected capability details
   const selectedCapability = useMemo(() => {
@@ -513,76 +365,28 @@ export const GrowthMapView: React.FC = () => {
     );
   }, [capabilityDimensions, selectedCapabilityId]);
 
-  // Milestone trajectory toward Career Milestone
+  // Milestone trajectory derived directly from course checkpoints & capstone
   const milestoneTracks: MilestoneTrack[] = useMemo(() => {
-    return [
-      {
-        id: "ms-1",
-        stageNumber: 1,
-        title: "Foundations & Architectural Primitives",
-        description:
-          "Deconstruct the discipline into core axioms, clean boundary contracts, and reproducible engineering patterns.",
-        deliverable: "Architecture Baseline Specification",
-        progressPercent: 100,
-        status: "completed",
-        criteria: [
-          "Deconstructed system domain into bounded contexts",
-          "Documented system constraints and initial invariants",
-          "Completed baseline verification drill",
-        ],
-      },
-      {
-        id: "ms-2",
-        stageNumber: 2,
-        title: "Hands-on Implementation & Invariant Guarding",
-        description:
-          "Build production-grade deliverables that resist failure, enforce idempotency, and run deterministically.",
-        deliverable: "Functional Core Working Engine",
-        progressPercent: completedTasksCount >= 2 ? 100 : Math.round((completedTasksCount / 2) * 100),
-        status: completedTasksCount >= 2 ? "completed" : "in_progress",
-        criteria: [
-          "Passed automated unit and integration tests",
-          "Implemented zero-data-loss fallback pipeline",
-          "Verified idempotency key semantics under duplicate payloads",
-        ],
-      },
-      {
-        id: "ms-3",
-        stageNumber: 3,
-        title: "Failure Injection, Scale & Load Hardening",
-        description:
-          "Expose the implementation to simulated network partitions, traffic surges, and chaotic degradations.",
-        deliverable: "High-Throughput Chaos Harness",
-        progressPercent: completedTasksCount >= 3 ? 100 : completedTasksCount === 2 ? 50 : 0,
-        status:
-          completedTasksCount >= 3
-            ? "completed"
-            : completedTasksCount >= 2
-            ? "in_progress"
-            : "upcoming",
-        criteria: [
-          "Verified sub-20ms p99 response times under load",
-          "Proved graceful load shedding during synthetic surges",
-          "Simulated partial network partitions without data corruption",
-        ],
-      },
-      {
-        id: "ms-4",
-        stageNumber: 4,
-        title: user.careerMilestone || "Staff Systems Architect Capstone",
-        description:
-          "Produce public, peer-reviewed artifacts demonstrating strategic architectural leadership and cross-team impact.",
-        deliverable: "Peer-Reviewed Production Readiness RFC",
-        progressPercent: completedTasksCount >= 4 ? 100 : completedTasksCount === 3 ? 60 : 15,
-        status: completedTasksCount >= 4 ? "completed" : "upcoming",
-        criteria: [
-          "Authored complete RFC addressing trade-offs and alternatives",
-          "Reviewed by community squad peers without unresolved blockers",
-          "Integrated into personal engineering portfolio ledger",
-        ],
-      },
-    ];
-  }, [completedTasksCount, user.careerMilestone]);
+    const milestones = getCourseMilestones(activeCourse.id);
+    return milestones.map((ms, idx) => {
+      const done = completedDaySet.has(ms.day);
+      const prevDone = idx === 0 || completedDaySet.has(milestones[idx - 1].day);
+      const criteria =
+        ms.challenge.type === "checkpoint"
+          ? ms.challenge.requirements
+          : ms.challenge.sections.map((s) => s.sectionName);
+      return {
+        id: ms.taskId,
+        stageNumber: ms.day,
+        title: ms.challenge.title,
+        description: ms.challenge.description,
+        deliverable: `Day ${ms.day} · ${ms.challenge.challengeId}`,
+        progressPercent: done ? 100 : 0,
+        status: done ? "completed" : prevDone ? "in_progress" : "upcoming",
+        criteria,
+      };
+    });
+  }, [activeCourse.id, completedDaySet]);
 
   // Handle Goal Saving
   const handleSaveGoals = () => {
@@ -618,14 +422,14 @@ export const GrowthMapView: React.FC = () => {
       let reply = "";
       const lower = q.toLowerCase();
 
-      if (lower.includes("goal") || lower.includes("staff") || lower.includes("close")) {
-        reply = `You are currently at ${overallGrowthScore}% alignment toward your target of "${user.careerMilestone}". Your biggest breakthrough has been in "${capabilityDimensions[0]?.name}", where you've locked in solid fundamentals. To bridge the final gap to your capstone, prioritize Stage 3 load testing and publish your RFC to your micro-squad for feedback.`;
+      if (lower.includes("goal") || lower.includes("close")) {
+        reply = `You have completed ${completedTasksCount} of ${totalTasksCount} days (${overallGrowthScore}%) in "${currentSkillTrack}".`;
       } else if (lower.includes("frontier") || lower.includes("weak") || lower.includes("next")) {
-        reply = `Your active growth frontier is "${selectedCapability.name}". While your baseline score started at ${selectedCapability.baselineScore}%, your recent practice has elevated it to ${selectedCapability.currentScore}%. Keep practicing deliberate drills to solidify the remaining competencies before advancing.`;
+        reply = `Focus area "${selectedCapability.name}" is currently at ${selectedCapability.currentScore}%. Open any upcoming day module on your Dashboard to practice its videos and quiz.`;
       } else if (lower.includes("consistency") || lower.includes("streak") || lower.includes("analytics")) {
-        reply = `Your deliberate consistency is exceptional. You hold an active ${user.streak}-day uninterrupted streak with ${totalFocusHoursFormatted} cumulative hours of focused deep practice logged. Your 12-week activity map demonstrates disciplined regularity without burnout.`;
+        reply = `You currently have a ${user.streak || 0}-day streak and ${totalFocusHoursFormatted} hours of tracked study time across your courses.`;
       } else {
-        reply = `Looking at your personal growth map for ${currentSkillTrack}: you've validated ${completedTasksCount} of ${totalTasksCount} core sprint capabilities and maintain strong momentum toward "${user.primaryGoal}". Stay focused on practical artifacts rather than passive reading—that's what makes this growth tangible!`;
+        reply = `You've completed ${completedTasksCount} of ${totalTasksCount} days in ${currentSkillTrack}. Continue to the next checkpoint or final capstone when ready!`;
       }
 
       setSparkResponse(reply);
@@ -1030,7 +834,7 @@ export const GrowthMapView: React.FC = () => {
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#6A7282] dark:text-[#99A1AF]">
+                  <div className="flex items-center justify-between text-[10px] font-bold text-[#6A7282] dark:text-[#99A1AF]">
                     <span>Baseline: {selectedCapability.baselineScore}%</span>
                     <span>Target: {selectedCapability.targetScore}%</span>
                   </div>
@@ -1039,7 +843,7 @@ export const GrowthMapView: React.FC = () => {
                 {/* Evidence Artifact Verification Link */}
                 <div className="p-4 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[10px] font-mono font-bold text-[#D73525] dark:text-[#FFBAAB]">
+                    <span className="text-[10px] font-bold text-[#D73525] dark:text-[#FFBAAB]">
                       {selectedCapability.lastPracticedText}
                     </span>
                   </div>
@@ -1131,7 +935,7 @@ export const GrowthMapView: React.FC = () => {
                       type="text"
                       value={milestoneInput}
                       onChange={(e) => setMilestoneInput(e.target.value)}
-                      placeholder="e.g. Staff Backend Architect"
+                      placeholder="e.g. Complete all checkpoints and Final Boss Capstone"
                       className="ds-input w-full px-3.5 py-2 text-xs font-medium"
                     />
                   </div>
@@ -1173,25 +977,25 @@ export const GrowthMapView: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-5 rounded-3xl bg-[#F2F0E9] dark:bg-[#222222] border-2 border-black/8 dark:border-white/10 space-y-2">
               <span className="ds-eyebrow text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
-                Current Primary Objective
+                Active Course Track
               </span>
               <h3 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
-                {user.primaryGoal || "Build resilient production software"}
+                {currentSkillTrack}
               </h3>
               <p className="text-xs font-medium text-[#4A5565] dark:text-[#D1D5DC]">
-                Focus track: {currentSkillTrack} ({user.surveyData?.dailyTime || "20 mins / day"})
+                {activeCourse.courseMetadata.pedagogicalDesign.pacing}
               </p>
             </div>
 
             <div className="p-5 rounded-3xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-2">
               <span className="ds-eyebrow text-[10px] text-[#D73525] dark:text-[#FFBAAB]">
-                Target Career Horizon
+                Target Course Milestone
               </span>
               <h3 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
-                {user.careerMilestone || "Staff Backend & Distributed Systems Architect"}
+                {user.careerMilestone || activeCourse.courseMetadata.pedagogicalDesign.milestones}
               </h3>
               <p className="text-xs font-medium text-[#4A5565] dark:text-[#D1D5DC]">
-                Target Profession: {user.surveyData?.targetProfession || user.surveyData?.skill || "Systems Architect"}
+                Showcase: {activeCourse.courseMetadata.targetShowcase}
               </p>
             </div>
           </div>
@@ -1483,7 +1287,7 @@ export const GrowthMapView: React.FC = () => {
                 <div className="p-4 sm:p-5 rounded-3xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-black/8 dark:border-white/10 space-y-4">
                   <div className="flex items-center justify-between text-xs text-[#6A7282] dark:text-[#99A1AF]">
                     <span className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">12-Week Panoramic Matrix</span>
-                    <span className="font-mono font-bold">84-Day Focus History</span>
+                    <span className="font-bold">84-Day Focus History</span>
                   </div>
                   <div className="overflow-x-auto pb-2">
                     <div className="flex gap-1.5 min-w-[620px]">
@@ -1589,48 +1393,48 @@ export const GrowthMapView: React.FC = () => {
                 <div className="p-4 rounded-2xl bg-[#ECFFF5] dark:bg-[#00B875]/12 border-2 border-[#00B875]/20 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-extrabold text-[#007438] dark:text-[#6EE7B7] uppercase tracking-wider">
-                      Weekly Momentum Comparison
+                      Course Completion Progress
                     </span>
                     <span className="text-sm font-black text-[#007438] dark:text-[#6EE7B7]">
-                      +34%
+                      {courseCompletionPercent}%
                     </span>
                   </div>
                   <p className="text-[11px] font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
-                    Higher retention through uninterrupted daily drill cadence vs. prior month.
+                    {completedTasksCount} of {totalTasksCount} days completed in {activeCourse.shortTitle}.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-[#FFFAE9] dark:bg-[#EBAB23]/12 border-2 border-[#FFE2A9] dark:border-[#EBAB23]/25 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-extrabold text-[#AA6B00] dark:text-[#FEC96B] uppercase tracking-wider">
-                      Practice Consistency Index
+                      Active Study Streak
                     </span>
                     <div className="flex items-center gap-1.5">
                       <span className="text-sm font-black text-[#672C00] dark:text-[#FAFAF9]">
-                        88%
+                        {totalFocusHoursFormatted}h
                       </span>
                       <span className="text-[10px] font-extrabold text-[#AA6B00] dark:text-[#FEC96B] flex items-center gap-0.5">
                         <Flame className="w-3 h-3" />
-                        {user.streak || 5}d
+                        {user.streak || 0}d
                       </span>
                     </div>
                   </div>
                   <p className="text-[11px] font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
-                    Active 6 out of 7 days average without burn-out spikes across calendar weeks.
+                    Measured study time and active daily completions tracked on this account.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-extrabold text-[#D73525] dark:text-[#FFBAAB] uppercase tracking-wider">
-                      First-Pass Accuracy
+                      Average Quiz Accuracy
                     </span>
                     <span className="text-sm font-black text-[#F46653]">
-                      92%
+                      {quizScores}%
                     </span>
                   </div>
                   <p className="text-[11px] font-medium text-[#4A5565] dark:text-[#D1D5DC] leading-relaxed">
-                    Submissions passing automated rubric verifications on initial run.
+                    Computed from your completed daily MCQ checks in {activeCourse.shortTitle}.
                   </p>
                 </div>
               </div>
@@ -1667,9 +1471,9 @@ export const GrowthMapView: React.FC = () => {
         {/* Quick Conversation Starters */}
         <div className="flex flex-wrap gap-2 pt-1">
           {[
-            "How close am I to reaching my goal of Staff Architect?",
+            `How close am I to finishing ${activeCourse.shortTitle}?`,
             "What is my active growth frontier right now?",
-            "How consistent has my deliberate practice been over the last month?",
+            "How consistent has my study streak been?",
           ].map((prompt, idx) => (
             <button
               key={idx}

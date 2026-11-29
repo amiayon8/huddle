@@ -116,7 +116,7 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="alex@example.com"
+                placeholder="you@example.com"
                 className="ds-input w-full pl-10 pr-4 py-2.5 text-sm font-medium placeholder-[#99A1AF]"
               />
             </div>

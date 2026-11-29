@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { HTML_COURSE, getCourseById, getCourseDay } from "../../lib/courseCatalog";
 
 function sanitizeInput(text: unknown, maxLength: number = 500): string {
   if (typeof text !== "string") return "";
@@ -86,35 +87,25 @@ function checkInappropriateContent(text: string): {
 function generateChatTitle(
   query: string,
   skill: string,
-  reply: string,
+  _reply: string,
 ): string {
   const queryLower = query.toLowerCase();
-  if (queryLower.includes("presentation") || queryLower.includes("slide")) {
-    return "Slide Design Strategy";
+  if (queryLower.includes("html") || queryLower.includes("tag") || queryLower.includes("byteburger")) {
+    return "Basic HTML Study Guide";
   }
-  if (queryLower.includes("video") || queryLower.includes("audio") || queryLower.includes("edit")) {
-    return "Media Production Workflow";
+  if (
+    queryLower.includes("calculus") ||
+    queryLower.includes("derivative") ||
+    queryLower.includes("integral") ||
+    queryLower.includes("taylor")
+  ) {
+    return "Essence of Calculus Guide";
   }
-  if (queryLower.includes("growth") || queryLower.includes("roadmap") || queryLower.includes("career")) {
-    return "Growth Map Strategy";
+  if (queryLower.includes("growth") || queryLower.includes("roadmap")) {
+    return "Course Growth Roadmap";
   }
-  if (queryLower.includes("cache") || queryLower.includes("redis")) {
-    return "Distributed Caching Drill";
-  }
-  if (queryLower.includes("lock") || queryLower.includes("mutex") || queryLower.includes("race condition")) {
-    return "Concurrency & Locking";
-  }
-  if (queryLower.includes("next") || queryLower.includes("rsc") || queryLower.includes("server action")) {
-    return "Next.js Core Architecture";
-  }
-  if (queryLower.includes("database") || queryLower.includes("postgres") || queryLower.includes("replica")) {
-    return "Database Scaling Patterns";
-  }
-  if (queryLower.includes("bug") || queryLower.includes("error") || queryLower.includes("fix") || queryLower.includes("issue")) {
-    return "Troubleshooting & Fix";
-  }
-  if (queryLower.includes("test") || queryLower.includes("benchmark")) {
-    return "Benchmarking & Verification";
+  if (queryLower.includes("checkpoint") || queryLower.includes("capstone")) {
+    return "Challenge Walkthrough";
   }
   if (query.trim().length > 0) {
     const cleaned = query
@@ -128,74 +119,37 @@ function generateChatTitle(
       return cleaned.slice(0, 32);
     }
   }
-  return `${skill} Focus Drill`;
+  const course = getCourseById(skill);
+  return `${course.shortTitle} Focus`;
 }
 
 function getContextualFallback(
   userQuery: string,
   skill: string,
+  currentDay: number = 1,
 ): { reply: string; emotion: string; mascotSvg: string } {
-  const queryLower = userQuery.toLowerCase();
+  const course = getCourseById(skill);
+  const day = getCourseDay(course.id, currentDay) || course.schedule[0];
+  const videoTitles = day.videos.map((v) => `${v.title} (${v.duration})`).join(", ");
 
-  if (
-    queryLower.includes("presentation") ||
-    queryLower.includes("slide") ||
-    queryLower.includes("pitch")
-  ) {
+  if (course.id === "basic-html") {
     return {
-      reply: `Here is a practical solution for your presentation slide:\n\n1. **Lead with an Action Title**: Replace passive topic titles with a direct assertion (for example, "Reduced Latency by 40%" instead of "Performance Review").\n2. **Isolate One Key Visual**: Keep only one chart, diagram, or big stat callout per slide to prevent visual overload.\n3. **Use 3 Supporting Bullets Maximum**: Each bullet should be one line explaining why the data matters.\n\n**Next step**: Draft your action headline first, then remove any graphic elements that do not directly support it. This directly reinforces your storytelling milestone in your growth journey.`,
-      emotion: "success",
-      mascotSvg: "/mascot_success.svg",
-    };
-  }
-
-  if (
-    queryLower.includes("video") ||
-    queryLower.includes("edit") ||
-    queryLower.includes("audio") ||
-    queryLower.includes("cut")
-  ) {
-    return {
-      reply: `Here is the step-by-step editing workflow for this task:\n\n1. **Rough Cut First**: Use ripple delete hotkeys to eliminate pauses and breath pauses before adding transitions.\n2. **Level Your Audio**: Set dialogue to peak between -6dB and -12dB, and duck your background music down to -24dB.\n3. **Add Pacing Transitions**: Use J-cuts and L-cuts so audio leads into visual scene changes naturally.\n\n**Next step**: Complete your assembly pass on the timeline, then test audio playback at 50% device volume to verify clarity. This builds the core media production skills outlined in your roadmap.`,
+      reply: `You're on **Day ${day.day}: ${day.title}** of **${course.courseMetadata.courseTitle}** (${day.totalWatchTime}).\n\n- **Videos today**: ${videoTitles}\n- **Quiz**: ${day.quiz.length} concept check MCQs${
+        day.challenge
+          ? `\n- **Challenge (${day.challenge.challengeId})**: ${day.challenge.title} — ${day.challenge.description}`
+          : ""
+      }\n\n**Next step**: Watch the playlist videos, verify your MCQs, and test any HTML tags directly inside the interactive modal preview.`,
       emotion: "planning",
       mascotSvg: "/mascot_planning.svg",
     };
   }
 
-  if (
-    queryLower.includes("roadmap") ||
-    queryLower.includes("growth") ||
-    queryLower.includes("journey") ||
-    queryLower.includes("stage") ||
-    queryLower.includes("future") ||
-    queryLower.includes("next step") ||
-    queryLower.includes("career")
-  ) {
-    return {
-      reply: `Here is how your current focus connects to your long-term growth journey in **${skill}**:\n\n1. **Where You Are**: You are currently executing core foundational drills designed to build immediate mechanical muscle memory.\n2. **Where You Are Going**: Next, you transition from isolated exercises into architecture resilience, error recovery, and end-to-end production systems.\n3. **Practical Action**: Focus on completing today's milestone with verified evidence. That milestone directly unlocks the advanced integration tier in your Growth Map.\n\n**Next step**: Complete your current execution milestone and save your verified artifact to your portfolio.`,
-      emotion: "deep_thinking",
-      mascotSvg: "/mascot_deep_thinking.svg",
-    };
-  }
-
-  if (
-    queryLower.includes("how") ||
-    queryLower.includes("why") ||
-    queryLower.includes("explain") ||
-    queryLower.includes("what is") ||
-    queryLower.includes("solve") ||
-    queryLower.includes("issue") ||
-    queryLower.includes("error")
-  ) {
-    return {
-      reply: `Let's break this down into a clear, actionable solution for **${skill}**:\n\n1. **Understand the Underlying Mechanism**: The core reason this pattern works is strict separation of concerns. Keep your state local until multiple components genuinely require synchronization.\n2. **Apply the Recommended Pattern**: Encapsulate the behavior inside a focused function or hook, validate inputs defensively, and provide deterministic fallback states.\n3. **Verify the Outcome**: Test edge cases with unexpected inputs or network delays to confirm stability.\n\n**Next step**: Implement the minimal working version first, then add error boundaries. This connects directly to your current sprint deliverable.`,
-      emotion: "encouragement",
-      mascotSvg: "/mascot_encouragement.svg",
-    };
-  }
-
   return {
-    reply: `I'm Spark, your AI Companion for **${skill}**. Here is a practical approach for your next step:\n\n1. Focus on today's single milestone without jumping ahead.\n2. Review the provided resources (video guide and documentation) before writing code or assembling work.\n3. Submit your completed evidence so we can verify your progress together.\n\nLet me know any specific question about your current task or your long-term Growth Map, and I'll walk you through the solution!`,
+    reply: `You're on **Day ${day.day}: ${day.title}** of **${course.courseMetadata.courseTitle}** (${day.totalWatchTime}).\n\n- **Lesson today**: ${videoTitles}\n- **Concept Check**: ${day.quiz.length} intuitive MCQs${
+      day.challenge
+        ? `\n- **Challenge (${day.challenge.challengeId})**: ${day.challenge.title} — ${day.challenge.description}`
+        : ""
+    }\n\n**Next step**: Focus on visualizing the geometric picture before jumping to symbolic algebra, then check your intuition in today's quiz.`,
     emotion: "encouragement",
     mascotSvg: "/mascot_encouragement.svg",
   };
@@ -278,7 +232,7 @@ export async function POST(req: NextRequest) {
     }
 
     const cleanName = sanitizeInput(
-      userContext?.name || userProfile?.name || "Alex",
+      userContext?.name || userProfile?.name || "Learner",
       60,
     );
     const cleanSkill = sanitizeInput(
@@ -286,43 +240,49 @@ export async function POST(req: NextRequest) {
         sprintContext?.skillTitle ||
         surveyData?.skill ||
         userProfile?.surveyData?.skill ||
-        "System Architecture",
+        HTML_COURSE.courseMetadata.courseTitle,
       100,
     );
+    const activeCourse = getCourseById(cleanSkill);
+    const currentDay =
+      userContext?.currentDay || sprintContext?.currentDay || 1;
+    const totalDays =
+      userContext?.totalDays || activeCourse.courseMetadata.totalDays;
+    const activeDayObj =
+      getCourseDay(activeCourse.id, currentDay) || activeCourse.schedule[0];
     const cleanGoal = sanitizeInput(
-      userProfile?.primaryGoal || surveyData?.goal || `Master ${cleanSkill}`,
-      120,
+      userProfile?.primaryGoal ||
+        surveyData?.goal ||
+        activeCourse.courseMetadata.pedagogicalDesign.milestones,
+      160,
     );
     const cleanLevel = sanitizeInput(
-      surveyData?.level || userProfile?.surveyData?.level || "Intermediate",
+      surveyData?.level || userProfile?.surveyData?.level || "Beginner-Friendly",
       50,
     );
     const cleanDailyTime = sanitizeInput(
-      surveyData?.dailyTime || "30 mins / day",
-      50,
+      surveyData?.dailyTime || activeCourse.courseMetadata.pedagogicalDesign.pacing,
+      80,
     );
     const cleanPreference = sanitizeInput(
-      surveyData?.learningPreference || "Hands-on projects & practice",
+      surveyData?.learningPreference || activeCourse.courseMetadata.pedagogicalDesign.assessments,
       100,
     );
-    const currentDay =
-      userContext?.currentDay || sprintContext?.currentDay || 2;
-    const totalDays =
-      userContext?.totalDays || sprintContext?.durationDays || 6;
 
     const surveyPersonalization = `
-USER PERSONALIZATION CONTEXT:
-- Skill Focus: ${cleanSkill}
+ACTIVE COURSE CONTEXT:
+- Course Title: ${activeCourse.courseMetadata.courseTitle} (${activeCourse.courseMetadata.totalDays} days, ${activeCourse.courseMetadata.totalVideos} videos, ${activeCourse.courseMetadata.totalWatchTime})
+- Current Day: Day ${activeDayObj.day} — "${activeDayObj.title}" (${activeDayObj.totalWatchTime})
+- Videos in Day ${activeDayObj.day}: ${activeDayObj.videos.map((v) => `#${v.videoId} ${v.title} (${v.duration})`).join("; ")}
+${activeDayObj.challenge ? `- Today's Challenge (${activeDayObj.challenge.challengeId}): ${activeDayObj.challenge.title} — ${activeDayObj.challenge.description}` : "- No checkpoint challenge today; complete video lesson + quiz."}
 - Target Goal: ${cleanGoal}
-- Experience Level: ${cleanLevel}
-- Daily Commitment: ${cleanDailyTime}
-- Learning Preference: ${cleanPreference}
+- Pacing: ${cleanDailyTime}
+- Assessments: ${cleanPreference}
 
 DIRECTIVES FOR SPARK:
-1. Active Deliberate Guidance: Always tailor practical explanations, examples, and instructions directly to their level (${cleanLevel}) and learning style (${cleanPreference}).
-2. Step-by-Step Guidance: Break concepts into digestible steps that fit within their ${cleanDailyTime} daily pace.
-3. Practical Solutions: When the user asks detailed questions or asks for assistance on their tasks or Growth Map, provide useful, actionable solutions. Understand their specific question, give a concrete solution, suggest relevant next steps, and connect the answer to their long-term growth journey. Never respond with a generic dismissal or fail to provide a solution.
-4. Unblock & Encourage: Answer questions thoroughly, explain edge cases, and help the user conquer today's sprint milestone.`;
+1. Active Course Alignment: Ground all guidance strictly in ${activeCourse.courseMetadata.courseTitle} and today's Day ${activeDayObj.day} lesson materials.
+2. Step-by-Step Clarity: For Basic HTML help with tags, attributes, semantics, forms, and checkpoints; for Essence of Calculus use clear geometric/visual intuition (and LaTeX $...$ math cleanly).
+3. Practical Solutions: Answer questions directly and point out actionable next steps for today's Day ${activeDayObj.day} videos, quiz, or challenge.`;
 
     const systemPrompt = `You are Spark, the friendly, brilliant, and supportive AI companion for Huddle (Spark - Your AI Companion). Never call yourself an "AI Tutor".
 User Name: ${cleanName}
@@ -387,7 +347,7 @@ Followed immediately by your actual response on the subsequent lines.
     }
 
     if (!response || !response.ok) {
-      const fallback = getContextualFallback(userQuery, cleanSkill);
+      const fallback = getContextualFallback(userQuery, cleanSkill, currentDay);
       const fallbackTitle = generateChatTitle(userQuery, cleanSkill, fallback.reply);
       return NextResponse.json({
         reply: fallback.reply,
@@ -400,7 +360,7 @@ Followed immediately by your actual response on the subsequent lines.
     const data = await response.json();
     let replyText =
       data.choices?.[0]?.message?.content ||
-      getContextualFallback(userQuery, cleanSkill).reply;
+      getContextualFallback(userQuery, cleanSkill, currentDay).reply;
 
     let chatTitle = "";
     const titleMatch =

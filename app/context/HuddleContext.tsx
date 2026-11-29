@@ -109,6 +109,18 @@ import {
   fetchPublicProfile,
 } from "../lib/supabase";
 import { getGravatarUrl, getUserAvatarUrl } from "../lib/gravatar";
+import {
+  COURSES,
+  DEFAULT_COURSE_ID,
+  HTML_COURSE,
+  CALCULUS_COURSE,
+  buildSkillRoadmapFromCourse,
+  buildSprintFromCourse,
+  getCourseById,
+  isCanonicalCourseTitle,
+  resolveCourseId,
+} from "../lib/courseCatalog";
+import type { CourseId } from "../types/huddle";
 
 interface HuddleContextType {
   user: UserProfile;
@@ -177,6 +189,10 @@ interface HuddleContextType {
   isPracticeReviewMode: boolean;
 
   // State setters
+  activeCourseId: CourseId;
+  courseCompletedDays: Record<CourseId, number[]>;
+  switchCourse: (courseIdInput: string) => Promise<void>;
+  openCourseDaySession: (courseIdInput: string, dayNumber: number) => Promise<void>;
   setActiveTab: (tab: ActiveTab) => void;
   setTheme: (theme: "dark" | "light") => void;
   toggleTheme: () => void;
@@ -371,21 +387,21 @@ export const HuddleProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [user, setUser] = useState<UserProfile>({
     id: "user-1",
-    name: "Alex Chen",
-    handle: "@alexchen.dev",
-    email: "hello@thenicedev.xyz",
-    avatar: getGravatarUrl("hello@thenicedev.xyz"),
-    bio: "Staff Software Engineer exploring distributed systems, caching hierarchies, and resilient microservices.",
-    streak: 8,
-    maxStreak: 12,
-    reputation: 240,
-    squadId: "squad-1",
-    macroSquadId: "macro-squad-1",
+    name: "Learner",
+    handle: "@learner",
+    email: "learner@huddle.local",
+    avatar: getGravatarUrl("learner@huddle.local"),
+    bio: `${HTML_COURSE.courseMetadata.courseTitle} learner`,
+    streak: 0,
+    maxStreak: 0,
+    reputation: 0,
+    squadId: "",
+    macroSquadId: "",
     onboardingCompleted: true,
-    joinedDate: "August 2026",
-    primaryGoal: "Build resilient production software",
-    careerMilestone: "Staff Backend & Distributed Systems Architect",
-    role: "admin",
+    joinedDate: "2026",
+    primaryGoal: HTML_COURSE.courseMetadata.courseTitle,
+    careerMilestone: HTML_COURSE.courseMetadata.pedagogicalDesign.milestones,
+    role: "user",
     status: "active",
     privacy: {
       showStreak: true,
@@ -397,36 +413,57 @@ export const HuddleProvider: React.FC<{ children: React.ReactNode }> = ({
   });
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [authLoading, setAuthLoading] = useState<boolean>(true);
-  const [skillsHealth, setSkillsHealth] = useState<SkillHealth[]>([]);
-  const [roadmap, setRoadmap] = useState<SkillRoadmap>({
-    skillId: "system-architecture",
-    skillTitle: "System Architecture",
-    skillIcon: "lightning",
-    currentStepIndex: 1,
-    totalSteps: 2,
-    milestones: [],
-    steps: [],
+  const [activeCourseId, setActiveCourseId] = useState<CourseId>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("huddle_active_course");
+      if (saved) return resolveCourseId(saved);
+    }
+    return DEFAULT_COURSE_ID;
   });
+  const [courseCompletedDays, setCourseCompletedDays] = useState<
+    Record<CourseId, number[]>
+  >(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("huddle_course_completed_days");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            "basic-html": Array.isArray(parsed["basic-html"]) ? parsed["basic-html"] : [],
+            "essence-of-calculus": Array.isArray(parsed["essence-of-calculus"])
+              ? parsed["essence-of-calculus"]
+              : [],
+          };
+        }
+      } catch {}
+    }
+    return {
+      "basic-html": [],
+      "essence-of-calculus": [],
+    };
+  });
+  const [skillsHealth, setSkillsHealth] = useState<SkillHealth[]>([]);
+  const [roadmap, setRoadmap] = useState<SkillRoadmap>(() =>
+    buildSkillRoadmapFromCourse(DEFAULT_COURSE_ID)
+  );
   const [squad, setSquad] = useState<MicroSquad>({
     id: "squad-1",
-    name: "Distributed Systems Core",
-    skillFocus: "System Architecture",
-    sharedGoal:
-      "Complete 12 focused practice tasks together this week with zero leaderboard pressure",
-    currentProgress: 8,
-    targetProgress: 12,
-    inviteCode: "HUDDLE-4X9B",
+    name: `${HTML_COURSE.shortTitle} Study Group`,
+    skillFocus: HTML_COURSE.courseMetadata.courseTitle,
+    sharedGoal: HTML_COURSE.courseMetadata.pedagogicalDesign.milestones,
+    currentProgress: 0,
+    targetProgress: HTML_COURSE.courseMetadata.totalDays,
+    inviteCode: "HUDDLE-HTML-07",
     members: [],
     activityPings: [],
   });
   const [availableSquads, setAvailableSquads] = useState<MicroSquad[]>([]);
   const [macroSquad, setMacroSquad] = useState<MacroSquad>({
     id: "macro-1",
-    name: "Global Backend & Systems Circle",
-    description:
-      "A global macro circle of 38 engineers mastering distributed backend systems.",
-    trackCategory: "System Architecture",
-    membersCount: 38,
+    name: `${HTML_COURSE.shortTitle} Cohort`,
+    description: HTML_COURSE.courseMetadata.pedagogicalDesign.pacing,
+    trackCategory: HTML_COURSE.category,
+    membersCount: 0,
     members: [],
     milestoneUpdates: [],
   });
@@ -439,17 +476,9 @@ export const HuddleProvider: React.FC<{ children: React.ReactNode }> = ({
   const [creatorPosts, setCreatorPosts] = useState<CreatorPost[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [mascotMessages, setMascotMessages] = useState<MascotMessage[]>([]);
-  const [sprint, setSprint] = useState<SprintChecklist>({
-    id: "sprint-1",
-    skillTitle: "System Architecture",
-    careerMilestone: "Staff Backend & Distributed Systems Architect",
-    durationDays: 4,
-    currentDay: 1,
-    tasks: generateTasksForSkill("sprint-1", "System Architecture"),
-    mascotNarration:
-      "Ready for today? Complete your deliberate practice task to advance your progress!",
-    reshuffleCount: 0,
-  });
+  const [sprint, setSprint] = useState<SprintChecklist>(() =>
+    buildSprintFromCourse(DEFAULT_COURSE_ID, "sprint-1")
+  );
   const [portfolioItems, setPortfolioItems] = useState<PortfolioItem[]>([]);
   const [realWorldProofs, setRealWorldProofs] = useState<RealWorldProofItem[]>(
     [],
@@ -462,14 +491,14 @@ export const HuddleProvider: React.FC<{ children: React.ReactNode }> = ({
   const [theme, setThemeState] = useState<"dark" | "light">("light");
 
   // Focus Timer state (persisted to Supabase)
-  const [secondsFocusedToday, setSecondsFocusedToday] = useState(1080);
-  const [isTimerRunning, setIsTimerRunning] = useState(true);
+  const [secondsFocusedToday, setSecondsFocusedToday] = useState(0);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [isAppFocused, setIsAppFocused] = useState(true);
   const [showBingeQuizModal, setShowBingeQuizModal] = useState(false);
 
   // Synchronization refs for reliable background & visibility persistence
-  const secondsFocusedRef = useRef(1080);
-  const isTimerRunningRef = useRef(true);
+  const secondsFocusedRef = useRef(0);
+  const isTimerRunningRef = useRef(false);
 
   useEffect(() => {
     secondsFocusedRef.current = secondsFocusedToday;
@@ -533,168 +562,41 @@ export const HuddleProvider: React.FC<{ children: React.ReactNode }> = ({
       };
     });
 
-  const [activeNudge, setActiveNudge] = useState<DailyNudgeItem | null>({
-    id: "nudge-init",
-    text: "⚡ Spark: 15 minutes today keeps your 8-day streak intact and shields your 92% Skill Health Bar. Ready for today's caching drill?",
-    timeText: "Scheduled for Today",
-    category: "habit",
-    read: false,
-  });
+  const [activeNudge, setActiveNudge] = useState<DailyNudgeItem | null>(null);
   const [dailyNudgeModalOpen, setDailyNudgeModalOpen] = useState(false);
 
   // Feature 5: Sprinter Friends State
-  const [friends, setFriends] = useState<SprinterFriend[]>([
-    {
-      id: "friend-1",
-      name: "Liam Zhang",
-      handle: "@liamz",
-      avatar: getGravatarUrl("liamz@example.com"),
-      currentSkill: "Redis In-Memory Caching",
-      streak: 7,
-      dayNumber: 3,
-      totalDays: 4,
-      progressPercent: 75,
-      lastActive: "12m ago",
-      statusText: "Just cleared Day 3: Cache Stampede Mitigation",
-      cheeredToday: false,
-      nudgedToday: false,
-    },
-    {
-      id: "friend-2",
-      name: "Maya Patel",
-      handle: "@mayap",
-      avatar: getGravatarUrl("mayap@example.com"),
-      currentSkill: "Kafka Event Streaming",
-      streak: 14,
-      dayNumber: 4,
-      totalDays: 4,
-      progressPercent: 100,
-      lastActive: "1h ago",
-      statusText: "Submitted Capstone Project: Real-time Ledger",
-      cheeredToday: true,
-      nudgedToday: false,
-    },
-    {
-      id: "friend-3",
-      name: "Leo Tanaka",
-      handle: "@leot",
-      avatar: getGravatarUrl("leot@example.com"),
-      currentSkill: "Kubernetes Operator Design",
-      streak: 5,
-      dayNumber: 2,
-      totalDays: 4,
-      progressPercent: 50,
-      lastActive: "3h ago",
-      statusText: "Writing custom controller reconciler loop",
-      cheeredToday: false,
-      nudgedToday: false,
-    },
-    {
-      id: "friend-4",
-      name: "Sofia Rodriguez",
-      handle: "@sofiar",
-      avatar: getGravatarUrl("sofiar@example.com"),
-      currentSkill: "GraphQL Federation Architecture",
-      streak: 9,
-      dayNumber: 1,
-      totalDays: 4,
-      progressPercent: 25,
-      lastActive: "5h ago",
-      statusText: "Designing subgraphs with Apollo Router",
-      cheeredToday: false,
-      nudgedToday: false,
-    },
-  ]);
+  const [friends, setFriends] = useState<SprinterFriend[]>([]);
 
-  // Feature 12: Project Missions State
-  const [projectMissions, setProjectMissions] = useState<ProjectMission[]>([
-    {
-      id: "mission-1",
-      title: "Production Caching Proxy with Multi-Tier Eviction",
-      skillCategory: "System Architecture",
-      scenario:
-        "Your high-traffic platform experiences 80% database spikes during sudden flash sales. Build an intelligent dual-tier caching layer that eliminates cache stampede and provides sub-10ms reads.",
-      objective:
-        "Implement an asynchronous write-behind caching engine with LRU/LFU eviction, single-flight mutex deduplication, and fallback circuit-breaking.",
-      deliverables: [
-        "Single-flight cache query deduplicator logic",
-        "Configurable multi-tier (in-memory L1 + Redis L2) storage adapter",
-        "Load test benchmark script showing p99 latency under 15ms",
-      ],
-      rubric: [
-        "Zero stampede duplicate queries under 500 concurrent requests",
-        "Graceful degradation if Redis disconnects (L1 local fallback)",
-        "Zero memory leaks on unbounded key growth",
-      ],
-      starterCode: `// Production Multi-Tier Cache Starter
-export class MultiTierCacheProxy<T> {
-  private l1Memory = new Map<string, { value: T; expiresAt: number }>();
-  private inFlight = new Map<string, Promise<T>>();
-
-  constructor(private l2Client: any, private defaultTtl = 60) {}
-
-  async getOrCompute(key: string, computeFn: () => Promise<T>): Promise<T> {
-    const cached = this.l1Memory.get(key);
-    if (cached && cached.expiresAt > Date.now()) {
-      return cached.value;
-    }
-
-    if (this.inFlight.has(key)) {
-      return this.inFlight.get(key)!;
-    }
-
-    const promise = (async () => {
-      try {
-        const val = await computeFn();
-        this.l1Memory.set(key, { value: val, expiresAt: Date.now() + 10000 });
-        return val;
-      } finally {
-        this.inFlight.delete(key);
+  // Feature 12: Project Missions State (derived solely from canonical course capstones)
+  const [projectMissions, setProjectMissions] = useState<ProjectMission[]>(() =>
+    COURSES.flatMap((course) => {
+      const capstoneDay = course.schedule.find((d) => d.challenge?.type === "capstone");
+      if (!capstoneDay || !capstoneDay.challenge || capstoneDay.challenge.type !== "capstone") {
+        return [];
       }
-    })();
-
-    this.inFlight.set(key, promise);
-    return promise;
-  }
-}`,
-      starterCodeLang: "typescript",
-      estimatedHours: 3,
-      badge: "Master Systems Architect",
-      completed: false,
-    },
-    {
-      id: "mission-2",
-      title: "Transactional Outbox Daemon for Microservices",
-      skillCategory: "Backend Engineering",
-      scenario:
-        "Eliminate distributed two-phase commit overhead between PostgreSQL and message brokers without phantom writes or dual-write data loss.",
-      objective:
-        "Build an event publisher daemon using the Outbox pattern with transactional guarantees and idempotent consumer handlers.",
-      deliverables: [
-        "PostgreSQL outbox table migration DDL",
-        "Background poller/relay loop with exponential backoff",
-        "Idempotent consumer test suite with mock duplicates",
-      ],
-      rubric: [
-        "Guaranteed at-least-once message delivery without database lock contention",
-        "Poison-pill event isolation to dead letter queue",
-      ],
-      starterCodeLang: "sql",
-      starterCode: `-- Transactional Outbox Pattern Schema
-CREATE TABLE outbox_messages (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  aggregate_type VARCHAR(64) NOT NULL,
-  aggregate_id VARCHAR(64) NOT NULL,
-  event_type VARCHAR(64) NOT NULL,
-  payload JSONB NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  processed_at TIMESTAMPTZ NULL
-);`,
-      estimatedHours: 4,
-      badge: "Event-Driven Pioneer",
-      completed: false,
-    },
-  ]);
+      const cap = capstoneDay.challenge;
+      return [
+        {
+          id: `${course.id}-${cap.challengeId}`,
+          title: cap.title,
+          skillCategory: course.shortTitle,
+          scenario: cap.description,
+          objective: cap.description,
+          deliverables: cap.sections.map((s) => s.sectionName),
+          rubric: cap.sections.flatMap((s) => s.tasks).slice(0, 6),
+          starterCode:
+            course.id === "basic-html"
+              ? `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8" />\n  <title>${cap.title}</title>\n</head>\n<body>\n  <!-- Day ${capstoneDay.day}: ${capstoneDay.title} -->\n</body>\n</html>`
+              : `/* ${cap.title} — Workspace Notes */`,
+          starterCodeLang: course.id === "basic-html" ? "html" : "markdown",
+          estimatedHours: 1,
+          badge: `Day ${capstoneDay.day} Capstone`,
+          completed: false,
+        } satisfies ProjectMission,
+      ];
+    })
+  );
   const [selectedProjectMission, setSelectedProjectMission] =
     useState<ProjectMission | null>(null);
   const [projectMissionModalOpen, setProjectMissionModalOpen] = useState(false);
@@ -716,26 +618,78 @@ CREATE TABLE outbox_messages (
   // Feature 7: Overall Skill Health boost accumulator
   const [healthBoostTotal, setHealthBoostTotal] = useState(0);
 
-  const isDemo =
-    isDemoState ||
-    user.id === "user-1" ||
-    user.email === "hello@thenicedev.xyz";
+  const isDemo = isDemoState || user.id === "user-1";
+
+  const applyCourseRoadmap = (courseIdInput: string) => {
+    const cid = resolveCourseId(courseIdInput);
+    setRoadmap(buildSkillRoadmapFromCourse(cid, courseCompletedDays[cid] || []));
+  };
+
+  const switchCourse = async (courseIdInput: string) => {
+    const cid = resolveCourseId(courseIdInput);
+    const course = getCourseById(cid);
+    const completedDays = courseCompletedDays[cid] || [];
+    const sprintId = sprint.id || "sprint-1";
+    const nextSprint = buildSprintFromCourse(cid, sprintId, completedDays);
+
+    setActiveCourseId(cid);
+    setSprint(nextSprint);
+    applyCourseRoadmap(cid);
+
+    if (typeof window !== "undefined") {
+      localStorage.setItem("huddle_active_course", cid);
+    }
+
+    if (user?.id) {
+      await updateSprintSkillInDb(
+        user.id,
+        course.courseMetadata.courseTitle,
+        course.courseMetadata.pedagogicalDesign.milestones
+      );
+      for (const dayNum of completedDays) {
+        const t = nextSprint.tasks.find((item) => item.dayNumber === dayNum);
+        if (t) {
+          await updateSprintTaskCompletion(t.id, true, "Completed", sprintId, dayNum);
+        }
+      }
+    }
+  };
+
+  const openCourseDaySession = async (courseIdInput: string, dayNumber: number) => {
+    const cid = resolveCourseId(courseIdInput);
+    let targetTasks = sprint.tasks;
+    if (activeCourseId !== cid || resolveCourseId(sprint.skillTitle) !== cid) {
+      const completedDays = courseCompletedDays[cid] || [];
+      const nextSprint = buildSprintFromCourse(cid, sprint.id || "sprint-1", completedDays);
+      targetTasks = nextSprint.tasks;
+      await switchCourse(cid);
+    }
+    const targetTask =
+      targetTasks.find((t) => t.dayNumber === dayNumber) || targetTasks[0];
+    if (targetTask) {
+      setSelectedPracticeTask(targetTask);
+      setIsPracticeReviewMode(false);
+      setIsPracticeSessionOpen(true);
+    }
+  };
 
   const loadAllSupabaseData = async (activeUserId: string = "user-1") => {
     try {
+      const requestedCourseParam =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search).get("course") ||
+            localStorage.getItem("huddle_active_course")
+          : null;
+
       const [
         dbProfile,
         dbSprint,
         dbPortfolio,
         dbProofs,
         dbSquad,
-        dbCreatorPosts,
         dbSkillsHealth,
         dbCareerTimeline,
-        dbRoadmap,
-        dbMacroSquad,
         dbCommunityPosts,
-        dbCreators,
         dbNotifications,
         dbMascotMessages,
         dbPracticeProgress,
@@ -746,13 +700,9 @@ CREATE TABLE outbox_messages (
         fetchPortfolioItems(activeUserId),
         fetchRealWorldProofs(activeUserId),
         fetchSquad("squad-1"),
-        fetchCreatorPosts(),
         fetchSkillsHealth(activeUserId),
         fetchCareerTimeline(activeUserId),
-        fetchSkillRoadmap("System Architecture"),
-        fetchMacroSquad("macro-1"),
         fetchCommunityPosts(),
-        fetchCreators(),
         fetchNotifications(activeUserId),
         fetchMascotMessages(activeUserId),
         fetchAllPracticeSessionProgress(activeUserId),
@@ -760,10 +710,38 @@ CREATE TABLE outbox_messages (
       ]);
 
       if (dbProfile) {
+        const sanitizedName =
+          activeUserId === "user-1" && dbProfile.name === "Alex Chen"
+            ? "Demo Learner"
+            : dbProfile.name;
+        const sanitizedHandle =
+          activeUserId === "user-1" && dbProfile.handle === "@alexchen.dev"
+            ? "@demo"
+            : dbProfile.handle;
+        const sanitizedEmail =
+          activeUserId === "user-1" && dbProfile.email === "hello@thenicedev.xyz"
+            ? "demo@huddle.local"
+            : dbProfile.email;
+        const sanitizedGoal = isCanonicalCourseTitle(dbProfile.primaryGoal)
+          ? dbProfile.primaryGoal
+          : HTML_COURSE.courseMetadata.courseTitle;
+        const sanitizedMilestone = isCanonicalCourseTitle(dbProfile.primaryGoal)
+          ? dbProfile.careerMilestone
+          : HTML_COURSE.courseMetadata.pedagogicalDesign.milestones;
+
         setUser({
           ...dbProfile,
-          avatar: getUserAvatarUrl(dbProfile),
+          name: sanitizedName,
+          handle: sanitizedHandle,
+          email: sanitizedEmail,
+          bio: isCanonicalCourseTitle(dbProfile.primaryGoal)
+            ? dbProfile.bio
+            : `${sanitizedGoal} learner`,
+          primaryGoal: sanitizedGoal,
+          careerMilestone: sanitizedMilestone,
+          avatar: getUserAvatarUrl({ ...dbProfile, email: sanitizedEmail }),
         });
+
         const today = new Date().toISOString().split("T")[0];
         if (dbProfile.lastFocusDate === today) {
           if (typeof dbProfile.focusSecondsToday === "number") {
@@ -774,13 +752,9 @@ CREATE TABLE outbox_messages (
           dbProfile.lastFocusDate &&
           dbProfile.lastFocusDate !== today
         ) {
-          // New day rollover: reset daily counter and persist
           setSecondsFocusedToday(0);
           secondsFocusedRef.current = 0;
-          saveFocusTimerToDb(activeUserId, 0, dbProfile.isTimerRunning ?? true);
-        } else if (typeof dbProfile.focusSecondsToday === "number") {
-          setSecondsFocusedToday(dbProfile.focusSecondsToday);
-          secondsFocusedRef.current = dbProfile.focusSecondsToday;
+          saveFocusTimerToDb(activeUserId, 0, false);
         }
 
         if (typeof dbProfile.isTimerRunning === "boolean") {
@@ -788,38 +762,112 @@ CREATE TABLE outbox_messages (
           isTimerRunningRef.current = dbProfile.isTimerRunning;
         }
       }
-      if (dbSprint) setSprint(dbSprint);
-      if (dbPortfolio) setPortfolioItems(dbPortfolio);
-      if (dbProofs) setRealWorldProofs(dbProofs);
-      if (dbSquad && dbSquad.members && dbSquad.members.length > 0)
-        setSquad(dbSquad);
-      if (dbAvailableSquads && dbAvailableSquads.length > 0)
-        setAvailableSquads(dbAvailableSquads);
-      if (dbCreatorPosts) setCreatorPosts(dbCreatorPosts);
-      if (dbSkillsHealth && dbSkillsHealth.length > 0)
-        setSkillsHealth(dbSkillsHealth);
-      if (dbCareerTimeline && dbCareerTimeline.length > 0)
-        setCareerTimeline(dbCareerTimeline);
-      if (dbRoadmap) setRoadmap(dbRoadmap);
-      if (
-        dbMacroSquad &&
-        dbMacroSquad.milestoneUpdates &&
-        dbMacroSquad.milestoneUpdates.length > 0
-      )
-        setMacroSquad(dbMacroSquad);
-      if (dbCommunityPosts && dbCommunityPosts.length > 0)
-        setPosts(dbCommunityPosts);
-      if (dbCreators && dbCreators.length > 0) setCreators(dbCreators);
-      if (dbNotifications && dbNotifications.length > 0)
-        setNotifications(dbNotifications);
-      if (dbMascotMessages && dbMascotMessages.length > 0)
-        setMascotMessages(dbMascotMessages);
+
+      const nextCompletedByCourse: Record<CourseId, number[]> = {
+        "basic-html": [...(courseCompletedDays["basic-html"] || [])],
+        "essence-of-calculus": [...(courseCompletedDays["essence-of-calculus"] || [])],
+      };
+
       if (dbPracticeProgress && dbPracticeProgress.length > 0) {
         const progressMap: Record<string, PracticeSessionProgress> = {};
         dbPracticeProgress.forEach((item) => {
           progressMap[item.taskId] = item;
+          if (item.completed) {
+            for (const c of COURSES) {
+              const m = item.taskId.match(new RegExp(`${c.id}-day-(\\d+)$`));
+              if (m) {
+                const d = Number.parseInt(m[1], 10);
+                if (!nextCompletedByCourse[c.id].includes(d)) {
+                  nextCompletedByCourse[c.id].push(d);
+                }
+              }
+            }
+          }
         });
         setPracticeProgressMap(progressMap);
+      }
+
+      if (dbSprint) {
+        const targetCourseId = requestedCourseParam
+          ? resolveCourseId(requestedCourseParam)
+          : resolveCourseId(dbSprint.skillTitle);
+        for (const t of dbSprint.tasks) {
+          if (t.completed) {
+            const cId = resolveCourseId(t.courseId || dbSprint.skillTitle);
+            if (!nextCompletedByCourse[cId].includes(t.dayNumber)) {
+              nextCompletedByCourse[cId].push(t.dayNumber);
+            }
+          }
+        }
+        setActiveCourseId(targetCourseId);
+        setSprint(
+          buildSprintFromCourse(
+            targetCourseId,
+            dbSprint.id,
+            nextCompletedByCourse[targetCourseId]
+          )
+        );
+        applyCourseRoadmap(targetCourseId);
+      } else {
+        const targetCourseId = requestedCourseParam
+          ? resolveCourseId(requestedCourseParam)
+          : activeCourseId;
+        setActiveCourseId(targetCourseId);
+        setSprint(
+          buildSprintFromCourse(
+            targetCourseId,
+            "sprint-1",
+            nextCompletedByCourse[targetCourseId]
+          )
+        );
+        applyCourseRoadmap(targetCourseId);
+      }
+
+      setCourseCompletedDays(nextCompletedByCourse);
+
+      if (dbPortfolio) {
+        setPortfolioItems(
+          dbPortfolio.filter(
+            (p) => p.id !== "port-1" && p.id !== "port-2" && isCanonicalCourseTitle(p.category)
+          )
+        );
+      }
+      if (dbProofs) {
+        setRealWorldProofs(
+          dbProofs.filter((p) => !["proof-1", "proof-2", "proof-3"].includes(p.id))
+        );
+      }
+      if (
+        dbSquad &&
+        dbSquad.members &&
+        dbSquad.members.length > 0 &&
+        isCanonicalCourseTitle(dbSquad.skillFocus)
+      ) {
+        setSquad(dbSquad);
+      }
+      if (dbAvailableSquads && dbAvailableSquads.length > 0) {
+        setAvailableSquads(
+          dbAvailableSquads.filter((s) => isCanonicalCourseTitle(s.skillFocus))
+        );
+      }
+      if (dbSkillsHealth && dbSkillsHealth.length > 0) {
+        setSkillsHealth(
+          dbSkillsHealth.filter((s) => isCanonicalCourseTitle(s.skillTitle))
+        );
+      }
+      if (dbCareerTimeline && dbCareerTimeline.length > 0) {
+        setCareerTimeline(dbCareerTimeline);
+      }
+      if (dbCommunityPosts && dbCommunityPosts.length > 0) {
+        setPosts(
+          dbCommunityPosts.filter((p) => isCanonicalCourseTitle(p.skillTitle))
+        );
+      }
+      if (dbNotifications && dbNotifications.length > 0) {
+        setNotifications(dbNotifications);
+      }
+      if (dbMascotMessages && dbMascotMessages.length > 0) {
+        setMascotMessages(dbMascotMessages);
       }
     } catch (err) {
       console.error("Error loading Supabase data:", err);
@@ -849,7 +897,17 @@ CREATE TABLE outbox_messages (
           } else {
             setIsAuthenticated(false);
             setIsDemoState(false);
-            await loadAllSupabaseData("user-1");
+            const requestedCourse =
+              typeof window !== "undefined"
+                ? new URLSearchParams(window.location.search).get("course") ||
+                  localStorage.getItem("huddle_active_course")
+                : null;
+            if (requestedCourse) {
+              const cid = resolveCourseId(requestedCourse);
+              setActiveCourseId(cid);
+              setSprint(buildSprintFromCourse(cid, "sprint-1", courseCompletedDays[cid] || []));
+              applyCourseRoadmap(cid);
+            }
           }
         }
       } catch (err) {
@@ -1156,15 +1214,24 @@ CREATE TABLE outbox_messages (
         return { success: true };
       }
 
-      setSecondsFocusedToday(1080);
-      setIsTimerRunning(true);
+      setSecondsFocusedToday(0);
+      secondsFocusedRef.current = 0;
+      setIsTimerRunning(false);
+      isTimerRunningRef.current = false;
       setOnboardingActive(false);
       setActiveTab("dashboard");
+      setCourseCompletedDays({
+        "basic-html": [],
+        "essence-of-calculus": [],
+      });
+      setPortfolioItems([]);
+      setRealWorldProofs([]);
+      setPosts([]);
 
       if (typeof window !== "undefined") {
         localStorage.removeItem("huddle_spark_dismissed");
-        localStorage.removeItem("huddle_spark_dismissed");
-        window.dispatchEvent(new Event("huddle_spark_visibility_change"));
+        localStorage.removeItem("huddle_course_completed_days");
+        localStorage.removeItem("huddle_active_course");
         window.dispatchEvent(new Event("huddle_spark_visibility_change"));
       }
 
@@ -1397,7 +1464,15 @@ CREATE TABLE outbox_messages (
     };
     setPracticeProgressMap((prev) => ({ ...prev, [taskId]: updated }));
     savePracticeSessionProgress(updated);
-    completeSprintTask(taskId, customArtifactSnippet, reflectionNotes);
+    const currentTask = sprint.tasks.find((t) => t.id === taskId);
+    if (!currentTask?.completed) {
+      completeSprintTask(
+        taskId,
+        customArtifactSnippet,
+        reflectionNotes,
+        customArtifactSnippet || "Completed lesson session"
+      );
+    }
     setIsPracticeSessionOpen(false);
     setSelectedPracticeTask(null);
     setIsPracticeReviewMode(false);
@@ -1414,6 +1489,24 @@ CREATE TABLE outbox_messages (
     if (!targetTask) return;
 
     const nextCompleted = evidence ? true : !targetTask.completed;
+
+    const courseIdForSprint = resolveCourseId(sprint.courseId || sprint.skillTitle);
+    setCourseCompletedDays((prev) => {
+      const existingDays = prev[courseIdForSprint] || [];
+      const nextDays = nextCompleted
+        ? existingDays.includes(targetTask.dayNumber)
+          ? existingDays
+          : [...existingDays, targetTask.dayNumber]
+        : existingDays.filter((d) => d !== targetTask.dayNumber);
+      const updatedMap = {
+        ...prev,
+        [courseIdForSprint]: nextDays,
+      };
+      if (typeof window !== "undefined") {
+        localStorage.setItem("huddle_course_completed_days", JSON.stringify(updatedMap));
+      }
+      return updatedMap;
+    });
 
     setSprint((prev) => ({
       ...prev,
@@ -1574,17 +1667,18 @@ CREATE TABLE outbox_messages (
 
       // Feature 14 & 7: Trigger celebration moment & boost health bar
       setHealthBoostTotal((prev) => Math.min(15, prev + 3));
+      const totalCourseDays = sprint.tasks.length || sprint.durationDays || 7;
       triggerCelebration({
         type:
-          targetTask.dayNumber >= (sprint.durationDays || 4)
+          targetTask.dayNumber >= totalCourseDays
             ? "sprint_finished"
             : "task_completed",
         title:
-          targetTask.dayNumber >= (sprint.durationDays || 4)
-            ? "Sprint Cleared"
+          targetTask.dayNumber >= totalCourseDays
+            ? "Course Sprint Completed"
             : `Day ${targetTask.dayNumber} Cleared`,
-        subtitle: `Spark verified "${targetTask.title}". Your milestone artifact has been saved.`,
-        badgeName: targetTask.artifactTitle || "Milestone Cleared",
+        subtitle: `Completed "${targetTask.title}". Progress saved to your course tracker.`,
+        badgeName: targetTask.artifactTitle || `Day ${targetTask.dayNumber} Verified`,
         healthBoost: 3,
         actionText: "Share Progress",
       });
@@ -1606,24 +1700,29 @@ CREATE TABLE outbox_messages (
     }));
   };
 
-  // Overall Skill Health calculation
+  // Overall Skill Health calculation (derived directly from real completion across both courses)
+  const totalCanonicalDays = COURSES.reduce(
+    (sum, c) => sum + c.courseMetadata.totalDays,
+    0
+  );
+  const completedCanonicalDays = COURSES.reduce(
+    (sum, c) => sum + (courseCompletedDays[c.id]?.length || 0),
+    0
+  );
+  const computedCoursePercent =
+    totalCanonicalDays > 0
+      ? Math.round((completedCanonicalDays / totalCanonicalDays) * 100)
+      : 0;
+
   const overallSkillHealth = {
-    percent: Math.min(
-      100,
-      Math.max(
-        70,
-        Math.round(
-          (skillsHealth.length > 0
-            ? skillsHealth.reduce((acc, s) => acc + s.healthPercent, 0) /
-              skillsHealth.length
-            : 88) + healthBoostTotal,
-        ),
-      ),
-    ),
-    status: "optimal" as const,
+    percent: Math.min(100, Math.max(0, computedCoursePercent + healthBoostTotal)),
+    status: (computedCoursePercent >= 50 ? "optimal" : "maintaining") as
+      | "optimal"
+      | "maintaining"
+      | "decaying",
     daysUntilDecay: 3,
     decayPreventionDays: 7,
-    activeSkillsCount: skillsHealth.length || 3,
+    activeSkillsCount: COURSES.length,
   };
 
   const boostSkillHealth = (amount: number) => {
@@ -1658,14 +1757,14 @@ CREATE TABLE outbox_messages (
         .replace(/\./g, " ")
         .replace(/\b\w/g, (l) => l.toUpperCase()),
       handle: cleanHandle,
-      avatar: getGravatarUrl(`${cleanHandle.replace("@", "")}@example.com`),
-      currentSkill: sprint.skillTitle || "System Architecture",
-      streak: 3,
+      avatar: getGravatarUrl(`${cleanHandle.replace("@", "")}@huddle.local`),
+      currentSkill: sprint.skillTitle || HTML_COURSE.courseMetadata.courseTitle,
+      streak: 0,
       dayNumber: 1,
-      totalDays: 4,
-      progressPercent: 25,
+      totalDays: sprint.tasks.length || HTML_COURSE.courseMetadata.totalDays,
+      progressPercent: 0,
       lastActive: "Just now",
-      statusText: "Joined your Sprinter Friends network!",
+      statusText: `Started ${HTML_COURSE.shortTitle} or ${CALCULUS_COURSE.shortTitle}`,
       cheeredToday: false,
       nudgedToday: false,
     };
@@ -1741,13 +1840,12 @@ CREATE TABLE outbox_messages (
   };
 
   const triggerInstantNudge = () => {
+    const activeCourse = getCourseById(activeCourseId);
+    const currentDay = sprint.currentDay || 1;
     const nudgePool = [
-      "⚡ Spark: 15 minutes today keeps your 8-day streak intact and shields your 92% Skill Health Bar.",
-      "☕ Spark: Grab a coffee - one 15-minute deliberate drill on caching keeps you ahead of 90% of engineers.",
-      "🎯 Spark: Maya just completed her project mission! Your turn to knock out Day " +
-        (sprint.currentDay || 1) +
-        ".",
-      "🛡️ Spark: Streak Shield is active. Take 10 minutes to review your latest system trade-offs.",
+      `⚡ Spark: Jump into Day ${currentDay} of ${activeCourse.courseMetadata.courseTitle}.`,
+      `📘 Spark: Today's focus (${activeCourse.shortTitle}) — ${activeCourse.courseMetadata.pedagogicalDesign.pacing}.`,
+      `🎯 Spark: Complete Day ${currentDay}'s videos and concept check to advance toward the Final Capstone.`,
     ];
     const text = nudgePool[Math.floor(Math.random() * nudgePool.length)];
     setActiveNudge({
@@ -1771,17 +1869,19 @@ CREATE TABLE outbox_messages (
 
   // Progress Sharing actions
   const openShareModal = (customData?: Partial<ProgressShareCardData>) => {
+    const activeCourse = getCourseById(activeCourseId);
     const defaultData: ProgressShareCardData = {
       userName: user.name,
       userHandle: user.handle,
       userAvatar: user.avatar,
-      milestoneTitle: sprint.careerMilestone || "Staff Software Engineer",
-      skillTitle: sprint.skillTitle || "System Architecture",
-      streak: user.streak || 8,
+      milestoneTitle:
+        sprint.careerMilestone || activeCourse.courseMetadata.pedagogicalDesign.milestones,
+      skillTitle: sprint.skillTitle || activeCourse.courseMetadata.courseTitle,
+      streak: user.streak || 0,
       healthPercent: overallSkillHealth.percent,
       completedTasksCount: sprint.tasks.filter((t) => t.completed).length,
-      totalTasksCount: sprint.tasks.length || 4,
-      proofBadge: "Verified Deliberate Practice",
+      totalTasksCount: sprint.tasks.length || activeCourse.courseMetadata.totalDays,
+      proofBadge: activeCourse.courseMetadata.targetShowcase,
       shareUrl:
         typeof window !== "undefined"
           ? `${window.location.origin}/profile/${user.id}`
@@ -1882,7 +1982,7 @@ CREATE TABLE outbox_messages (
       type: "build",
       creatorName: creatorName,
       creatorHandle: `@${creatorName.toLowerCase().replace(/\s+/g, "")}`,
-      creatorAvatar: getGravatarUrl(`creator-${creatorName.toLowerCase().replace(/\s+/g, "")}@example.com`),
+      creatorAvatar: getGravatarUrl(`creator-${creatorName.toLowerCase().replace(/\s+/g, "")}@huddle.local`),
       estimatedMinutes: durationMinutes || 15,
       completed: false,
       producesArtifact: true,
@@ -2813,17 +2913,19 @@ CREATE TABLE outbox_messages (
     targetMilestone?: string,
     surveyPayload?: UserSurveyData,
   ) => {
-    const mainSkill = selectedSkillTitles[0] || "System Architecture";
+    const cid = resolveCourseId(selectedSkillTitles[0] || DEFAULT_COURSE_ID);
+    const course = getCourseById(cid);
+    const mainSkill = course.courseMetadata.courseTitle;
     const milestone =
-      targetMilestone || user.careerMilestone || "Staff Software Engineer";
+      targetMilestone || course.courseMetadata.pedagogicalDesign.milestones;
     const completeSurvey: UserSurveyData = surveyPayload || {
-      subjects: ["Computer Science/ICT"],
-      hobbies: ["Gaming"],
-      age: "22",
-      ageInput: "22",
-      learningStage: "Early Career / Rising Engineer",
+      subjects: [course.category],
+      hobbies: [],
+      age: "",
+      ageInput: "",
+      learningStage: "Focused Sprint Learner",
       targetProfession: milestone,
-      startingSkills: selectedSkillTitles,
+      startingSkills: [mainSkill],
       completedAt: new Date().toISOString(),
     };
 
@@ -2831,7 +2933,7 @@ CREATE TABLE outbox_messages (
       const next = {
         ...prev,
         onboardingCompleted: true,
-        primaryGoal: `Master ${mainSkill}`,
+        primaryGoal: mainSkill,
         careerMilestone: milestone,
         surveyData: completeSurvey,
       };
@@ -2843,29 +2945,8 @@ CREATE TABLE outbox_messages (
       });
       return next;
     });
-    updateSprintSkillInDb(
-      user.id,
-      mainSkill,
-      milestone,
-      completeSurvey.level || "Intermediate",
-      completeSurvey.dailyTime || "20 mins / day",
-    ).then((tasks) => {
-      const finalTasks =
-        tasks && tasks.length > 0
-          ? tasks
-          : generateTasksForSkill(
-              sprint?.id || "sprint-1",
-              mainSkill,
-              completeSurvey.level || "Intermediate",
-              completeSurvey.dailyTime || "20 mins / day",
-            );
-      setSprint((prev) => ({
-        ...prev,
-        skillTitle: mainSkill,
-        durationDays: finalTasks.length,
-        tasks: finalTasks,
-      }));
-    });
+
+    switchCourse(cid);
     setHasSkippedToPreview(false);
     setSurveyPromptModalOpen(false);
     setOnboardingActive(false);
@@ -2905,22 +2986,22 @@ CREATE TABLE outbox_messages (
             handle: squadMember.handle,
             email: "",
             avatar: getUserAvatarUrl(squadMember),
-            bio: "Practicing deliberate software engineering craft in squad.",
-            streak: squadMember.streak || 5,
-            maxStreak: (squadMember.streak || 5) + 3,
-            reputation: 150,
+            bio: `${squad.skillFocus} study group member`,
+            streak: squadMember.streak || 0,
+            maxStreak: squadMember.streak || 0,
+            reputation: 0,
             squadId: squad.id,
             macroSquadId: "macro-squad-1",
             primaryGoal: squad.skillFocus,
-            careerMilestone: "Senior Software Engineer",
+            careerMilestone: squad.sharedGoal,
             onboardingCompleted: true,
-            joinedDate: "July 2026",
+            joinedDate: "2026",
             role: "user",
             status: "active",
-            focusSecondsToday: squadMember.checkedInToday ? 2400 : 0,
+            focusSecondsToday: 0,
             lastFocusDate: new Date().toISOString().split("T")[0],
             isTimerRunning: false,
-            totalFocusSeconds: 18000,
+            totalFocusSeconds: 0,
             privacy: {
               showStreak: true,
               showSquad: true,
@@ -3001,6 +3082,10 @@ CREATE TABLE outbox_messages (
         viewProfile,
         viewMyProfile,
 
+        activeCourseId,
+        courseCompletedDays,
+        switchCourse,
+        openCourseDaySession,
         setActiveTab,
         setTheme,
         toggleTheme,

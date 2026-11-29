@@ -12,7 +12,8 @@ import {
   Compass,
   ShieldCheck,
 } from "lucide-react";
-import { defaultCommunityPosts } from "../../lib/defaultCommunityData";
+import { getCourseHighlightCards } from "../../lib/courseCatalog";
+import { MathText } from "../MarkdownRenderer";
 import { HUDDLE_FAQ_ITEMS, ECOSYSTEM_COLUMNS } from "./landingData";
 
 interface StickyAccessSectionProps {
@@ -25,20 +26,20 @@ export const StickyAccessSection: React.FC<StickyAccessSectionProps> = ({
   onTryDemo,
 }) => {
   const demoPerks = [
-    "Preloaded System Architecture sprint",
-    "Explore Growth Map & 5-axis radar",
-    "Interactive Code Workbench & RFC audit",
-    "Browse curated tracks & guides",
-    "View Squad standups & discussions",
-    "Zero sign-up friction ($0)",
+    "Preloaded Basic HTML (7-Day) & Essence of Calculus (12-Day)",
+    "Complete daily video playlists (34 videos total)",
+    "Interactive MCQ quizzes with KaTeX math rendering",
+    "All 6 intermediate Checkpoints & 2 Final Boss Capstones",
+    "Live HTML Challenge preview sandbox",
+    "Zero sign-up required ($0)",
   ];
 
   const accountPerks = [
-    "5-step Spark AI custom onboarding survey",
-    "Build your personalized skill roadmap",
-    "Zero-penalty sprint rescheduling",
-    "Save verified real-world proof artifacts",
-    "Create or join 4-person Squads",
+    "Save progress across both HTML & Calculus courses",
+    "Track daily completions in your Growth Map",
+    "Switch freely between Basic HTML and Essence of Calculus",
+    "Save completed challenges and quiz scores in Supabase",
+    "Ask Spark AI course-specific questions",
     "100% Free account ($0)",
   ];
 
@@ -176,63 +177,51 @@ export const CommunityExchangeMarquee: React.FC = () => {
     },
   ];
 
-  // Duplicate Huddle's real community threads seamlessly for infinite Deepstash marquee
-  const repeatedPosts = [...defaultCommunityPosts, ...defaultCommunityPosts];
+  const highlightCards = getCourseHighlightCards();
+  const repeatedHighlights = [...highlightCards, ...highlightCards];
 
   return (
     <section className="relative w-full py-24 md:py-32 overflow-hidden bg-[#FAFAF9] dark:bg-[#111111]">
       <div className="px-section mb-12 md:mb-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2F0E9] dark:bg-[#222222] border border-black/8 dark:border-white/10 text-xs font-extrabold uppercase tracking-wider text-[#6A7282] dark:text-[#99A1AF] mb-4">
           <Sparkles className="w-3.5 h-3.5 text-[#F46653]" />
-          <span>Community Discussions</span>
+          <span>Checkpoints &amp; Capstones</span>
         </div>
         <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter leading-[0.88] text-[#1A1A1A] dark:text-[#FAFAF9]">
-          Inside Huddle{" "}
-          <span className="font-serif italic text-[#F46653]">Communities.</span>
+          Inside Both{" "}
+          <span className="font-serif italic text-[#F46653]">Courses.</span>
         </h2>
       </div>
 
       <div className="w-full overflow-hidden">
         <div className="flex gap-5 md:gap-8 w-max px-6 animate-loop-scroll will-change-transform">
-          {repeatedPosts.map((post, idx) => {
+          {repeatedHighlights.map((card, idx) => {
             const themeStyle = paletteClasses[idx % paletteClasses.length];
             return (
               <div
-                key={`${post.id}-${idx}`}
+                key={`${card.id}-${idx}`}
                 className={`w-[82vw] sm:w-[390px] md:w-[440px] h-[340px] md:h-[380px] ${themeStyle.bg} rounded-[32px] p-7 md:p-10 border-[3px] border-black/10 dark:border-white/12 flex flex-col justify-between shrink-0 shadow-soft-lg hover:scale-[1.02] transition-transform duration-300`}
               >
                 <div className="space-y-3">
                   <span className="inline-block px-3 py-1 rounded-full bg-white/80 dark:bg-black/25 text-[11px] font-extrabold uppercase tracking-wider text-[#1A1A1A] dark:text-[#FAFAF9]">
-                    {post.skillTitle} • {post.category}
+                    {card.courseShortTitle} · {card.badge}
                   </span>
                   <h3
                     className={`text-xl md:text-2xl font-black leading-[1.15] tracking-tight line-clamp-3 ${themeStyle.ink}`}
                   >
-                    {post.title}
+                    <MathText text={card.title} />
                   </h3>
-                  <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] line-clamp-3 leading-relaxed">
-                    {post.content}
+                  <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] line-clamp-4 leading-relaxed">
+                    <MathText text={card.description} />
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-3 border-t border-black/10 dark:border-white/10">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <img
-                      src={post.authorAvatar}
-                      alt={post.authorName}
-                      className="w-11 h-11 rounded-full object-cover border-2 border-white/70 shadow-xs shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] truncate">
-                        {post.authorName}
-                      </div>
-                      <div className="text-[11px] font-mono text-[#6A7282] dark:text-[#99A1AF] truncate">
-                        {post.authorHandle}
-                      </div>
-                    </div>
-                  </div>
+                  <span className="text-xs font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
+                    Day {card.dayNumber}
+                  </span>
                   <span className="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/80 dark:bg-black/30 text-[#1A1A1A] dark:text-[#FAFAF9]">
-                    {post.upvotes} upvotes
+                    {card.metrics}
                   </span>
                 </div>
               </div>

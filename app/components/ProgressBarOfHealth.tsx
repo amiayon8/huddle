@@ -3,22 +3,23 @@
 import React, { useState } from "react";
 import { CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import { useHuddle } from "../context/HuddleContext";
+import { getCourseById } from "../lib/courseCatalog";
 
 export const ProgressBarOfHealth: React.FC = () => {
-  const { user, sprint } = useHuddle();
+  const { sprint } = useHuddle();
   const [expanded, setExpanded] = useState(false);
 
   const tasks = sprint?.tasks || [];
-  const totalTasks = tasks.length || 6;
+  const totalTasks = tasks.length || 7;
   const completedTasks = tasks.filter((t) => t.completed).length;
 
   const progressPercent =
     totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
-  const userLevel = user.surveyData?.level || "Intermediate";
-  const skillTitle =
-    sprint?.skillTitle || user.surveyData?.skill || "Software Architecture";
-  const dailyTime = user.surveyData?.dailyTime || "30 mins / day";
+  const activeCourse = getCourseById(sprint?.courseId || sprint?.skillTitle);
+  const userLevel = activeCourse.badge;
+  const skillTitle = activeCourse.courseMetadata.courseTitle;
+  const dailyTime = activeCourse.courseMetadata.totalWatchTime;
 
   return (
     <div className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft p-6 space-y-5 transition-colors">
@@ -131,7 +132,7 @@ export const ProgressBarOfHealth: React.FC = () => {
                 }`}
               >
                 <div className="min-w-0">
-                  <span className="text-[10px] opacity-70 font-mono font-bold block">
+                  <span className="text-[10px] opacity-70 font-bold block">
                     Lesson {t.dayNumber}
                   </span>
                   <span className="truncate font-extrabold block">{t.title}</span>

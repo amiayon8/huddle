@@ -205,7 +205,7 @@ export const AuthModal: React.FC = () => {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Alex Rivera"
+                    placeholder="Your name"
                     className="ds-input w-full pl-9 pr-3.5 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder-[#99A1AF]"
                   />
                 </div>
@@ -223,7 +223,7 @@ export const AuthModal: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex@example.com"
+                  placeholder="you@example.com"
                   className="ds-input w-full pl-9 pr-3.5 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder-[#99A1AF]"
                 />
               </div>
@@ -304,7 +304,7 @@ export const AuthModal: React.FC = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="alex@example.com"
+                placeholder="you@example.com"
                 className="ds-input w-full px-3.5 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-medium placeholder-[#99A1AF]"
               />
             </div>

@@ -1,0 +1,655 @@
+{
+  "courseMetadata": {
+    "courseTitle": "Essence of Calculus: 12-Day Visual & Intuitive Deep-Dive",
+    "targetShowcase": "APICTA Awards Prototype",
+    "totalDays": 12,
+    "totalVideos": 12,
+    "totalWatchTime": "3h 17m 23s",
+    "pedagogicalDesign": {
+      "pacing": "1 video per day (5 to 22 minutes of dense visual mathematics per day)",
+      "assessments": "2 to 3 multiple-choice questions after every daily lesson focused on visual and geometric intuition",
+      "milestones": "3 intermediate Checkpoint Challenges (Days 3, 6, 9) and 1 Final Boss Capstone (Day 12)"
+    }
+  },
+  "schedule": [
+    {
+      "day": 1,
+      "title": "The Big Picture - Circles, Rings & The Fundamental Theorem",
+      "totalWatchTime": "16m 40s",
+      "videos": [
+        {
+          "videoId": 1,
+          "title": "The essence of calculus",
+          "duration": "16:40"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D1Q1",
+          "question": "When slicing a circle of radius $R$ into concentric rings of radius $r$ and thickness $dr$, how does unwrapping those rings lead to the exact area formula $\\pi R^2$?",
+          "options": {
+            "A": "Each ring unwraps into a circle of radius $dr$ whose circumference is $\\pi r^2$.",
+            "B": "Each unwrapped ring is approximated as a thin rectangle of width $2\\pi r$ and thickness $dr$; as $dr$ gets smaller, the sum of their areas approaches the exact area of a triangle under the graph of $2\\pi r$ with base $R$ and height $2\\pi R$.",
+            "C": "The rings form a square of side length $\\pi R$ when stacked vertically.",
+            "D": "The thickness $dr$ is set equal to $R$, turning the circle into a single rectangle."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D1Q2",
+          "question": "Suppose $A(x)$ is the mystery 'integral' function giving the area under the parabola $x^2$ between $0$ and a variable right endpoint $x$. What happens when you nudge $x$ slightly by $dx$?",
+          "options": {
+            "A": "The resulting sliver of added area $dA$ is approximately a rectangle of height $x^2$ and width $dx$, meaning the ratio $\\frac{dA}{dx}$ approaches $x^2$ as $dx$ gets smaller.",
+            "B": "The added area $dA$ equals $(dx)^2$, meaning the derivative is $2x$.",
+            "C": "The area remains constant because $dx$ is infinitely small.",
+            "D": "The ratio $\\frac{dA}{dx}$ equals the base $x$ divided by $x^2$."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D1Q3",
+          "question": "What core relationship is captured by the Fundamental Theorem of Calculus?",
+          "options": {
+            "A": "That every curve can be turned into a circle of radius $r$.",
+            "B": "That the derivative of a function representing the area under a graph gives you back the function defining the graph itself, tying integrals and derivatives together as inverses.",
+            "C": "That derivatives only apply to straight lines while integrals only apply to parabolas.",
+            "D": "That $dx$ and $dr$ must always equal $0.1$ for approximations to work."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 2,
+      "title": "Resolving the Paradox of Instantaneous Change",
+      "totalWatchTime": "16m 45s",
+      "videos": [
+        {
+          "videoId": 2,
+          "title": "The paradox of the derivative | Chapter 2, Essence of calculus",
+          "duration": "16:45"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D2Q1",
+          "question": "Why is the common phrase 'instantaneous rate of change' technically an oxymoron, and how does calculus resolve it?",
+          "options": {
+            "A": "Because time does not exist in pure math; calculus resolves it by setting $dt = 0$ directly in the denominator.",
+            "B": "Because change requires comparing two separate points in time; calculus resolves it by looking at what the ratio $\\frac{ds}{dt}$ approaches as a finite, non-zero nudge $dt$ approaches $0$, giving the best constant approximation for the rate of change around a point.",
+            "C": "Because cars cannot move at a constant speed; calculus resolves it by measuring average velocity over $10$ seconds.",
+            "D": "Because distance is always a cubic function of time."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D2Q2",
+          "question": "When algebraically computing the derivative of $s(t) = t^3$ at $t = 2$ using the ratio $\\frac{(2 + dt)^3 - 2^3}{dt}$, why does letting $dt \\to 0$ actually make the math simpler?",
+          "options": {
+            "A": "It allows you to cancel $2^3$, divide out $dt$, and completely ignore all remaining messy terms that still contain a factor of $dt$, leaving a clean $3(2)^2 = 12$.",
+            "B": "It turns $(2 + dt)^3$ into $0$, making the derivative $0$ everywhere.",
+            "C": "It eliminates the $3(2)^2$ term and keeps only the $(dt)^2$ term.",
+            "D": "It lets you avoid expanding the cubic expression altogether."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D2Q3",
+          "question": "For a car moving according to $s(t) = t^3$, the derivative $3t^2$ equals $0$ at $t = 0$. How should you interpret this without falling into the paradox that the car 'never starts moving'?",
+          "options": {
+            "A": "The car is completely frozen from $t = 0$ to $t = 1$ second.",
+            "B": "It means that the best constant approximation for the car's velocity around $t = 0$ is $0\\text{ m/s}$ (for example, between $0$ and $0.1\\text{ s}$, it moves $0.001\\text{ m}$, an average speed of only $0.01\\text{ m/s}$, which approaches $0$ for smaller nudges).",
+            "C": "The derivative formula $3t^2$ is invalid at $t = 0$.",
+            "D": "The car moves backward before moving forward."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 3,
+      "title": "Geometric Intuition for Derivative Formulas",
+      "totalWatchTime": "17m 09s",
+      "videos": [
+        {
+          "videoId": 3,
+          "title": "Derivative formulas through geometry | Chapter 3, Essence of calculus",
+          "duration": "17:09"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D3Q1",
+          "question": "When visualizing $f(x) = x^3$ as the volume of a cube of side length $x$, where does the derivative $3x^2$ come from geometrically when you increase the side length by $dx$?",
+          "options": {
+            "A": "From the three thin corner cubes that each have volume $x^2$.",
+            "B": "Almost all of the new volume comes from three flat square slabs added to the faces, each having face area $x^2$ and thickness $dx$ (totaling $3x^2\\,dx$), while the edge bars and corner cube are proportional to $(dx)^2$ and $(dx)^3$ and vanish as $dx \\to 0$.",
+            "C": "Because a cube has $3$ dimensions and $2$ sides per dimension.",
+            "D": "From dividing the cube into three equal pyramids."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D3Q2",
+          "question": "To find the derivative of $f(x) = \\frac{1}{x}$ geometrically, imagine a rectangular puddle of water with a fixed area of $1$, width $x$, and height $\\frac{1}{x}$. Why must the derivative be negative?",
+          "options": {
+            "A": "Because $\\frac{1}{x}$ is always below the $x$-axis for positive $x$.",
+            "B": "Because stretching the width by $+dx$ adds area on the right, forcing the height $\\frac{1}{x}$ to decrease by a negative nudge $d\\left(\\frac{1}{x}\\right)$ so the area lost off the top cancels the area gained on the right.",
+            "C": "Because the area of the puddle shrinks to $0$ as $x$ increases.",
+            "D": "Because $dx$ is negative whenever $x > 0$."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D3Q3",
+          "question": "When walking around the unit circle by a tiny arc-length nudge $d\\theta$, how does geometry prove that the derivative of $\\sin(\\theta)$ is precisely $\\cos(\\theta)$ (and not just some other wave-like function)?",
+          "options": {
+            "A": "Zooming in on the circle, the tiny nudge $d\\theta$ (hypotenuse) and the resulting height change $d(\\sin\\theta)$ (adjacent side) form a tiny right triangle similar to the main radius-$1$ right triangle; the ratio $\\frac{\\text{adjacent}}{\\text{hypotenuse}}$ is the exact definition of $\\cos(\\theta)$.",
+            "B": "Because the area of the unit circle is $\\pi r^2$, and half of $\\sin(\\theta)$ is $\\cos(\\theta)$.",
+            "C": "Because the tangent line to the unit circle is always horizontal.",
+            "D": "Because $\\sin(\\theta) + \\cos(\\theta) = 1$ for all angles."
+          },
+          "correctAnswer": "A"
+        }
+      ],
+      "challenge": {
+        "type": "checkpoint",
+        "challengeId": "CP1",
+        "title": "Checkpoint Challenge 1: The Geometric Inventor's Notebook",
+        "description": "Complete the three 'pause and ponder' geometric derivations introduced in Video 3 without relying on memorized textbook formulas.",
+        "requirements": [
+          "The Constant-Area Puddle ($f(x) = \\frac{1}{x}$): Set the area gained on the right side of the puddle ($\\text{height } \\frac{1}{x} \\cdot \\text{width } dx$) equal to the area lost off the top ($\\text{width } x \\cdot \\text{height drop } -d(1/x)$). Solve for the ratio $\\frac{d(1/x)}{dx}$ and verify that it matches applying the Power Rule to $x^{-1}$.",
+          "The Expanding Square ($f(x) = \\sqrt{x}$): Draw a square whose area is $x$ and whose side length is $\\sqrt{x}$. Nudge the area by $dx$ along two adjacent sides, each adding a thin strip of length $\\sqrt{x}$ and thickness $d(\\sqrt{x})$, and solve for $\\frac{d(\\sqrt{x})}{dx}$.",
+          "The Unit Circle Horizontal Shadow ($f(\\theta) = \\cos\\theta$): Using the similar right-triangle zoom-in on the unit circle, track how the horizontal $x$-coordinate ($\\cos\\theta$) changes when you step counter-clockwise by $d\\theta$. Explain geometrically why $\\frac{d(\\cos\\theta)}{d\\theta} = -\\sin(\\theta)$."
+        ]
+      }
+    },
+    {
+      "day": 4,
+      "title": "Combining Functions - Sum, Product & Chain Rules",
+      "totalWatchTime": "15m 31s",
+      "videos": [
+        {
+          "videoId": 4,
+          "title": "Visualizing the chain rule and product rule | Chapter 4, Essence of calculus",
+          "duration": "15:31"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D4Q1",
+          "question": "When visualizing the Product Rule for $f(x) = \\sin(x) \\cdot x^2$ as an adjustable rectangle with width $\\sin(x)$ and height $x^2$, what do the two terms in the mnemonic 'left d-right + right d-left' physically represent?",
+          "options": {
+            "A": "The perimeter of the top and bottom edges of the box.",
+            "B": "The areas of the two thin new rectangles added when $x$ is nudged by $dx$: the bottom strip of width $\\sin(x)$ and height $d(x^2)$, plus the right-hand strip of height $x^2$ and width $d(\\sin x)$.",
+            "C": "The area of the tiny corner box of size $d(\\sin x) \\cdot d(x^2)$.",
+            "D": "Two separate number lines stacked on top of each other."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D4Q2",
+          "question": "In the three-number-line visualization of the Chain Rule for $\\sin(x^2)$ (where line 1 is $x$, line 2 is $h = x^2$, and line 3 is $\\sin(h)$), why is the outer derivative evaluated at the unaltered inner function ($\\cos(x^2)$) rather than at $2x$?",
+          "options": {
+            "A": "Because the tiny step on the third line, $d(\\sin h)$, is proportional to the intermediate nudge $dh$ right above it, with a proportionality constant equal to $\\cos(h)$ at the current position $h = x^2$.",
+            "B": "Because the inner function $x^2$ never changes when $x$ is nudged.",
+            "C": "Because $\\cos(2x)$ is always equal to $0$.",
+            "D": "Because the chain rule only applies to the first number line."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D4Q3",
+          "question": "Why is the cancellation of $dh$ in the Chain Rule expression $\\frac{dg}{dh} \\cdot \\frac{dh}{dx} = \\frac{dg}{dx}$ a genuine reflection of reality rather than just a notational trick?",
+          "options": {
+            "A": "Because $dh$ is always equal to $1$.",
+            "B": "Because before taking the limit, $dx$, $dh$, and $dg$ represent actual finite tiny nudges where the intermediate nudge $dh$ genuinely cancels out in the ratio of ratios.",
+            "C": "Because the letter $d$ is a constant variable that can be factored out and deleted.",
+            "D": "Because $g$ and $h$ are inverse functions."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 5,
+      "title": "Exponentials, Proportional Growth & Euler's Number e",
+      "totalWatchTime": "13m 34s",
+      "videos": [
+        {
+          "videoId": 5,
+          "title": "What's so special about Euler's number e? | Chapter 5, Essence of calculus",
+          "duration": "13:34"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D5Q1",
+          "question": "When taking the derivative of $M(t) = 2^t$, which algebraic property of exponents reveals that the derivative must be proportional to $2^t$ itself?",
+          "options": {
+            "A": "The power rule $2^t = t^2$.",
+            "B": "The additive-to-multiplicative property $2^{t + dt} = 2^t \\cdot 2^{dt}$, which lets you factor out $2^t$ completely from the limit expression $\\frac{2^{dt} - 1}{dt}$ so that all the $dt$ dependence becomes a single constant ($\\approx 0.6931$) independent of $t$.",
+            "C": "The property that $2^0 = 0$.",
+            "D": "The rule that exponential functions have a constant slope."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D5Q2",
+          "question": "What uniquely defines Euler's number $e \\approx 2.71828$ in calculus, and what does this mean geometrically for the graph of $f(t) = e^t$?",
+          "options": {
+            "A": "$e$ is the only base whose proportionality constant $\\lim_{dt \\to 0} \\frac{e^{dt} - 1}{dt}$ equals exactly $1$, meaning the slope of the tangent line at any point on the graph of $e^t$ is equal to the height of the graph at that point.",
+            "B": "$e$ is the ratio of a circle's circumference to its diameter, meaning the graph of $e^t$ is a semicircle.",
+            "C": "$e^t$ is the only function whose derivative is $0.6931$.",
+            "D": "$e$ is the only number that cannot be written as a natural logarithm."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D5Q3",
+          "question": "Why does the derivative of $2^t$ carry a mystery constant of $\\approx 0.6931$, and why do scientists usually prefer writing exponential models as $e^{ct}$ instead of $a^t$?",
+          "options": {
+            "A": "Because $2$ can be rewritten as $e^{\\ln(2)}$, making $2^t = e^{\\ln(2)t}$; by the Chain Rule, its derivative brings down $\\ln(2) \\approx 0.6931$. Writing models as $e^{ct}$ makes the constant $c$ directly display the proportionality constant between the variable's size and its rate of change.",
+            "B": "Because bases other than $e$ cannot be differentiated using the Chain Rule.",
+            "C": "Because $0.6931$ is exactly $\\frac{2}{e}$.",
+            "D": "Because $e^{ct}$ grows linearly rather than exponentially."
+          },
+          "correctAnswer": "A"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 6,
+      "title": "Implicit Differentiation & Related Rates",
+      "totalWatchTime": "15m 17s",
+      "videos": [
+        {
+          "videoId": 6,
+          "title": "Implicit differentiation, what's going on here? | Chapter 6, Essence of calculus",
+          "duration": "15:17"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D6Q1",
+          "question": "A $5\\text{-meter}$ ladder leans against a wall with its top at $y = 4\\text{ m}$ and its base at $x = 3\\text{ m}$. If the top slips down at $\\frac{dy}{dt} = -1\\text{ m/s}$, how do we use $x(t)^2 + y(t)^2 = 5^2$ to find how fast the base moves away ($\\frac{dx}{dt}$)?",
+          "options": {
+            "A": "Differentiating both sides with respect to time $t$ via the Chain Rule gives $2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0$; plugging in $x=3, y=4, \\frac{dy}{dt}=-1$ gives $\\frac{dx}{dt} = \\frac{4}{3}\\text{ m/s}$.",
+            "B": "Since the top drops at $1\\text{ m/s}$, the bottom must also move out at $1\\text{ m/s}$.",
+            "C": "We set $2x + 2y = 25$ and solve for $x$.",
+            "D": "The derivative of $5^2$ is $10$, so $\\frac{dx}{dt} = \\frac{10}{3}\\text{ m/s}$."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D6Q2",
+          "question": "In the circle equation $x^2 + y^2 = 25$ (where time $t$ is not involved), what does the expression $2x\\,dx + 2y\\,dy = 0$ actually mean?",
+          "options": {
+            "A": "It measures the area inside the circle of radius $5$.",
+            "B": "Defining $S(x,y) = x^2 + y^2$, any tiny step $(dx, dy)$ in the plane changes $S$ by $dS \\approx 2x\\,dx + 2y\\,dy$; setting $dS = 0$ is the condition that restricts your tiny step to stay on the circle (along the tangent line) where $S$ remains constant at $25$.",
+            "C": "It means $x$ and $y$ must both equal $0$.",
+            "D": "It proves that a circle has no tangent lines."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D6Q3",
+          "question": "How does implicit differentiation allow you to discover the derivative of $y = \\ln(x)$ using only the known derivative of $e^y$?",
+          "options": {
+            "A": "By rewriting $y = \\ln(x)$ as the implicit curve $e^y = x$, taking a tiny step along the curve so that the changes on both sides match ($e^y\\,dy = dx$), and rearranging to get $\\frac{dy}{dx} = \\frac{1}{e^y} = \\frac{1}{x}$.",
+            "B": "By applying the power rule directly to the letters $\\ln$.",
+            "C": "By setting $e^y = 0$ and solving for $dx$.",
+            "D": "By multiplying $e^x$ by $-1$."
+          },
+          "correctAnswer": "A"
+        }
+      ],
+      "challenge": {
+        "type": "checkpoint",
+        "challengeId": "CP2",
+        "title": "Checkpoint Challenge 2: The Multivariable & Implicit Lab",
+        "description": "Put your fluency from Days 4 to 6 to the test with three interconnected analytical tasks.",
+        "requirements": [
+          "Deriving the Quotient Rule from Scratch: Rewrite $\\frac{g(x)}{h(x)}$ as $g(x) \\cdot (h(x))^{-1}$. Combine the Product Rule, the Chain Rule, and the derivative of $\\frac{1}{x}$ to derive the classic Quotient Rule formula, and explain what each term represents in terms of tiny nudges $dg$ and $dh$.",
+          "The Tangled Implicit Curve: For the U-shaped implicit curve $\\sin(x) \\cdot y^2 = x$ from Video 6, use the tiny-step equation $\\sin(x)(2y\\,dy) + y^2\\cos(x)\\,dx = dx$ to solve for the tangent slope formula $\\frac{dy}{dx}$ in terms of $x$ and $y$.",
+          "Discovering the Derivative of $\\arcsin(x)$: Find the derivative of $y = \\arcsin(x)$ by rewriting it as $\\sin(y) = x$, equating the tiny nudges on both sides, and using the Pythagorean identity $\\cos^2(y) + \\sin^2(y) = 1$ to express $\\frac{dy}{dx}$ purely in terms of $x$."
+        ]
+      }
+    },
+    {
+      "day": 7,
+      "title": "Formal Limits, Epsilon-Delta Rigor & L'Hopital's Rule",
+      "totalWatchTime": "18m 23s",
+      "videos": [
+        {
+          "videoId": 7,
+          "title": "Limits, L'Hopital's rule, and epsilon delta definitions | Chapter 7, Essence of calculus",
+          "duration": "18:23"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D7Q1",
+          "question": "Why does the formal textbook definition of a derivative, $\\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$, use the letter $h$ (or $\\Delta x$) instead of $dx$?",
+          "options": {
+            "A": "Because $h$ stands for height on the vertical axis.",
+            "B": "Because notation using $dx$ already has the idea of 'taking the limit as the nudge approaches $0$' built into it; writing $h$ makes it unambiguous that the nudge is an ordinary, finite, non-zero number before the limit is taken.",
+            "C": "Because $dx$ is an infinitely small number equal to $0$, whereas $h$ is always greater than $1$.",
+            "D": "Because $dx$ cannot be used with polynomial functions."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D7Q2",
+          "question": "In the rigorous $(\\epsilon, \\delta)$ definition of a limit, what makes a limit fail to exist at a jump discontinuity (such as a graph that approaches $1$ from the left and $2$ from the right at $h = 0$)?",
+          "options": {
+            "A": "You can pick a sufficiently small output tolerance $\\epsilon$ (such as $\\epsilon = 0.4$) where, no matter how tiny you make the input range $\\delta$ around $0$, the corresponding range of outputs straddles the jump and never shrinks smaller than $1$.",
+            "B": "The input range $\\delta$ becomes negative.",
+            "C": "You are not allowed to choose an $\\epsilon$ smaller than $1$.",
+            "D": "The function is defined at $h = 0$."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D7Q3",
+          "question": "Why does L'Hopital's Rule work when evaluating an indeterminate $\\frac{0}{0}$ limit like $\\lim_{x \\to 1} \\frac{\\sin(\\pi x)}{x^2 - 1}$?",
+          "options": {
+            "A": "Because the derivative of $0$ is $1$.",
+            "B": "Because both graphs cross $0$ at $x = 1$, zooming in a tiny nudge $dx$ away from $x = 1$ means their heights are approximately their derivatives times $dx$: $\\frac{f'(1)\\,dx}{g'(1)\\,dx} = \\frac{-\\pi\\,dx}{2\\,dx}$; the $dx$'s cancel out, leaving the exact ratio of their derivatives, $-\\frac{\\pi}{2}$.",
+            "C": "Because L'Hopital's Rule lets you discover the derivative formula for $\\sin(\\pi x)$ from scratch.",
+            "D": "Because you divide the top and bottom by $x^2$."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 8,
+      "title": "Integration, Antiderivatives & Signed Area",
+      "totalWatchTime": "20m 24s",
+      "videos": [
+        {
+          "videoId": 8,
+          "title": "Integration and the fundamental theorem of calculus | Chapter 8, Essence of calculus",
+          "duration": "20:24"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D8Q1",
+          "question": "In the integral notation $\\int_0^8 v(t)\\,dt$, what two distinct roles does the term $dt$ play before we take the limit as $dt \\to 0$?",
+          "options": {
+            "A": "It represents both the car's maximum speed and the total time of $8$ seconds.",
+            "B": "It is both a multiplicative factor in each thin rectangle's area ($v(t) \\cdot dt$) AND the horizontal spacing between each sampled time step (so shrinking $dt$ makes each rectangle thinner while increasing the total number of rectangles).",
+            "C": "It cancels out the $t$ inside $v(t)$ so the velocity becomes constant.",
+            "D": "It indicates that the derivative of $v(t)$ should be taken."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D8Q2",
+          "question": "Since any function has infinitely many antiderivatives of the form $F(t) + C$ (because adding a constant $C$ shifts the graph vertically without changing its slope), how do we pin down the exact definite integral $\\int_a^b f(t)\\,dt$?",
+          "options": {
+            "A": "We always set $C = 100$.",
+            "B": "We subtract the value of the antiderivative at the bottom bound from its value at the top bound, $F(b) - F(a)$, which ensures the integral starts at $0$ when $b = a$ and causes any added constant $C$ to cancel out.",
+            "C": "We take the second derivative of $F(t)$.",
+            "D": "We multiply $F(b)$ by $F(a)$."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D8Q3",
+          "question": "What happens to an integral when the graph of $v(t)$ dips below the horizontal time axis?",
+          "options": {
+            "A": "The integral becomes undefined because area cannot be negative.",
+            "B": "Velocity is negative (the car is moving backward), so $v(t)\\,dt$ is negative; integrals measure signed area, subtracting any area below the horizontal axis from the area above it.",
+            "C": "The graph automatically flips above the axis.",
+            "D": "The antiderivative becomes $0$."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 9,
+      "title": "Continuous Averages & How Area Relates to Slope",
+      "totalWatchTime": "12m 31s",
+      "videos": [
+        {
+          "videoId": 9,
+          "title": "What does area have to do with slope? | Chapter 9, Essence of calculus",
+          "duration": "12:31"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D9Q1",
+          "question": "How do you transition from taking the finite average of evenly spaced sample heights on $[0, \\pi]$ to finding the exact continuous average height of $\\sin(x)$ on $[0, \\pi]$?",
+          "options": {
+            "A": "With sample spacing $dx$, the number of samples is $\\frac{\\pi}{dx}$; dividing the sum of heights $\\sum \\sin(x)$ by $\\frac{\\pi}{dx}$ rearranges to $\\frac{\\sum \\sin(x)\\,dx}{\\pi}$, which as $dx \\to 0$ becomes the integral divided by the interval width: $\\frac{1}{\\pi}\\int_0^\\pi \\sin(x)\\,dx = \\frac{2}{\\pi}$.",
+            "B": "You add the maximum height ($1$) and minimum height ($0$) and divide by $2$ to get $0.5$.",
+            "C": "You divide $\\sin(\\pi)$ by $\\pi$ to get $0$.",
+            "D": "You multiply the area under $\\sin(x)$ by $\\pi$."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D9Q2",
+          "question": "How does finding the average value of a function $f(x)$ on $[a, b]$ provide a second, intuitive explanation for why integrals and derivatives are inverses?",
+          "options": {
+            "A": "Because $f(x)$ is the slope of its antiderivative $F(x)$ at every point, asking for the 'average value of $f(x)$' on $[a, b]$ is the exact same as asking for the 'average slope of all tangent lines to $F(x)$' on $[a, b]$, which naturally equals the overall rise-over-run slope $\\frac{F(b) - F(a)}{b - a}$ between the two endpoints.",
+            "B": "Because the area of any graph is always equal to its slope at $x = 0$.",
+            "C": "Because the average value of any function is always $0$.",
+            "D": "Because tangent lines are always parallel to the $x$-axis."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D9Q3",
+          "question": "According to Video 9, what 'second sensation' in mathematics and probability should immediately make you think of setting up an integral?",
+          "options": {
+            "A": "Whenever you need to find the tangent line to an implicit curve.",
+            "B": "Whenever you have a concept you understand in a finite context that involves adding up multiple values (like an average), and you want to generalize it to an infinite continuous range of values.",
+            "C": "Whenever a function has a jump discontinuity at $x = 0$.",
+            "D": "Whenever you multiply two constant numbers together."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": {
+        "type": "checkpoint",
+        "challengeId": "CP3",
+        "title": "Checkpoint Challenge 3: The Limit, Area & Average Synthesizer",
+        "description": "Solve three conceptual and analytical problems synthesizing formal limits, definite integrals, and continuous averages from Days 7 to 9.",
+        "requirements": [
+          "Nudge-Based L'Hopital Analysis: Explain why trying to use L'Hopital's Rule to evaluate $\\lim_{h \\to 0} \\frac{\\sin(x+h) - \\sin(x)}{h}$ is circular reasoning ('cheating'). Then, legitimately use tiny-nudge reasoning ($dx$) to evaluate the indeterminate limit $\\lim_{x \\to 0} \\frac{e^{3x} - 1}{\\sin(2x)}$.",
+          "The Car's Journey & Signed Area: Using the velocity function $v(t) = 8t - t^2$ from Video 8, compute the exact distance traveled between $t = 1\\text{ s}$ and $t = 7\\text{ s}$ using the antiderivative $F(t) = 4t^2 - \\frac{1}{3}t^3$. Then, if the car follows $v(t) = 8t - t^2$ from $t = 0$ to $t = 10\\text{ s}$, compute both the signed net displacement and the total physical distance traveled.",
+          "Continuous Average & Mean Value Connection: Using the continuous average formula $\\frac{F(b) - F(a)}{b - a}$ from Video 9, find the exact average value of $f(x) = x^2$ on $[0, 3]$, and find the exact input $x = c$ on $[0, 3]$ where the instantaneous slope matches that average slope."
+        ]
+      }
+    },
+    {
+      "day": 10,
+      "title": "Curvature, Acceleration & Higher-Order Derivatives",
+      "totalWatchTime": "5m 13s",
+      "videos": [
+        {
+          "videoId": 10,
+          "title": "Higher order derivatives | Chapter 10, Essence of calculus",
+          "duration": "5:13"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D10Q1",
+          "question": "What does a positive second derivative ($\\frac{d^2f}{dx^2} > 0$) tell you about the shape of a graph and about the physical motion of a car?",
+          "options": {
+            "A": "The graph is curving downwards, and the car is slamming on its brakes.",
+            "B": "The slope is increasing so the graph curves upwards; for a car, velocity is increasing (positive acceleration), which you feel as the car's seat pushing you forward.",
+            "C": "The graph is a flat horizontal line, and the car is parked.",
+            "D": "The car is moving backward at a constant speed."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D10Q2",
+          "question": "In the second derivative notation $\\frac{d^2f}{dx^2}$, why is the denominator written with $dx^2$?",
+          "options": {
+            "A": "Because taking two tiny steps of size $dx$ produces two changes $df_1$ and $df_2$; the difference between those changes ($d(df)$, or how the change itself changes) is proportional to $(dx)^2$ (e.g., if $dx = 0.01$, $d(df)$ is on the scale of $0.0001$), so you divide by $(dx)^2$.",
+            "B": "Because $d$ is a constant number that gets squared on the top and bottom.",
+            "C": "Because you multiply the first derivative by $x^2$.",
+            "D": "Because the second derivative only works on quadratic functions."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D10Q3",
+          "question": "In physics, what is the third derivative of position with respect to time called, and what does it mean when it is non-zero?",
+          "options": {
+            "A": "Momentum; it means mass is changing.",
+            "B": "Jerk; it means the strength of the acceleration itself is changing.",
+            "C": "Velocity squared; it means the car is moving in a circle.",
+            "D": "Curvature; it means the road is uphill."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 11,
+      "title": "Taylor Polynomials, Factorials & Series Convergence",
+      "totalWatchTime": "21m 55s",
+      "videos": [
+        {
+          "videoId": 11,
+          "title": "Taylor series | Chapter 11, Essence of calculus",
+          "duration": "21:55"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D11Q1",
+          "question": "When building a Taylor polynomial $P(x) = c_0 + c_1 x + c_2 x^2 + c_3 x^3 + \\dots$ to approximate a function $f(x)$ near $x = 0$, why do we divide the $n\\text{-th}$ derivative $f^{(n)}(0)$ by $n!$ (n factorial) to get the coefficient $c_n$?",
+          "options": {
+            "A": "Because taking $n$ successive derivatives of $x^n$ causes the exponents to cascade down via the Power Rule as $1 \\cdot 2 \\cdot 3 \\cdots n = n!$, so dividing by $n!$ cancels out that cascading factor.",
+            "B": "Because $n!$ makes the polynomial degree smaller.",
+            "C": "Because derivatives of trigonometric functions are always multiples of $24$.",
+            "D": "To prevent the lower-order terms from equaling $0$."
+          },
+          "correctAnswer": "A"
+        },
+        {
+          "questionId": "D11Q2",
+          "question": "In the geometric view of an area function $f(x)$ under a curve $f'(x)$, where does the quadratic Taylor term $\\frac{1}{2}f''(a)(x - a)^2$ come from when you step from $a$ to $x$?",
+          "options": {
+            "A": "It is the area of the main rectangle of height $f'(a)$ and width $(x - a)$.",
+            "B": "It is the area of the small triangle sitting on top of the rectangle, whose base is $(x - a)$ and whose height is the slope of the graph ($f''(a)$) times $(x - a)$, giving $\\frac{1}{2}\\text{base} \\cdot \\text{height} = \\frac{1}{2}f''(a)(x - a)^2$.",
+            "C": "It comes from subtracting the lower bound of the integral.",
+            "D": "It represents the radius of convergence of the series."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D11Q3",
+          "question": "What is the difference in convergence behavior between the Taylor series for $e^x$ (around $x = 0$) and the Taylor series for $\\ln(x)$ (around $x = 1$)?",
+          "options": {
+            "A": "Both series diverge for any input $x > 1$.",
+            "B": "The Taylor series for $e^x$ converges to $e^x$ for all inputs $x$ no matter how far from $0$, whereas the Taylor series for $\\ln(x)$ centered at $x = 1$ only converges within a finite radius of convergence (up to $x = 2$) and diverges wildly for inputs $x > 2$.",
+            "C": "The Taylor series for $\\ln(x)$ has only $3$ terms, while $e^x$ has infinitely many.",
+            "D": "$\\ln(x)$ converges everywhere, while $e^x$ only converges between $-1$ and $1$."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 12,
+      "title": "The Transformational View of Derivatives & Fixed-Point Stability",
+      "totalWatchTime": "14m 01s",
+      "videos": [
+        {
+          "videoId": 12,
+          "title": "The other way to visualize derivatives | Chapter 12, Essence of calculus",
+          "duration": "14:01"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D12Q1",
+          "question": "In the 'transformational view' of a function (mapping points from an input number line to an output number line), what does it visually mean around an input $x$ if the derivative is $f'(x) = 6$, $f'(x) = \\frac{1}{2}$, $f'(x) = 0$, or $f'(x) = -4$?",
+          "options": {
+            "A": "$6$ means shifting right by $6$ units; $\\frac{1}{2}$ means shifting right by $0.5$ units; $0$ means no movement; $-4$ means shifting left by $4$ units.",
+            "B": "$6$ means local points get stretched out by a factor of $6$; $\\frac{1}{2}$ means local points get contracted/squished by a factor of $\\frac{1}{2}$; $0$ means a tiny neighborhood gets collapsed toward a single point; $-4$ means the neighborhood is stretched by a factor of $4$ AND flipped in orientation.",
+            "C": "All four represent the height of a parabola above the number line.",
+            "D": "Negative derivatives mean the outputs become imaginary numbers."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D12Q2",
+          "question": "The infinite continued fraction $1 + \\frac{1}{1 + \\frac{1}{1 + \\dots}}$ corresponds to fixed points of $f(x) = 1 + \\frac{1}{x}$, which has two algebraic solutions: the golden ratio $\\phi \\approx 1.618$ and its 'little brother' $-\\frac{1}{\\phi} \\approx -0.618$. Why does repeatedly pressing $1 + \\frac{1}{x}$ on a calculator for almost any starting seed always converge to $\\phi$ and never to $-0.618$?",
+          "options": {
+            "A": "Because calculators cannot compute negative fractions.",
+            "B": "Because at $x = \\phi$, the derivative $f'(\\phi) \\approx -0.38$ has magnitude less than $1$ ($|f'(\\phi)| < 1$), so each iteration contracts nearby points closer to $\\phi$ (stable fixed point); at $x = -0.618$, the derivative has magnitude greater than $1$ ($> 2$), stretching and repelling nearby points away (unstable fixed point).",
+            "C": "Because $-0.618$ is not an actual solution to $x = 1 + \\frac{1}{x}$.",
+            "D": "Because the derivative at $\\phi$ is positive while the derivative at $-0.618$ is negative."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D12Q3",
+          "question": "Why does Grant recommend carrying the transformational view of derivatives forward into advanced math courses beyond single-variable calculus?",
+          "options": {
+            "A": "Because standard $xy$-graphs are never used in high school or college calculus.",
+            "B": "Because in multivariable calculus, complex analysis, and differential geometry, it is often impossible to draw a standard graph of the function, whereas viewing derivatives as local stretching, squishing, and transforming of space generalizes seamlessly.",
+            "C": "Because transformational mapping eliminates the need for limits.",
+            "D": "Because cobweb diagrams only work for linear functions."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": {
+        "type": "capstone",
+        "challengeId": "CAPSTONE-FINAL",
+        "title": "Final Boss Capstone: The 'Invent It Yourself' Calculus Synthesis Challenge",
+        "description": "Synthesize geometric integration, higher-order Taylor polynomial geometry, and transformational fixed-point stability into a cohesive 3-part mathematical investigation.",
+        "sections": [
+          {
+            "sectionName": "Part 1: Slicing the Sphere in 3D",
+            "videosCovered": [1, 8, 9],
+            "tasks": [
+              "Model a sphere of radius $R$ as concentric nested spherical shells of inner radius $r$ (ranging from $0$ to $R$) and tiny thickness $dr$, where each shell has surface area $4\\pi r^2$.",
+              "Set up the definite integral $\\int_0^R 4\\pi r^2\\,dr$ that sums the volumes of all thin shells and use antiderivatives to derive the exact volume of a sphere, $V(R) = \\frac{4}{3}\\pi R^3$.",
+              "Explain using the Fundamental Theorem of Calculus why taking the derivative of a sphere's volume $\\frac{dV}{dR}$ automatically gives its surface area $4\\pi R^2$."
+            ]
+          },
+          {
+            "sectionName": "Part 2: The Geometric Taylor Pendulum & Error Triangle",
+            "videosCovered": [3, 10, 11],
+            "tasks": [
+              "For a swinging pendulum with height function $h(\\theta) = 1 - \\cos(\\theta)$, construct the 4th-degree Taylor polynomial centered at $\\theta = 0$ by matching the value, slope (1st derivative), curvature (2nd derivative), jerk (3rd derivative), and 4th derivative at $\\theta = 0$.",
+              "Using the Area-Under-the-Graph Triangle Intuition from Video 11 (since $h(\\theta) = \\int_0^\\theta \\sin(t)\\,dt$), sketch and label the rectangle and the triangle under the graph of $h'(\\theta) = \\sin(\\theta)$ from $0$ to $\\theta$ that geometrically account for the linear and quadratic Taylor terms."
+            ]
+          },
+          {
+            "sectionName": "Part 3: The Transformational Stability Analyzer (Babylonian Square Root Engine)",
+            "videosCovered": [2, 3, 6, 11, 12],
+            "tasks": [
+              "Analyze the iterative algorithm for computing $\\sqrt{5}$ given by repeatedly applying $g(x) = \\frac{1}{2}\\left(x + \\frac{5}{x}\\right)$.",
+              "Set $x = g(x)$ to solve algebraically for the two fixed points ($x = \\sqrt{5}$ and $x = -\\sqrt{5}$), and compute the derivative $g'(x)$ using your Day 3 rule for $\\frac{d}{dx}\\left(\\frac{1}{x}\\right)$.",
+              "Evaluate $|g'(\\sqrt{5})|$ and use the Transformational View of Derivatives from Video 12 (local stretching, squishing, or collapsing of a neighborhood) together with 2nd-order Taylor series terms to explain why this iteration converges dramatically faster than the Golden Ratio continued fraction $1 + \\frac{1}{x}$."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

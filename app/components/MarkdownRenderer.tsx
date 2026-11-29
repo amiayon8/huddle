@@ -9,6 +9,63 @@ interface MarkdownRendererProps {
   className?: string;
 }
 
+export const MathText: React.FC<{ text: string; className?: string }> = ({
+  text,
+  className = '',
+}) => {
+  const rendered = useMemo(() => {
+    const parts: React.ReactNode[] = [];
+    const mathRegex = /(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g;
+    let lastIndex = 0;
+    let match;
+    let keyCounter = 0;
+
+    while ((match = mathRegex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        parts.push(text.slice(lastIndex, match.index));
+      }
+      const rawMath = match[0];
+      const isBlock = rawMath.startsWith('$$') && rawMath.endsWith('$$');
+      const mathContent = isBlock
+        ? rawMath.slice(2, -2).trim()
+        : rawMath.slice(1, -1).trim();
+
+      try {
+        const html = katex.renderToString(mathContent, {
+          displayMode: isBlock,
+          throwOnError: false,
+        });
+        parts.push(
+          <span
+            key={`math-${keyCounter++}`}
+            className={
+              isBlock
+                ? 'block my-2 overflow-x-auto text-center font-serif'
+                : 'inline-block px-1 py-0.5 rounded bg-[#F2F0E9]/80 dark:bg-[#2D2D2D] font-serif align-middle'
+            }
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        );
+      } catch {
+        parts.push(
+          <code key={`math-err-${keyCounter++}`} className="text-xs">
+            {rawMath}
+          </code>
+        );
+      }
+      lastIndex = match.index + rawMath.length;
+    }
+
+    if (lastIndex < text.length) {
+      parts.push(text.slice(lastIndex));
+    }
+
+    return parts.length > 0 ? parts : text;
+  }, [text]);
+
+  return <span className={className}>{rendered}</span>;
+};
+
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className = '' }) => {
   const renderMathAndText = (text: string) => {
     const parts: React.ReactNode[] = [];

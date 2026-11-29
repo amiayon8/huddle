@@ -20,6 +20,7 @@ import { SettingsModal } from "../components/SettingsModal";
 import { ResetDemoModal } from "../components/ResetDemoModal";
 import { FloatingMascotBadge } from "../components/FloatingMascotBadge";
 import { DailyNudgeModal } from "../components/DailyNudgeModal";
+import { SprintTaskModal } from "../components/SprintTaskModal";
 
 export default function AppPage() {
   const router = useRouter();
@@ -33,6 +34,9 @@ export default function AppPage() {
     isAuthenticated,
     authLoading,
     closeAuthModal,
+    selectedPracticeTask,
+    isPracticeSessionOpen,
+    closePracticeSession,
   } = useHuddle();
 
   useEffect(() => {
@@ -158,6 +162,11 @@ export default function AppPage() {
       <SettingsModal />
       <ResetDemoModal />
       <DailyNudgeModal />
+      <SprintTaskModal
+        task={selectedPracticeTask}
+        isOpen={isPracticeSessionOpen}
+        onClose={closePracticeSession}
+      />
     </div>
   );
 }

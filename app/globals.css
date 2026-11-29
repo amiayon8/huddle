@@ -6,7 +6,6 @@
   /* Typography — Exact Deepstash Stack */
   --font-sans: var(--font-lexend), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   /* Core Brand Surfaces & Ink (Extracted from deepstash.com) */
   --color-brand-paper: #FAFAF9;
@@ -224,7 +223,6 @@ body {
 }
 
 .ds-eyebrow {
-  font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;

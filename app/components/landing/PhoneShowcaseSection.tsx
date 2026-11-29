@@ -196,10 +196,10 @@ export const PhoneShowcaseSection: React.FC = () => {
                     <div className="w-[74%] aspect-[3/4] relative mb-6 rounded-2xl bg-[#FFF6F2] p-4 flex flex-col justify-between shadow-xl overflow-hidden">
                       <div className="space-y-1.5">
                         <span className="inline-block px-2 py-0.5 rounded-full bg-[#F46653] text-white text-[9px] font-extrabold uppercase">
-                          System Architecture
+                          Basic HTML
                         </span>
                         <h4 className="text-sm font-black text-[#1A1A1A] leading-tight">
-                          Distributed Caching & Single-Flight
+                          7-Day Interactive Sprint · 22 Videos
                         </h4>
                       </div>
                       <div className="space-y-1.5">
@@ -264,22 +264,22 @@ export const PhoneShowcaseSection: React.FC = () => {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="ds-eyebrow text-[9px] text-[#F46653]">
-                          ACTIVE 4-DAY SPRINT
+                          ACTIVE 7-DAY SPRINT
                         </span>
                         <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFAE9] text-[#AA6B00] border border-[#FFE2A9]">
-                          <Timer className="w-3 h-3" /> 20m / day
+                          <Timer className="w-3 h-3" /> 43m 18s total
                         </span>
                       </div>
                       <h4 className="text-lg font-black tracking-tight leading-tight">
-                        System Architecture
+                        Basic HTML
                       </h4>
 
                       <div className="space-y-2 pt-1">
                         {[
-                          { day: 1, title: "Probabilistic Cache Expiration", done: true },
-                          { day: 2, title: "Idempotent Event Ingestion", done: true },
-                          { day: 3, title: "Saga Compensation Flows", active: true },
-                          { day: 4, title: "Multi-Region CRDT Audit", done: false },
+                          { day: 1, title: "Core Foundations & First Web Page", done: true },
+                          { day: 2, title: "Typography, Quotes & Color Systems", done: true },
+                          { day: 3, title: "Links, Images, Tables & Lists", active: true },
+                          { day: 4, title: "Semantic Structure & Forms", done: false },
                         ].map((step) => (
                           <div
                             key={step.day}
@@ -339,7 +339,7 @@ export const PhoneShowcaseSection: React.FC = () => {
                             All tests pass
                           </span>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-[#1A1A1A] text-[#6EE7B7] font-mono text-[9.5px] leading-relaxed">
+                        <div className="p-2.5 rounded-xl bg-[#1A1A1A] text-[#6EE7B7] text-[9.5px] leading-relaxed">
                           <div>$ check-singleflight.ts</div>
                           <div className="text-[#2CC8FF]">PASS getWithSingleFlight()</div>
                           <div className="text-[#FEC96B]">PASS stampede_jitter_ttl</div>

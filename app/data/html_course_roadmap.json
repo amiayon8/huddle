@@ -1,0 +1,523 @@
+{
+  "courseMetadata": {
+    "courseTitle": "Basic HTML: 7-Day Interactive Sprint",
+    "targetShowcase": "APICTA Awards Prototype",
+    "totalDays": 7,
+    "totalVideos": 22,
+    "totalWatchTime": "43m 18s",
+    "pedagogicalDesign": {
+      "pacing": "Micro-learning (5 to 9 minutes of video per day)",
+      "assessments": "3 multiple-choice questions after every daily lesson",
+      "milestones": "3 intermediate Checkpoint Challenges (Days 2, 4, 6) and 1 Final Boss Capstone (Day 7)"
+    }
+  },
+  "schedule": [
+    {
+      "day": 1,
+      "title": "Core Foundations & Your First Web Page",
+      "totalWatchTime": "6m 37s",
+      "videos": [
+        {
+          "videoId": 1,
+          "title": "HTML - Introduction",
+          "duration": "3:06"
+        },
+        {
+          "videoId": 2,
+          "title": "HTML - Editors",
+          "duration": "1:23"
+        },
+        {
+          "videoId": 3,
+          "title": "HTML - Elements",
+          "duration": "2:08"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D1Q1",
+          "question": "How does a web browser (like Chrome or Safari) handle HTML tags when displaying a web page?",
+          "options": {
+            "A": "It displays the tags at the top of the page and the content at the bottom.",
+            "B": "It does not display the HTML tags, but uses them to determine how to display the document's content.",
+            "C": "It converts the HTML tags into visible paragraphs automatically.",
+            "D": "It deletes the tags from your text editor once the page loads."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D1Q2",
+          "question": "When saving an HTML file in a simple text editor like Notepad, what is the preferred character encoding to use?",
+          "options": {
+            "A": "ASCII",
+            "B": "HTML-5",
+            "C": "UTF-8",
+            "D": "TXT-8"
+          },
+          "correctAnswer": "C"
+        },
+        {
+          "questionId": "D1Q3",
+          "question": "Which of the following statements about HTML elements and tags is TRUE?",
+          "options": {
+            "A": "HTML tags are strictly case-sensitive and will break if written in uppercase.",
+            "B": "Empty elements like <br> have no content and do not have an end tag.",
+            "C": "Omitting the end tag on a paragraph (</p>) is recommended to save space.",
+            "D": "The <body> element sits outside the <html> root element."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 2,
+      "title": "Element Modifiers & Text Structure",
+      "totalWatchTime": "4m 29s",
+      "videos": [
+        {
+          "videoId": 4,
+          "title": "HTML - Attributes",
+          "duration": "2:07"
+        },
+        {
+          "videoId": 5,
+          "title": "HTML - Headings",
+          "duration": "1:29"
+        },
+        {
+          "videoId": 6,
+          "title": "HTML - Paragraphs",
+          "duration": "0:53"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D2Q1",
+          "question": "Where are HTML attributes always specified, and when MUST you use single quotes around an attribute's value?",
+          "options": {
+            "A": "In the end tag; whenever the attribute is a URL.",
+            "B": "In the start tag; when the attribute value itself contains double quotes.",
+            "C": "Inside the <head> section; when defining image dimensions.",
+            "D": "Between the start and end tags; when using the lang attribute."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D2Q2",
+          "question": "Besides helping readers skim a page, why is it critical to use HTML headings (<h1> through <h6>) properly?",
+          "options": {
+            "A": "Browsers will refuse to load paragraphs if an <h1> is missing.",
+            "B": "Headings automatically translate your page for screen readers.",
+            "C": "Search engines use headings to index the structure and content of your web pages.",
+            "D": "Headings prevent the browser from removing extra spaces in your code."
+          },
+          "correctAnswer": "C"
+        },
+        {
+          "questionId": "D2Q3",
+          "question": "What happens if you press the spacebar ten times and add four empty lines inside a <p> element in your HTML code?",
+          "options": {
+            "A": "The browser automatically removes any extra spaces and extra line breaks when displaying the page.",
+            "B": "The browser displays all ten spaces and creates four new paragraphs.",
+            "C": "The web page displays an error message.",
+            "D": "The text automatically converts into an <h6> heading."
+          },
+          "correctAnswer": "A"
+        }
+      ],
+      "challenge": {
+        "type": "checkpoint",
+        "challengeId": "CP1",
+        "title": "Checkpoint Challenge 1: The Space-Bar Trap",
+        "description": "Build an 'About Me' webpage that demonstrates proper heading hierarchy, attribute quoting, and line-break control inside paragraphs.",
+        "requirements": [
+          "Create a valid index.html file saved with UTF-8 encoding and declare the document language using the lang attribute on the <html> tag.",
+          "Include three ranked levels of headings (<h1>, <h2>, <h3>) with custom font-size or color applied via the style attribute.",
+          "Inside a single <p> element, write a 4-line poem or street address that displays on four separate lines in the browser using <br> tags without starting a new paragraph.",
+          "Attach a tooltip (title attribute) to your <h1> heading that contains double quotation marks inside the tooltip text itself (requiring single quotes around the attribute value, e.g., title='He said \"Hello World\"')."
+        ]
+      }
+    },
+    {
+      "day": 3,
+      "title": "Visual Styling, Semantic Text & Color Systems",
+      "totalWatchTime": "7m 11s",
+      "videos": [
+        {
+          "videoId": 7,
+          "title": "HTML - Styles",
+          "duration": "1:36"
+        },
+        {
+          "videoId": 8,
+          "title": "HTML - Formatting",
+          "duration": "1:55"
+        },
+        {
+          "videoId": 9,
+          "title": "HTML - Comments",
+          "duration": "0:42"
+        },
+        {
+          "videoId": 10,
+          "title": "HTML - Colors",
+          "duration": "2:58"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D3Q1",
+          "question": "Browsers visually display <strong> the same as <b> (bold), and <em> the same as <i> (italic). What is the actual difference between them?",
+          "options": {
+            "A": "<b> and <i> work in all browsers, while <strong> and <em> only work in Chrome.",
+            "B": "<strong> and <em> indicate that the text has semantic importance, whereas <b> and <i> only change the visual style without adding extra importance.",
+            "C": "<b> and <i> can only be used inside headings.",
+            "D": "<strong> and <em> also highlight the background like the <mark> tag."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D3Q2",
+          "question": "Which of the following is the correct syntax rule for writing an HTML comment?",
+          "options": {
+            "A": "An exclamation point is placed in both the opening and closing tags (<!-- comment !-->).",
+            "B": "An exclamation point is placed in the opening tag, but NOT in the closing tag (<!-- comment -->).",
+            "C": "Comments must be wrapped inside a <style> attribute so the browser hides them.",
+            "D": "Comments are displayed at the very bottom of the browser window."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D3Q3",
+          "question": "When working with RGB and RGBA color values, which of the following configurations will produce a shade of gray that is 50% transparent?",
+          "options": {
+            "A": "rgba(255, 0, 0, 50)",
+            "B": "rgba(0, 255, 255, 1.0)",
+            "C": "rgba(120, 120, 120, 0.5) (equal values for all three color sources, and an alpha value halfway between 0.0 and 1.0)",
+            "D": "rgb(#FF, #00, #00)"
+          },
+          "correctAnswer": "C"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 4,
+      "title": "CSS Architecture, Hyperlinks & Media",
+      "totalWatchTime": "8m 58s",
+      "videos": [
+        {
+          "videoId": 11,
+          "title": "HTML - CSS",
+          "duration": "2:05"
+        },
+        {
+          "videoId": 12,
+          "title": "HTML - Links",
+          "duration": "3:16"
+        },
+        {
+          "videoId": 13,
+          "title": "HTML - Images",
+          "duration": "3:37"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D4Q1",
+          "question": "What are the strict rules for creating and using an External CSS stylesheet?",
+          "options": {
+            "A": "It must be placed inside the <body> tag and saved as an .html file.",
+            "B": "It must be linked in the <head> section, saved with a .css extension, and must NOT contain any HTML code.",
+            "C": "It can only style one single HTML element at a time.",
+            "D": "It requires the src attribute inside a <style> tag."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D4Q2",
+          "question": "How do you turn an image into a clickable link that opens the destination URL in a brand-new browser tab?",
+          "options": {
+            "A": "Put an <a> tag inside an <img> tag and set href=\"_blank\".",
+            "B": "Wrap the <img> element inside an <a> element, and add target=\"_blank\" to the <a> tag.",
+            "C": "Add target=\"_self\" directly to the <img> tag.",
+            "D": "Use the CSS float property on the <a> tag."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D4Q3",
+          "question": "Why does HTML require the alt attribute on images, and why should you always specify width and height?",
+          "options": {
+            "A": "alt makes the image load faster; width and height make it animated.",
+            "B": "alt provides fallback text for slow connections/screen readers (and is required for validation); specifying width and height prevents the page from flickering while the image loads.",
+            "C": "alt sets the tooltip when hovering; width and height compress the image file size.",
+            "D": "Without them, images cannot be stored in a subfolder."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": {
+        "type": "checkpoint",
+        "challengeId": "CP2",
+        "title": "Checkpoint Challenge 2: The Scientific Product Card",
+        "description": "Build a styled product showcase page combining Internal CSS, semantic text formatting, color formats, and clickable floating media.",
+        "requirements": [
+          "Style the page using an Internal CSS <style> block inside the <head> using Hex (#), RGB, and RGBA colors.",
+          "Include a chemical or mathematical formula using subscript (<sub>) and a footnote reference using superscript (<sup>).",
+          "Display a promotional price comparison using <del> for the original price and <mark> for the discounted price.",
+          "Embed a product image referencing a subfolder path (e.g., images/product.jpg) that floats to the right of a paragraph (float: right), specifies explicit width/height and required alt text, and is wrapped in an <a> tag that opens an external link in a new tab (target=\"_blank\").",
+          "Document your code with at least one hidden HTML comment (<!-- ... -->)."
+        ]
+      }
+    },
+    {
+      "day": 5,
+      "title": "Data Structuring & Page Flow (Tables, Lists & Display Types)",
+      "totalWatchTime": "5m 07s",
+      "videos": [
+        {
+          "videoId": 14,
+          "title": "HTML - Tables",
+          "duration": "2:25"
+        },
+        {
+          "videoId": 15,
+          "title": "HTML - Lists",
+          "duration": "1:32"
+        },
+        {
+          "videoId": 16,
+          "title": "HTML - Block and Inline",
+          "duration": "1:10"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D5Q1",
+          "question": "When you add a CSS border to a table, it displays double borders by default. Which CSS property merges them into a single border, and which attribute lets a cell stretch across multiple columns?",
+          "options": {
+            "A": "border-single and rowspan",
+            "B": "border-collapse and colspan",
+            "C": "padding and table-span",
+            "D": "text-align and th"
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D5Q2",
+          "question": "How do you create an ordered list that numbers its items with uppercase Roman numerals (I, II, III) instead of standard numbers (1, 2, 3)?",
+          "options": {
+            "A": "Use the <ul> tag with style=\"list-style-type: square;\".",
+            "B": "Use the <ol> tag with <li> items, and apply the CSS property list-style-type: upper-roman;.",
+            "C": "Use the <tr> tag with upper-alpha.",
+            "D": "Wrap each list item in a <th> tag."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D5Q3",
+          "question": "What is the core layout difference between a Block element (like <div>, <p>, or <table>) and an Inline element (like <span>, <a>, or <img>)?",
+          "options": {
+            "A": "Block elements only take up as much space as necessary, while Inline elements stretch the full width.",
+            "B": "Block elements always start on a new line and stretch out to take up the full width available, whereas Inline elements do not start on a new line and only take up as much width as necessary.",
+            "C": "Inline elements cannot be placed inside Block elements.",
+            "D": "Block elements cannot be styled with CSS."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": null
+    },
+    {
+      "day": 6,
+      "title": "Precision Targeting, Bookmarks & Embedded Frames",
+      "totalWatchTime": "5m 35s",
+      "videos": [
+        {
+          "videoId": 17,
+          "title": "HTML - Classes",
+          "duration": "1:38"
+        },
+        {
+          "videoId": 18,
+          "title": "HTML - Id",
+          "duration": "2:21"
+        },
+        {
+          "videoId": 19,
+          "title": "HTML - Iframes",
+          "duration": "1:36"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D6Q1",
+          "question": "How can an <h1> element belong to both the 'my-group' class and the 'main' class at the same time, and how do you select a class in CSS?",
+          "options": {
+            "A": "Write class=\"my-group, main\" and select it in CSS with #my-group.",
+            "B": "Separate the class names with a space inside the attribute (class=\"my-group main\") and select them in CSS using a dot (.my-group and .main).",
+            "C": "Add two separate class attributes to the same <h1> tag.",
+            "D": "Only <p> elements can have classes; <h1> elements cannot share a class with <p> elements."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D6Q2",
+          "question": "Which of the following violates the strict rules of the HTML id attribute?",
+          "options": {
+            "A": "Using an id to create a scrollable bookmark link on a long page.",
+            "B": "Selecting an id in CSS using a hashtag (#).",
+            "C": "Giving two different elements on the same page the exact same id, or including spaces inside an id value.",
+            "D": "Accessing the element in JavaScript using getElementById."
+          },
+          "correctAnswer": "C"
+        },
+        {
+          "questionId": "D6Q3",
+          "question": "How do you make a standard HTML link (<a>) load its webpage directly inside an <iframe> on your page?",
+          "options": {
+            "A": "Put the <a> tag inside the <iframe> tag.",
+            "B": "Set the target attribute of the <a> link to match the name attribute of the <iframe>.",
+            "C": "Remove the iframe's border using CSS border: none;.",
+            "D": "Give both the <a> tag and the <iframe> the same id."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": {
+        "type": "checkpoint",
+        "challengeId": "CP3",
+        "title": "Checkpoint Challenge 3: The Split-Screen Documentation Hub",
+        "description": "Create an interactive single-page documentation hub featuring complex tables, bookmark navigation, multi-class styling, and an iframe content loader.",
+        "requirements": [
+          "Build a schedule table using <table>, <tr>, <th>, and <td> that uses both colspan and rowspan to merge cells, styled with border-collapse: collapse and cell padding.",
+          "Create a top navigation bar using inline <a> links that jump to specific #id bookmark sections down the page.",
+          "Style multiple headings and paragraphs simultaneously using shared multi-class attributes (e.g., class=\"card highlight\").",
+          "Embed a borderless <iframe> with name=\"doc-viewer\" and create an unordered list (<ul>) of links whose target=\"doc-viewer\" attribute loads pages directly inside the iframe."
+        ]
+      }
+    },
+    {
+      "day": 7,
+      "title": "Dynamic Interactivity, Metadata & User Input Forms",
+      "totalWatchTime": "5m 21s",
+      "videos": [
+        {
+          "videoId": 20,
+          "title": "HTML - JavaScript",
+          "duration": "1:35"
+        },
+        {
+          "videoId": 21,
+          "title": "HTML - Head",
+          "duration": "1:23"
+        },
+        {
+          "videoId": 22,
+          "title": "HTML - Forms",
+          "duration": "2:23"
+        }
+      ],
+      "quiz": [
+        {
+          "questionId": "D7Q1",
+          "question": "In JavaScript, how do you select an HTML element with id=\"demo\" and dynamically change its text content to \"Hello JavaScript!\"?",
+          "options": {
+            "A": "document.getClass(\"demo\").text = \"Hello JavaScript!\";",
+            "B": "document.getElementById(\"demo\").innerHTML = \"Hello JavaScript!\";",
+            "C": "<script src=\"demo\">Hello JavaScript!</script>",
+            "D": "style.getElementById(\"#demo\") = \"Hello JavaScript!\";"
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D7Q2",
+          "question": "Which statement accurately describes the <head> element and the <title> element inside it?",
+          "options": {
+            "A": "The <head> element is placed inside the <body> and displays the biggest heading on the page.",
+            "B": "The <head> is placed between <html> and <body> to hold metadata not shown directly on the page; <title> sets the text in the browser tab, favorites list, and search engine results.",
+            "C": "The <head> element is only used when you have a <form> on the page.",
+            "D": "Everything inside the <head> is rendered in bold at the top of the website."
+          },
+          "correctAnswer": "B"
+        },
+        {
+          "questionId": "D7Q3",
+          "question": "When building an HTML <form>, how should you choose between <input type=\"radio\">, <input type=\"checkbox\">, <select>, and <textarea>?",
+          "options": {
+            "A": "Use checkbox to force the user to pick only one choice, and radio for multiple choices.",
+            "B": "Use radio for selecting one option from many, checkbox for selecting multiple options, <select> for a drop-down list, and <textarea> for multi-line text comments.",
+            "C": "Use <textarea> for submit buttons and <select> for single-line name fields.",
+            "D": "All four do the exact same thing and only differ in color."
+          },
+          "correctAnswer": "B"
+        }
+      ],
+      "challenge": {
+        "type": "capstone",
+        "challengeId": "CAPSTONE-FINAL",
+        "title": "Final Boss Capstone: The ByteBurger Interactive Smart-Order & Live Preview Portal",
+        "description": "Synthesize every concept from Videos 1 to 22 into a functional, interactive restaurant storefront and order portal.",
+        "sections": [
+          {
+            "sectionName": "1. Document Architecture & Metadata",
+            "videosCovered": [1, 2, 3, 9, 11, 21],
+            "tasks": [
+              "Set up a complete HTML document with <!DOCTYPE html>, <html lang=\"en\">, <head> (with UTF-8 charset and a descriptive <title>), and <body>.",
+              "Document each major section of the code using <!-- HTML Comments -->.",
+              "Configure an Internal CSS <style> sheet in the <head> using Hex, RGB, and semi-transparent RGBA color values, alongside at least one inline style override."
+            ]
+          },
+          {
+            "sectionName": "2. Quick-Jump Bookmark Navigation & Hero Banner",
+            "videosCovered": [4, 5, 6, 8, 12, 16, 17, 18],
+            "tasks": [
+              "Create a top navigation bar using inline <a> links that jump via #id bookmarks to #menu-section, #nutrition-preview, and #order-form.",
+              "Build a hero promo banner utilizing <strong>, <em>, <mark>, <del> (for a slashed price), and <sup> (for a trademark or footnote symbol)."
+            ]
+          },
+          {
+            "sectionName": "3. The Menu Comparison Matrix & Prep Guide",
+            "videosCovered": [14, 15, 17],
+            "tasks": [
+              "Construct a menu table (<table>, <tr>, <th>, <td>) styled with border-collapse: collapse, cell padding, and centered text.",
+              "Use colspan for a category header banner across the top of the table and rowspan to group 'Combo Deals' across multiple rows.",
+              "Add an ordered list (<ol>) with uppercase Roman numerals (list-style-type: upper-roman) for order preparation steps, and an unordered list (<ul>) with square bullets for allergy warnings."
+            ]
+          },
+          {
+            "sectionName": "4. The Embedded Iframe Preview Box",
+            "videosCovered": [12, 13, 19],
+            "tasks": [
+              "Embed a borderless <iframe> (style=\"border:none;\") with name=\"preview-frame\".",
+              "Place two food thumbnail images (<img> with required alt text, width, and height) wrapped in <a> tags with target=\"preview-frame\" so clicking a thumbnail loads its preview inside the iframe."
+            ]
+          },
+          {
+            "sectionName": "5. The Complete Order Form",
+            "videosCovered": [22],
+            "tasks": [
+              "Build an HTML <form> containing a single-line text field (<input type=\"text\">) for the customer's name.",
+              "Add radio buttons (<input type=\"radio\">) to select exactly one main burger patty.",
+              "Add checkboxes (<input type=\"checkbox\">) to select multiple toppings.",
+              "Include a drop-down list (<select> and <option>) to choose a pickup time.",
+              "Include a multi-line <textarea> for special cooking instructions and a submit button (<input type=\"submit\">)."
+            ]
+          },
+          {
+            "sectionName": "6. Live JavaScript Order Status & Theme Toggler",
+            "videosCovered": [20],
+            "tasks": [
+              "Write a <script> block using document.getElementById() triggered by an interactive button.",
+              "Dynamically update the innerHTML of an order-status banner from 'Status: Waiting for Order...' to 'Status: Chef is grilling your order!'.",
+              "Dynamically modify the CSS .style (text color and font size) of the status banner.",
+              "Dynamically swap the src attribute of a kitchen status image from a static icon to an 'Order Ready!' animated GIF."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -167,25 +167,25 @@ Return strictly valid JSON with this schema:
   ]
 }`;
     } else if (step === 5) {
-      prompt = `The user has:
-- Favourite Subject(s): "${selectedSubjects}"
-- Hobbies: "${selectedHobbies}"
-- Age: "${selectedAge}"
-- Target Profession: "${selectedProfession}"
-
-Generate Question 5 asking which skill(s) they want to start with for their first 4-day sprint.
-Provide 5-6 technical skills tailored to help them achieve "${selectedProfession}".
-Return strictly valid JSON with this schema:
-{
-  "question": "Which skill do you want to start with?",
-  "subtitle": "Select 1 or more focus areas. Spark will construct your daily 15-20 min practice sprint.",
-  "mascotEmotion": "success",
-  "mascotNote": "Spark's guidance on taking daily steps to build proof",
-  "isMultiple": true,
-  "options": [
-    { "id": "string", "title": "string", "desc": "string", "badge": "string" }
-  ]
-}`;
+      const { COURSES } = await import("../../lib/courseCatalog");
+      return NextResponse.json({
+        success: true,
+        data: {
+          question: "Which course do you want to start with?",
+          subtitle:
+            "Choose between Basic HTML (7 days) and Essence of Calculus (12 days). You can switch courses anytime.",
+          mascotEmotion: "success",
+          mascotNote:
+            "Both courses include structured daily video playlists, multiple-choice quizzes, checkpoints, and a final capstone.",
+          isMultiple: false,
+          options: COURSES.map((c) => ({
+            id: c.id,
+            title: c.courseMetadata.courseTitle,
+            desc: `${c.courseMetadata.pedagogicalDesign.pacing} · ${c.courseMetadata.pedagogicalDesign.milestones}`,
+            badge: c.badge,
+          })),
+        },
+      });
     }
 
     if (apiKey && prompt) {

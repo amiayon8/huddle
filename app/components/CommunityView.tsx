@@ -46,7 +46,7 @@ export const CommunityView: React.FC = () => {
   const [copiedPostId, setCopiedPostId] = useState<string | null>(null);
 
   const [newPostCommunityId, setNewPostCommunityId] = useState<string>(
-    communities[0]?.id || "comm-arch",
+    communities[0]?.id || "general",
   );
   const [newPostCategory, setNewPostCategory] = useState<
     "discussion" | "question" | "idea" | "showcase"
@@ -172,9 +172,8 @@ export const CommunityView: React.FC = () => {
             </span>
           </h1>
           <p className="text-xs sm:text-sm font-medium text-[#4A5565] dark:text-[#D1D5DC] mt-2 max-w-2xl leading-relaxed">
-            Join topic-focused engineering communities, ask architectural
-            questions, debate trade-offs, and share real-world implementation
-            ideas.
+            Join study discussions, ask questions about lessons, and share notes
+            with peers learning Basic HTML or Essence of Calculus.
           </p>
         </div>
 
@@ -208,6 +207,11 @@ export const CommunityView: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {communities.length === 0 ? (
+            <div className="col-span-full p-6 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border border-black/8 dark:border-white/10 text-xs font-medium text-[#6A7282] dark:text-[#99A1AF] text-center">
+              No community rooms yet. Start a discussion below to ask questions about Basic HTML or Essence of Calculus.
+            </div>
+          ) : null}
           {communities.map((community) => {
             const isSelected = selectedCommunityId === community.id;
 
@@ -264,7 +268,7 @@ export const CommunityView: React.FC = () => {
                     <Users className="w-3 h-3" />
                     <span>{community.memberCount} members</span>
                   </span>
-                  <span className="font-mono text-[10px]">
+                  <span className="text-[10px]">
                     {community.tags[0]}
                   </span>
                 </div>
@@ -405,7 +409,7 @@ export const CommunityView: React.FC = () => {
                       {post.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#FAFAF9] dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC] border border-black/10 dark:border-white/10"
+                          className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAFAF9] dark:bg-[#222222] text-[#4A5565] dark:text-[#D1D5DC] border border-black/10 dark:border-white/10"
                         >
                           #{tag}
                         </span>
@@ -478,7 +482,7 @@ export const CommunityView: React.FC = () => {
                                     {reply.authorHandle}
                                   </span>
                                 </div>
-                                <span className="text-[10px] font-mono text-[#6A7282] dark:text-[#99A1AF]">
+                                <span className="text-[10px] text-[#6A7282] dark:text-[#99A1AF]">
                                   {reply.createdAt}
                                 </span>
                               </div>
@@ -619,7 +623,7 @@ export const CommunityView: React.FC = () => {
                   value={newPostTags}
                   onChange={(e) => setNewPostTags(e.target.value)}
                   placeholder="e.g. PostgreSQL, CDC, Microservices"
-                  className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-mono"
+                  className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-xs"
                 />
               </div>
 

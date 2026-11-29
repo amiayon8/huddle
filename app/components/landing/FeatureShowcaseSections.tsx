@@ -27,7 +27,7 @@ export const FeatureShowcaseSections: React.FC = () => {
       textClass: "text-[#1A1A1A] dark:text-[#FAFAF9]",
       visual: (
         <div className="w-full space-y-2.5 px-2">
-          {["Day 1: Mental Model", "Day 2: Build Module", "Day 3: RFC Audit"].map(
+          {["Day 1: Core Foundations", "Day 2: Checkpoint Challenge", "Day 7: ByteBurger Capstone"].map(
             (item, idx) => (
               <motion.div
                 key={item}
@@ -47,44 +47,44 @@ export const FeatureShowcaseSections: React.FC = () => {
       detailText: (
         <p>
           Passive playlists create an illusion of competence.{" "}
-          <b>Huddle structures every skill into 4 concrete builds</b> in 15 to 25
-          minutes a day so every session produces an <i>artifact you can verify</i>.
+          <b>Huddle structures each course into daily lessons and checkpoints</b>{" "}
+          with video playlists and concept checks right inside every day.
         </p>
       ),
     },
     {
-      title: "Ship verifiable proof",
-      description: "Code checks, RFCs, and peer-ready engineering artifacts.",
+      title: "Interactive concept checks",
+      description: "Daily multiple-choice questions after every single lesson.",
       bgClass: "bg-[#FAF0FF] dark:bg-[#1E1626]",
       textClass: "text-[#1A1A1A] dark:text-[#FAFAF9]",
       visual: (
-        <div className="w-full p-4 rounded-2xl bg-[#1A1A1A] text-white border-2 border-black/20 font-mono text-[11px] space-y-2 shadow-md">
+        <div className="w-full p-4 rounded-2xl bg-[#1A1A1A] text-white border-2 border-black/20 text-[11px] space-y-2 shadow-md">
           <div className="flex items-center gap-2 text-[#AC7BF6]">
             <Terminal className="w-4 h-4" />
-            <span>workbench-verify.ts</span>
+            <span>checkpoint-check.html</span>
           </div>
-          <div className="text-[#6EE7B7]">PASS deterministic_ttl_jitter</div>
-          <div className="text-[#2CC8FF]">PASS idempotent_outbox_lock</div>
+          <div className="text-[#6EE7B7]">✓ 3 MCQs per HTML lesson</div>
+          <div className="text-[#2CC8FF]">✓ KaTeX intuition checks in Calculus</div>
           <motion.div
             animate={{ opacity: [0.4, 1, 0.4] }}
             transition={{ duration: 2, repeat: Infinity }}
             className="text-[#FEC96B]"
           >
-            Proof Saved → Growth Map
+            Progress Saved → Growth Map
           </motion.div>
         </div>
       ),
       detailText: (
         <p>
-          Don&apos;t just check a box. Practice inside interactive{" "}
-          <b>Code Workbenches, Architecture Decisions, and RFC Audits</b> that
-          build a verified public engineering portfolio automatically.
+          Reinforce every video immediately. Answer{" "}
+          <b>2 to 3 multiple-choice checks</b> per day and complete{" "}
+          <b>hands-on Checkpoints and Final Boss Capstones</b>.
         </p>
       ),
     },
     {
-      title: "Zero-penalty momentum",
-      description: "On-call or busy day? Your sprint reshuffles cleanly.",
+      title: "Flexible pacing",
+      description: "Need to pause or revisit a day? Jump to any module anytime.",
       bgClass: "bg-[#FFFBE7] dark:bg-[#241E11]",
       textClass: "text-[#1A1A1A] dark:text-[#FAFAF9]",
       visual: (
@@ -104,48 +104,36 @@ export const FeatureShowcaseSections: React.FC = () => {
             ))}
           </div>
           <div className="px-3 py-2 rounded-xl bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 text-[11px] font-bold text-center">
-            Reshuffled seamlessly • 0 shame
+            Switch HTML (7d) ↔ Calculus (12d) anytime
           </div>
         </div>
       ),
       detailText: (
         <p>
-          Gamified countdown streaks punish real working engineers.{" "}
-          <b>Huddle decouples progress from calendar guilt</b>—click Reshuffle
-          anytime and continue right where you left off.
+          Learn without calendar pressure.{" "}
+          <b>Switch seamlessly between Basic HTML and Essence of Calculus</b> or
+          review any previous day&apos;s playlist and quiz whenever you need.
         </p>
       ),
     },
     {
-      title: "Build in tight squads",
-      description: "4-person accountability crews & architecture forums.",
+      title: "Checkpoint & Capstone Builds",
+      description: "3 checkpoints + 1 Final Boss Capstone in every roadmap.",
       bgClass: "bg-[#FFF5F8] dark:bg-[#24141C]",
       textClass: "text-[#1A1A1A] dark:text-[#FAFAF9]",
       visual: (
         <div className="w-full space-y-2.5 px-2">
-          <div className="flex -space-x-3 justify-center">
-            {["avatar-1.svg", "avatar-2.svg", "avatar-3.svg", "avatar-4.svg"].map(
-              (av) => (
-                <img
-                  key={av}
-                  src={`/avatars/${av}`}
-                  alt=""
-                  className="w-11 h-11 rounded-full border-2 border-white dark:border-[#1A1A1A] bg-[#F2F0E9]"
-                />
-              ),
-            )}
-          </div>
           <div className="p-3 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 text-[11px] font-bold flex items-center gap-2">
             <Users className="w-4 h-4 text-[#D03075] shrink-0" />
-            <span>Standup synced • Cache CDC RFC ready</span>
+            <span>ByteBurger Portal &amp; Invent-It Calculus Capstone</span>
           </div>
         </div>
       ),
       detailText: (
         <p>
-          Solo sprints stall out. Pair up inside{" "}
-          <b>4-person Squads</b> for standup check-ins and team blueprints, and
-          join topic-focused <b>Engineering Communities</b>.
+          Build cumulative mastery through{" "}
+          <b>Days 2, 4, 6 &amp; 7 in Basic HTML</b> and{" "}
+          <b>Days 3, 6, 9 &amp; 12 in Essence of Calculus</b>.
         </p>
       ),
     },
@@ -153,8 +141,8 @@ export const FeatureShowcaseSections: React.FC = () => {
 
   const assetCards: FlipCardData[] = [
     {
-      title: "4-Day Guided Sprints",
-      description: "Stepping-stone sprints calibrated to your schedule.",
+      title: "7-Day & 12-Day Tracks",
+      description: "Focused micro-learning HTML and visual calculus deep-dives.",
       bgClass: "bg-[#FFD8CD] dark:bg-[#2B1916]",
       textClass: "text-[#1A1A1A] dark:text-[#FAFAF9]",
       visual: (
@@ -169,7 +157,7 @@ export const FeatureShowcaseSections: React.FC = () => {
                   : "bg-white/70 dark:bg-[#1A1A1A]/70 border-black/10 dark:border-white/10 opacity-75"
               }`}
             >
-              <span>Day {d} Sprint</span>
+              <span>Day {d} Module</span>
               <CheckCircle2
                 className={`w-4 h-4 ${
                   d <= 2 ? "text-[#00B875]" : "text-[#99A1AF]"
@@ -181,7 +169,10 @@ export const FeatureShowcaseSections: React.FC = () => {
       ),
       detailText: (
         <p>
-          Stop juggling 40-hour courses. <b>Huddle breaks each discipline into focused 4-day milestones</b> with built-in videos, reading guides, and hands-on verification.
+          Choose between{" "}
+          <b>Basic HTML: 7-Day Interactive Sprint (43m 18s total)</b> or{" "}
+          <b>Essence of Calculus: 12-Day Deep-Dive (3h 17m 23s total)</b> with
+          step-by-step quizzes and challenges.
         </p>
       ),
     },
@@ -203,7 +194,7 @@ export const FeatureShowcaseSections: React.FC = () => {
           }`}
         >
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-mono uppercase font-bold opacity-70">
+            <span className="text-[11px] uppercase font-bold opacity-70">
               {previewDark ? "Charcoal Dark" : "Warm Paper"}
             </span>
             {previewDark ? (
@@ -268,18 +259,18 @@ export const FeatureShowcaseSections: React.FC = () => {
       ),
     },
     {
-      title: "Code & RFC Workbench",
-      description: "Interactive tests, design trade-offs & architectural audits.",
+      title: "Challenge & HTML Preview",
+      description: "Interactive concept checks, checkpoints & live HTML preview.",
       bgClass: "bg-[#ECFFF5] dark:bg-[#12241B]",
       textClass: "text-[#1A1A1A] dark:text-[#FAFAF9]",
       visual: (
         <div className="w-full p-4 rounded-2xl bg-white dark:bg-[#1A1A1A] border-2 border-[#6EE7B7] dark:border-[#00B875]/40 space-y-2 shadow-sm">
           <div className="flex items-center gap-2 text-[#007438] dark:text-[#6EE7B7] text-xs font-black">
             <Code2 className="w-4 h-4" />
-            <span>Interactive Workbench</span>
+            <span>Checkpoint &amp; Quiz Runner</span>
           </div>
-          <div className="text-[11px] font-mono text-[#4A5565] dark:text-[#D1D5DC]">
-            3 / 3 assertions verified ✓
+          <div className="text-[11px] text-[#4A5565] dark:text-[#D1D5DC]">
+            ByteBurger Smart-Order Portal ✓
           </div>
           <div className="h-2 rounded-full bg-[#ECFFF5] dark:bg-[#222222] overflow-hidden">
             <motion.div
@@ -292,15 +283,15 @@ export const FeatureShowcaseSections: React.FC = () => {
       ),
       detailText: (
         <p>
-          Write real code in the Code Workbench, evaluate architecture
-          trade-offs, and review production RFC checklists before logging your
-          completed sprint artifact.
+          Test your HTML markup directly in a sandboxed preview and walk
+          through every Checkpoint requirement and Final Capstone task inside
+          the sprint modal.
         </p>
       ),
     },
     {
       title: "Spark AI Copilot",
-      description: "Context-aware mentor inside every sprint & onboarding.",
+      description: "Course-aware study guide for Basic HTML & Essence of Calculus.",
       bgClass: "bg-[#FFFAE9] dark:bg-[#241E11]",
       textClass: "text-[#1A1A1A] dark:text-[#FAFAF9]",
       visual: (
@@ -313,14 +304,15 @@ export const FeatureShowcaseSections: React.FC = () => {
             className="w-24 h-24 object-contain drop-shadow-md"
           />
           <div className="px-3.5 py-2 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-[#FFE2A9] text-[11px] font-bold text-center">
-            Personalized analogies & roadmaps
+            HTML hints &amp; geometric calculus analogies
           </div>
         </div>
       ),
       detailText: (
         <p>
-          Ask Spark anytime inside the drawer for slide critiques, architecture
-          feedback, custom topic roadmaps, or step-by-step sprint unblockers.
+          Ask Spark anytime inside the drawer for help with HTML attributes,
+          forms, media tags, derivatives, chain rule diagrams, or checkpoint
+          tasks.
         </p>
       ),
     },

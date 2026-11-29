@@ -296,7 +296,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
   const renderCellValue = (colName: string, val: any, rowId?: string) => {
     if (val === null || val === undefined) {
       return (
-        <span className="text-[#99A1AF] italic font-mono text-[11px]">
+        <span className="text-[#99A1AF] italic text-[11px]">
           null
         </span>
       );
@@ -332,7 +332,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
               data: val,
             })
           }
-          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] hover:bg-[#FFECE6] font-mono text-[10px] font-bold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] hover:bg-[#FFECE6] text-[10px] font-bold transition-colors cursor-pointer"
         >
           <Code2 className="w-3 h-3" />
           <span>{label}</span>
@@ -342,7 +342,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
 
     if (lowerCol.includes("email")) {
       return (
-        <span className="font-mono text-[#1A1A1A] dark:text-[#FAFAF9]">
+        <span className="text-[#1A1A1A] dark:text-[#FAFAF9]">
           {maskEmail(strVal, rowId)}
         </span>
       );
@@ -355,7 +355,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
     ) {
       return (
         <span
-          className="font-mono text-[#6A7282] dark:text-[#99A1AF]"
+          className="text-[#6A7282] dark:text-[#99A1AF]"
           title={strVal}
         >
           {maskId(strVal, rowId)}
@@ -371,7 +371,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
       const parsedDate = new Date(strVal);
       if (!isNaN(parsedDate.getTime())) {
         return (
-          <span className="font-mono text-[#6A7282] dark:text-[#99A1AF] text-[11px]" title={strVal}>
+          <span className="text-[#6A7282] dark:text-[#99A1AF] text-[11px]" title={strVal}>
             {parsedDate.toLocaleDateString()} {parsedDate.toLocaleTimeString()}
           </span>
         );
@@ -497,7 +497,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
       <div className="p-5 rounded-[28px] bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 shadow-soft space-y-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-3 border-b-2 border-black/8 dark:border-white/10">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
+            <span className="text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
               public.{tableData.table}
             </span>
             <span className="text-[11px] text-[#6A7282] dark:text-[#99A1AF] font-semibold">
@@ -574,7 +574,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
                       key={rowId}
                       className="hover:bg-[#FFF6F2]/60 dark:hover:bg-[#222222]/60 transition-colors"
                     >
-                      <td className="py-2.5 px-3 text-center text-[#6A7282] font-mono text-[10px]">
+                      <td className="py-2.5 px-3 text-center text-[#6A7282] text-[10px]">
                         {idx + 1}
                       </td>
                       {tableData.columns.map((col) => (
@@ -597,7 +597,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
             <div className="flex items-center justify-between pb-3 border-b-2 border-black/8 dark:border-white/10">
               <div className="flex items-center gap-2">
                 <Code2 className="w-4 h-4 text-[#F46653]" />
-                <h3 className="text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9] font-mono">
+                <h3 className="text-sm font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                   {inspectingJson.title}
                 </h3>
               </div>
@@ -610,7 +610,7 @@ export const DatabaseExplorerView: React.FC<DatabaseExplorerViewProps> = ({
             </div>
 
             <div className="flex-1 overflow-y-auto rounded-2xl bg-[#1A1A1A] p-4 border border-black/15">
-              <pre className="font-mono text-xs text-[#2CC8FF] overflow-x-auto leading-relaxed">
+              <pre className="text-xs text-[#2CC8FF] overflow-x-auto leading-relaxed">
                 {JSON.stringify(inspectingJson.data, null, 2)}
               </pre>
             </div>

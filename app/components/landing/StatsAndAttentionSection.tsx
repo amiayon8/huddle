@@ -30,12 +30,12 @@ export const StatsBarSection: React.FC = () => {
           <div className="flex-1 text-center w-full xl:w-auto min-w-0 xl:text-left xl:pl-8 2xl:pl-16">
             <div className="flex items-center justify-center xl:justify-start gap-3 mb-2">
               <div className="w-3.5 h-3.5 rounded-full animate-pulse bg-[#F46653]" />
-              <span className="font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#6A7282] dark:text-[#99A1AF]">
-                Sprint Cadence
+              <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#6A7282] dark:text-[#99A1AF]">
+                Combined Duration
               </span>
             </div>
             <p className="font-black tracking-tighter text-5xl sm:text-6xl 2xl:text-7xl truncate text-[#1A1A1A] dark:text-[#FAFAF9]">
-              4-Day<span className="text-[#F46653]">.</span>
+              19<span className="text-[#F46653]">d</span>
             </p>
           </div>
 
@@ -44,23 +44,23 @@ export const StatsBarSection: React.FC = () => {
           <div className="flex-1 text-center w-full xl:w-auto min-w-0 xl:flex-[1.6]">
             <div className="flex items-center justify-center gap-2 mb-3 text-[#00B875]">
               <ShieldCheck className="w-5 h-5" />
-              <span className="font-mono text-xs font-extrabold uppercase tracking-widest">
-                Zero-Penalty System
+              <span className="text-xs font-extrabold uppercase tracking-widest">
+                34 Videos · 8 Challenges
               </span>
             </div>
             <p className="font-black tracking-tighter text-2xl sm:text-3xl xl:text-3xl 2xl:text-4xl uppercase max-w-md xl:max-w-full mx-auto leading-[1.1] text-[#1A1A1A] dark:text-[#FAFAF9]">
-              Proof-First Engineering Practice
+              HTML 7-Day &amp; Calculus 12-Day
             </p>
           </div>
 
           <div className="w-32 h-[3px] xl:w-[3px] xl:h-28 block rounded-full shrink-0 bg-black/10 dark:bg-white/10" />
 
           <div className="flex-1 text-center w-full xl:w-auto min-w-0 xl:text-right xl:pr-8 2xl:pr-16">
-            <div className="font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#6A7282] dark:text-[#99A1AF] mb-2">
-              Curated Tracks
+            <div className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#6A7282] dark:text-[#99A1AF] mb-2">
+              Course Tracks
             </div>
             <p className="font-black tracking-tighter text-5xl sm:text-6xl 2xl:text-7xl truncate text-[#1A1A1A] dark:text-[#FAFAF9]">
-              6<span className="text-[#F46653]">+</span>
+              2<span className="text-[#F46653]">.</span>
             </p>
           </div>
         </div>

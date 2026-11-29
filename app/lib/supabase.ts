@@ -23,6 +23,15 @@ import {
   TaskTemplate,
 } from "../types/huddle";
 import { getGravatarUrl, getUserAvatarUrl } from "./gravatar";
+import {
+  HTML_COURSE,
+  buildSkillRoadmapFromCourse,
+  buildSprintFromCourse,
+  getCourseById,
+  getCourseDay,
+  isCanonicalCourseTitle,
+  resolveCourseId,
+} from "./courseCatalog";
 
 const supabaseUrl =
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
@@ -51,21 +60,21 @@ export async function signUpUser(
     if (error) throw error;
 
     if (data.user) {
-      // Create user profile in profiles table
+      const defaultCourse = HTML_COURSE;
       const newProfile: any = {
         id: data.user.id,
-        name: fullName || "New Engineer",
-        handle: `@${(fullName || "engineer").toLowerCase().replace(/\s+/g, "")}`,
+        name: fullName || "Learner",
+        handle: `@${(fullName || "learner").toLowerCase().replace(/\s+/g, "")}`,
         email: email,
         avatar: getGravatarUrl(email),
-        bio: "Practicing deliberate software engineering craft.",
-        streak: 1,
-        max_streak: 1,
-        reputation: 50,
-        squad_id: "squad-1",
-        macro_squad_id: "macro-squad-1",
-        primary_goal: "Master System Architecture",
-        career_milestone: "Staff Software Engineer",
+        bio: `${defaultCourse.courseMetadata.courseTitle} learner`,
+        streak: 0,
+        max_streak: 0,
+        reputation: 0,
+        squad_id: null,
+        macro_squad_id: null,
+        primary_goal: defaultCourse.courseMetadata.courseTitle,
+        career_milestone: defaultCourse.courseMetadata.pedagogicalDesign.milestones,
         onboarding_completed: false,
         privacy: {
           showStreak: true,
@@ -78,18 +87,37 @@ export async function signUpUser(
 
       await supabase.from("profiles").insert(newProfile);
 
-      // Create default sprint for new user
+      const newSprintId = `sprint-${Date.now()}`;
+      const sprintModel = buildSprintFromCourse(defaultCourse.id, newSprintId);
       await supabase.from("sprints").insert({
-        id: `sprint-${Date.now()}`,
+        id: newSprintId,
         user_id: data.user.id,
-        skill_title: "System Architecture",
-        career_milestone: "Staff Software Engineer",
-        duration_days: 4,
+        skill_title: sprintModel.skillTitle,
+        career_milestone: sprintModel.careerMilestone,
+        duration_days: sprintModel.durationDays,
         current_day: 1,
-        mascot_narration:
-          "Welcome to Huddle! Your 4-day deliberate focus sprint is ready.",
+        mascot_narration: sprintModel.mascotNarration,
         reshuffle_count: 0,
       });
+
+      await supabase.from("sprint_tasks").insert(
+        sprintModel.tasks.map((t) => ({
+          id: t.id,
+          sprint_id: newSprintId,
+          day_number: t.dayNumber,
+          title: t.title,
+          description: t.description,
+          task_type: t.type,
+          creator_name: t.creatorName,
+          creator_handle: t.creatorHandle,
+          creator_avatar: t.creatorAvatar,
+          estimated_minutes: t.estimatedMinutes,
+          completed: false,
+          produces_artifact: t.producesArtifact,
+          artifact_title: t.artifactTitle || null,
+          artifact_type: t.artifactType || null,
+        }))
+      );
     }
 
     return { user: data.user, error: null };
@@ -152,13 +180,13 @@ export async function fetchUserProfile(
       careerMilestone: data.career_milestone,
       onboardingCompleted: data.onboarding_completed,
       surveyData: data.survey_data || undefined,
-      joinedDate: "August 2026",
+      joinedDate: "2026",
       role: data.role || "user",
       status: data.status || "active",
-      focusSecondsToday: data.focus_seconds_today ?? 1080,
+      focusSecondsToday: data.focus_seconds_today ?? 0,
       lastFocusDate: data.last_focus_date || new Date().toISOString().split("T")[0],
-      isTimerRunning: data.is_timer_running ?? true,
-      totalFocusSeconds: data.total_focus_seconds ?? 1080,
+      isTimerRunning: data.is_timer_running ?? false,
+      totalFocusSeconds: data.total_focus_seconds ?? 0,
       privacy: data.privacy || {
         showStreak: true,
         showSquad: true,
@@ -313,59 +341,52 @@ export async function fetchCurrentSprint(
 
     if (sprintErr || !sprintData) return null;
 
-    const { data: tasksData, error: tasksErr } = await supabase
+    const isCanonical = isCanonicalCourseTitle(sprintData.skill_title);
+    const course = getCourseById(isCanonical ? sprintData.skill_title : HTML_COURSE.id);
+
+    const { data: tasksData } = await supabase
       .from("sprint_tasks")
       .select("*")
       .eq("sprint_id", sprintData.id)
       .order("day_number", { ascending: true });
 
-    const templateTasks = generateTasksForSkill(
-      sprintData.id,
-      sprintData.skill_title || "System Architecture",
-    );
+    const existingByDay: Record<
+      number,
+      { completed: boolean; completedAt?: string; submittedEvidence?: string; evidenceVerified?: boolean }
+    > = {};
 
-    let tasks: SprintTask[] = (tasksData || []).map((t: any, index: number) => {
-      const template =
-        templateTasks.find((item) => item.dayNumber === t.day_number) ||
-        templateTasks[index] ||
-        templateTasks[0];
+    if (isCanonical && tasksData) {
+      for (const row of tasksData) {
+        existingByDay[row.day_number] = {
+          completed: Boolean(row.completed),
+          completedAt: row.completed_at,
+          submittedEvidence: row.submitted_evidence || row.submittedEvidence,
+          evidenceVerified: row.evidence_verified || row.evidenceVerified || false,
+        };
+      }
+    }
+
+    const sprintModel = buildSprintFromCourse(course.id, sprintData.id);
+    const hydratedTasks: SprintTask[] = sprintModel.tasks.map((t) => {
+      const saved = existingByDay[t.dayNumber];
+      if (!saved) return t;
       return {
-        id: t.id,
-        dayNumber: t.day_number,
-        title: t.title,
-        description: t.description || template?.description || "",
-        type: t.task_type || template?.type || "learn",
-        creatorName: t.creator_name || template?.creatorName || "Sumaiya Kabir",
-        creatorHandle: t.creator_handle || template?.creatorHandle || "@sumaiya_kabir",
-        creatorAvatar: getGravatarUrl(t.creator_avatar || template?.creatorAvatar || t.creator_handle || template?.creatorHandle || "creator"),
-        estimatedMinutes: t.estimated_minutes || template?.estimatedMinutes || 20,
-        completed: t.completed || false,
-        completedAt: t.completed_at,
-        producesArtifact: t.produces_artifact || template?.producesArtifact || false,
-        artifactTitle: t.artifact_title || template?.artifactTitle,
-        artifactType: t.artifact_type || template?.artifactType,
-        realWorldActionDescription: t.real_world_action_description || template?.realWorldActionDescription,
-        sparkGuidance: t.spark_guidance || t.sparkGuidance || template?.sparkGuidance,
-        resources: t.resources || template?.resources,
-        subtasks: t.subtasks || template?.subtasks,
-        evidenceRequirement: t.evidence_requirement || t.evidenceRequirement || template?.evidenceRequirement,
-        submittedEvidence: t.submitted_evidence || t.submittedEvidence,
-        evidenceVerified: t.evidence_verified || t.evidenceVerified || false,
+        ...t,
+        completed: saved.completed,
+        completedAt: saved.completedAt,
+        submittedEvidence: saved.submittedEvidence,
+        evidenceVerified: saved.evidenceVerified,
       };
     });
 
-    if (tasks.length === 0) {
-      tasks = templateTasks;
-    }
+    const firstIncomplete = hydratedTasks.find((t) => !t.completed);
 
     return {
-      id: sprintData.id,
-      skillTitle: sprintData.skill_title,
-      careerMilestone: sprintData.career_milestone,
-      durationDays: sprintData.duration_days,
-      currentDay: sprintData.current_day,
-      tasks: tasks,
-      mascotNarration: sprintData.mascot_narration || "",
+      ...sprintModel,
+      tasks: hydratedTasks,
+      currentDay: firstIncomplete
+        ? firstIncomplete.dayNumber
+        : course.courseMetadata.totalDays,
       reshuffleCount: sprintData.reshuffle_count || 0,
       lastReshuffledAt: sprintData.last_reshuffled_at,
     };
@@ -731,14 +752,14 @@ export async function fetchSquad(
 
         return {
           id: `proj-${squadData.id}`,
-          title: `Team Blueprint: ${squadData.skill_focus || "Core Architecture"}`,
+          title: `Study Group Project: ${squadData.skill_focus || HTML_COURSE.shortTitle}`,
           description:
             squadData.shared_goal ||
-            "Collaborative team exercise: implement production-ready patterns and documentation.",
+            HTML_COURSE.courseMetadata.pedagogicalDesign.milestones,
           deadline: "Sunday, 11:59 PM",
           status: "in_progress",
-          submissionsCount: 1,
-          totalMembers: membersData?.length || 4,
+          submissionsCount: 0,
+          totalMembers: membersData?.length || 0,
         };
       })(),
     };
@@ -996,37 +1017,16 @@ export async function fetchCareerTimeline(
  * Fetch skill roadmap from database
  */
 export async function fetchSkillRoadmap(
-  skillTitle: string = "System Architecture",
+  skillTitle: string = HTML_COURSE.courseMetadata.courseTitle,
 ): Promise<SkillRoadmap | null> {
-  try {
-    const { data, error } = await supabase
-      .from("roadmaps")
-      .select("*")
-      .limit(1)
-      .single();
-
-    if (error || !data) return null;
-
-    return {
-      skillId: data.skill_id,
-      skillTitle: data.skill_title,
-      skillIcon: data.skill_icon || "⚡",
-      currentStepIndex: data.current_step_index || 1,
-      totalSteps: data.total_steps || 2,
-      milestones: data.milestones || [],
-      steps: data.steps || [],
-    };
-  } catch (err) {
-    console.error("Error fetching roadmap:", err);
-    return null;
-  }
+  return buildSkillRoadmapFromCourse(skillTitle);
 }
 
 /**
  * Fetch macro squad from database
  */
 export async function fetchMacroSquad(
-  macroSquadId: string = "macro-1",
+  macroSquadId: string = "macro-squad-1",
 ): Promise<MacroSquad | null> {
   try {
     const { data, error } = await supabase
@@ -1034,34 +1034,27 @@ export async function fetchMacroSquad(
       .select("*")
       .order("created_at", { ascending: false });
 
-    if (error || !data) return null;
+    if (error || !data || data.length === 0) return null;
 
     return {
-      id: "macro-1",
-      name: "Global Backend & Systems Circle",
-      description:
-        "A global macro circle of 38 engineers mastering distributed backend systems.",
-      trackCategory: "System Architecture",
-      membersCount: 38,
-      members: [
-        {
-          id: "m-1",
-          name: "Liam Ross",
-          avatar: getGravatarUrl("liam.ross@example.com"),
-          title: "Principal Engineer",
-          skillsFocus: ["System Architecture", "Kafka"],
-        },
-      ],
-      milestoneUpdates: data.map((u: any) => ({
-        id: u.id,
-        authorName: u.author_name,
-        authorAvatar: getGravatarUrl(u.author_avatar || u.author_name || "member"),
-        milestoneTitle: u.milestone_title,
-        skillTag: u.skill_tag,
-        timestamp: u.timestamp || "2 hours ago",
-        congratsCount: u.congrats_count || 0,
-        userCongratulated: false,
-      })),
+      id: macroSquadId,
+      name: `${HTML_COURSE.shortTitle} Study Circle`,
+      description: HTML_COURSE.courseMetadata.pedagogicalDesign.pacing,
+      trackCategory: HTML_COURSE.category,
+      membersCount: 0,
+      members: [],
+      milestoneUpdates: data
+        .filter((u: any) => isCanonicalCourseTitle(u.skill_tag))
+        .map((u: any) => ({
+          id: u.id,
+          authorName: u.author_name,
+          authorAvatar: getGravatarUrl(u.author_avatar || u.author_name || "member"),
+          milestoneTitle: u.milestone_title,
+          skillTag: u.skill_tag,
+          timestamp: u.timestamp || "Recently",
+          congratsCount: u.congrats_count || 0,
+          userCongratulated: false,
+        })),
     };
   } catch (err) {
     console.error("Error fetching macro squad:", err);
@@ -1530,889 +1523,34 @@ export async function updateSquadMemberCheckInInDb(
 
 export const generateTasksForSkill = (
   sprintId: string,
-  skillTitle: string,
-  level: string = "Intermediate",
-  dailyTime: string = "20 mins / day"
+  skillTitle: string
 ): SprintTask[] => {
-  const lower = skillTitle.toLowerCase();
-  const minutes = parseInt(dailyTime) || 20;
-
-  if (
-    lower.includes("presentation") ||
-    lower.includes("slide") ||
-    lower.includes("speaking") ||
-    lower.includes("pitch")
-  ) {
-    return [
-      {
-        id: `task-${Date.now()}-1`,
-        dayNumber: 1,
-        title: "Create your first presentation slide",
-        description: "Distill a complex topic into one compelling, visually balanced slide with high clarity.",
-        type: "build",
-        creatorName: "Sarah Lin",
-        creatorHandle: "@sarah_design",
-        creatorAvatar: getGravatarUrl("sarah_design@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: true,
-        artifactTitle: "Headline & Hook Slide Deck",
-        artifactType: "summary",
-        sparkGuidance: {
-          overview: "When creating your first slide, remember that a slide is a visual anchor for your voice, not a transcript. Focus on one single idea.",
-          keySteps: [
-            "Choose the main idea.",
-            "Create the title.",
-            "Add the key information.",
-            "Keep the slide simple."
-          ],
-          proTip: "If an audience member can't understand the main point within 3 seconds, remove two elements."
-        },
-        resources: [
-          {
-            id: "res-1-1",
-            type: "video",
-            title: "Principles of High-Impact Slide Composition",
-            durationOrReadTime: "7 min video",
-            description: "Visual hierarchy, typography sizing, and negative space principles."
-          },
-          {
-            id: "res-1-2",
-            type: "doc",
-            title: "Slide Readability & Contrast Guide",
-            durationOrReadTime: "4 min read",
-            description: "Industry guidelines on font pairings, contrast ratios, and line height."
-          },
-          {
-            id: "res-1-3",
-            type: "tutorial",
-            title: "Step-by-Step Title and Key Point Structuring",
-            durationOrReadTime: "5 min guide",
-            description: "How to craft action titles that deliver the takeaway upfront."
-          },
-          {
-            id: "res-1-4",
-            type: "example",
-            title: "Before & After Slide Teardowns",
-            durationOrReadTime: "Interactive breakdown",
-            description: "Side-by-side analysis of cluttered slides transformed into clear visuals."
-          }
-        ],
-        subtasks: [
-          { id: "sub-1-1", title: "Select a single core idea or problem to communicate", completed: false },
-          { id: "sub-1-2", title: "Write an action-oriented title summarizing the conclusion", completed: false },
-          { id: "sub-1-3", title: "Add 2 to 3 concise supporting bullets or data points", completed: false },
-          { id: "sub-1-4", title: "Remove distracting styling or filler text", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "screenshot",
-          prompt: "Please provide a screenshot, image file, or link to your completed slide so Spark can verify your layout.",
-          placeholder: "Paste screenshot link or public Figma/Canva/Keynote URL...",
-          verificationQuestion: "Does your slide communicate a single clear idea with an action title?"
-        }
-      },
-      {
-        id: `task-${Date.now()}-2`,
-        dayNumber: 2,
-        title: "Visual Hierarchy and Data Callouts",
-        description: "Transform raw statistics and points into intuitive visual callouts and charts.",
-        type: "build",
-        creatorName: "Sarah Lin",
-        creatorHandle: "@sarah_design",
-        creatorAvatar: getGravatarUrl("sarah_design@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: true,
-        artifactTitle: "Data Visualization Slide",
-        artifactType: "summary",
-        sparkGuidance: {
-          overview: "Numbers only resonate when given context. Pair every big metric with a comparative anchor.",
-          keySteps: [
-            "Select your focal metric.",
-            "Enlarge the primary statistic.",
-            "Write a brief one-line caption explaining why it matters.",
-            "Align labels horizontally for effortless scanning."
-          ],
-          proTip: "Never use more than one accent color on a data slide. Let the key number be the focal point."
-        },
-        resources: [
-          {
-            id: "res-2-1",
-            type: "video",
-            title: "Visualizing Metrics for Executive Audiences",
-            durationOrReadTime: "6 min video",
-            description: "Highlighting key performance numbers without overwhelming tables."
-          },
-          {
-            id: "res-2-2",
-            type: "doc",
-            title: "Chart Selection Cheat Sheet",
-            durationOrReadTime: "3 min read",
-            description: "When to use bar charts, metric cards, sparklines, or bullet charts."
-          },
-          {
-            id: "res-2-3",
-            type: "example",
-            title: "Metric Card Layout Template",
-            durationOrReadTime: "Component spec",
-            description: "Clean layout pattern for displaying 3 key comparative numbers."
-          }
-        ],
-        subtasks: [
-          { id: "sub-2-1", title: "Identify the most impactful metric to display", completed: false },
-          { id: "sub-2-2", title: "Structure a primary callout with 3x larger font weight", completed: false },
-          { id: "sub-2-3", title: "Add comparative benchmark context underneath", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "link",
-          prompt: "Share your slide preview link or attach a screenshot showing your metric callout.",
-          placeholder: "https://...",
-          verificationQuestion: "Is the focal statistic immediately distinct from the secondary text?"
-        }
-      },
-      {
-        id: `task-${Date.now()}-3`,
-        dayNumber: 3,
-        title: "Story Arc and Narrative Pacing",
-        description: "Arrange slides into a compelling narrative arc that moves from tension to resolution.",
-        type: "learn",
-        creatorName: "Sarah Lin",
-        creatorHandle: "@sarah_design",
-        creatorAvatar: getGravatarUrl("sarah_design@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: false,
-        sparkGuidance: {
-          overview: "A great presentation is a narrative journey: Status Quo, Catalyst, Complication, Solution, and Action.",
-          keySteps: [
-            "Define the audience's current pain point.",
-            "Introduce the opportunity or turning point.",
-            "Present your proposed solution concisely.",
-            "State the exact next step required."
-          ],
-          proTip: "Transitions between slides should bridge the previous thought directly into the next."
-        },
-        resources: [
-          {
-            id: "res-3-1",
-            type: "video",
-            title: "The 3-Act Structure for Professional Presentations",
-            durationOrReadTime: "9 min video",
-            description: "Building urgency and maintaining audience attention across slides."
-          },
-          {
-            id: "res-3-2",
-            type: "doc",
-            title: "Slide Sequence & Outline Matrix",
-            durationOrReadTime: "5 min read",
-            description: "Pacing frameworks used by top conference speakers."
-          }
-        ],
-        subtasks: [
-          { id: "sub-3-1", title: "Outline the 5-part narrative progression", completed: false },
-          { id: "sub-3-2", title: "Draft transition phrases between adjacent slides", completed: false },
-          { id: "sub-3-3", title: "Verify that the climax leads into a direct call to action", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "work_summary",
-          prompt: "Summarize your 3-act narrative outline and explain how each section leads to the conclusion.",
-          placeholder: "Act 1: Problem... Act 2: Complication... Act 3: Solution...",
-          verificationQuestion: "Does your narrative clearly articulate the transition from challenge to solution?"
-        }
-      },
-      {
-        id: `task-${Date.now()}-4`,
-        dayNumber: 4,
-        title: "Live Rehearsal & Delivery Timing",
-        description: "Deliver a 3-minute pitch with deliberate cadence, controlled pauses, and confidence.",
-        type: "real_world_proof",
-        creatorName: "Sarah Lin",
-        creatorHandle: "@sarah_design",
-        creatorAvatar: getGravatarUrl("sarah_design@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: true,
-        artifactTitle: "Delivered Presentation Recording & Notes",
-        artifactType: "summary",
-        sparkGuidance: {
-          overview: "Delivery isn't about speaking fast; it is about deliberate silence. Use pauses to let points land.",
-          keySteps: [
-            "Set a timer for 3 minutes.",
-            "Record your delivery out loud without stopping.",
-            "Note filler words or points where you stumbled.",
-            "Re-run once focusing purely on steady pacing."
-          ],
-          proTip: "Pause for 2 seconds after each key takeaway. Silence projects authority."
-        },
-        resources: [
-          {
-            id: "res-4-1",
-            type: "video",
-            title: "Mastering Pauses and Vocal Modulation",
-            durationOrReadTime: "8 min video",
-            description: "Eliminating filler sounds and commanding physical presence."
-          },
-          {
-            id: "res-4-2",
-            type: "example",
-            title: "Annotated Pitch Delivery Transcript",
-            durationOrReadTime: "Sample script",
-            description: "Markers showing exactly where to pause, slow down, and emphasize."
-          }
-        ],
-        subtasks: [
-          { id: "sub-4-1", title: "Conduct full 3-minute timed trial out loud", completed: false },
-          { id: "sub-4-2", title: "Review recording for pacing and vocal clarity", completed: false },
-          { id: "sub-4-3", title: "Write down 2 personal takeaways for continuous refinement", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "link",
-          prompt: "Provide an audio/video recording link (e.g. Loom, Drive) or your written self-critique.",
-          placeholder: "https://www.loom.com/share/... or your reflection notes",
-          verificationQuestion: "Did you complete the timed 3-minute delivery out loud?"
-        }
-      }
-    ];
-  }
-
-  if (
-    lower.includes("video") ||
-    lower.includes("edit") ||
-    lower.includes("film") ||
-    lower.includes("premiere") ||
-    lower.includes("resolve")
-  ) {
-    return [
-      {
-        id: `task-${Date.now()}-1`,
-        dayNumber: 1,
-        title: "Setup your project & rough cut assembly",
-        description: "Import footage, organize timelines, and make your initial assembly cuts.",
-        type: "build",
-        creatorName: "David Cole",
-        creatorHandle: "@david_media",
-        creatorAvatar: getGravatarUrl("david_media@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: true,
-        artifactTitle: "Rough Cut Sequence",
-        artifactType: "summary",
-        sparkGuidance: {
-          overview: "Editing is the art of subtraction. Start by removing the dead air before polishing transitions.",
-          keySteps: [
-            "Open the editor.",
-            "Import the footage.",
-            "Cut unnecessary parts.",
-            "Add basic transitions."
-          ],
-          proTip: "Use keyboard shortcuts for blade and ripple delete. It will double your editing speed."
-        },
-        resources: [
-          {
-            id: "res-v1-1",
-            type: "video",
-            title: "Timeline Organization & Fast Rough Cutting",
-            durationOrReadTime: "8 min video",
-            description: "Three-point editing, ripple deletes, and track organization."
-          },
-          {
-            id: "res-v1-2",
-            type: "doc",
-            title: "Standard Editing Keyboard Shortcuts",
-            durationOrReadTime: "3 min read",
-            description: "Essential hotkeys for Premiere Pro, DaVinci Resolve, and Final Cut."
-          },
-          {
-            id: "res-v1-3",
-            type: "tutorial",
-            title: "The J-Cut and L-Cut Technique",
-            durationOrReadTime: "5 min tutorial",
-            description: "Smoothing audio-visual boundaries between adjacent scenes."
-          }
-        ],
-        subtasks: [
-          { id: "sub-v1-1", title: "Create a new project sequence with correct frame rate", completed: false },
-          { id: "sub-v1-2", title: "Review raw footage and select the best takes", completed: false },
-          { id: "sub-v1-3", title: "Perform rough cut eliminating silent pauses and false starts", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "screenshot",
-          prompt: "Upload a screenshot of your timeline showing your organized sequence and edits.",
-          placeholder: "Paste screenshot link or upload your timeline view...",
-          verificationQuestion: "Have you cut the filler content and aligned your sequence?"
-        }
-      },
-      {
-        id: `task-${Date.now()}-2`,
-        dayNumber: 2,
-        title: "Audio cleanup, leveling & ambient sound",
-        description: "Clean voice tracks, apply noise reduction, and balance background music.",
-        type: "build",
-        creatorName: "David Cole",
-        creatorHandle: "@david_media",
-        creatorAvatar: getGravatarUrl("david_media@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: true,
-        artifactTitle: "Balanced Audio Mix",
-        artifactType: "summary",
-        sparkGuidance: {
-          overview: "Viewers forgive mediocre video, but they will click away immediately from harsh audio.",
-          keySteps: [
-            "Apply high-pass filter at 80Hz.",
-            "Set dialogue peaks to -6dB.",
-            "Duck background music to -24dB under speech.",
-            "Add subtle compression for vocal consistency."
-          ],
-          proTip: "Always test your audio through basic phone speakers or laptop speakers, not just studio headphones."
-        },
-        resources: [
-          {
-            id: "res-v2-1",
-            type: "video",
-            title: "Dialing Dialogue & Ducking Music",
-            durationOrReadTime: "7 min video",
-            description: "Setting proper gain stages and clean noise gates."
-          },
-          {
-            id: "res-v2-2",
-            type: "example",
-            title: "Decibel Levels Reference Chart",
-            durationOrReadTime: "Quick reference",
-            description: "Target loudness standards (LUFS and dBFS) for web video."
-          }
-        ],
-        subtasks: [
-          { id: "sub-v2-1", title: "Normalize voice dialogue peaks", completed: false },
-          { id: "sub-v2-2", title: "Add background audio bed with automated ducking", completed: false },
-          { id: "sub-v2-3", title: "Eliminate low-frequency hum with high-pass filtering", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "link",
-          prompt: "Share an export link or preview snippet demonstrating your balanced audio mix.",
-          placeholder: "https://...",
-          verificationQuestion: "Is dialogue clear and intelligible above background sound?"
-        }
-      },
-      {
-        id: `task-${Date.now()}-3`,
-        dayNumber: 3,
-        title: "Color correction, exposure & mood grading",
-        description: "Correct white balance, match contrast across shots, and apply a cohesive look.",
-        type: "learn",
-        creatorName: "David Cole",
-        creatorHandle: "@david_media",
-        creatorAvatar: getGravatarUrl("david_media@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: false,
-        sparkGuidance: {
-          overview: "Always balance exposure and skin tones first before applying creative color grades.",
-          keySteps: [
-            "Adjust exposure using waveforms.",
-            "Balance color temperature using vectorscopes.",
-            "Check skin tone line.",
-            "Apply subtle creative LUT or curve contrast."
-          ],
-          proTip: "Trust scopes over your eyes. Monitor ambient light will bias your perception of color."
-        },
-        resources: [
-          {
-            id: "res-v3-1",
-            type: "video",
-            title: "Reading Waveforms & Vectorscopes in 5 Minutes",
-            durationOrReadTime: "6 min video",
-            description: "How to reliably read scopes to achieve consistent exposure."
-          },
-          {
-            id: "res-v3-2",
-            type: "doc",
-            title: "Primary Color Correction Workflow",
-            durationOrReadTime: "4 min read",
-            description: "Luma, chroma, saturation, and contrast adjustment sequencing."
-          }
-        ],
-        subtasks: [
-          { id: "sub-v3-1", title: "Balance black levels and highlights on waveform", completed: false },
-          { id: "sub-v3-2", title: "Match skin tones to the vectorscope indicator line", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "screenshot",
-          prompt: "Submit a before/after screenshot of your color-corrected frame.",
-          placeholder: "Image link or screenshot URL...",
-          verificationQuestion: "Are highlights unclipped and skin tones naturally rendered?"
-        }
-      },
-      {
-        id: `task-${Date.now()}-4`,
-        dayNumber: 4,
-        title: "Final export and delivery package",
-        description: "Encode optimized video deliverables with proper bitrate, codec, and aspect ratios.",
-        type: "real_world_proof",
-        creatorName: "David Cole",
-        creatorHandle: "@david_media",
-        creatorAvatar: getGravatarUrl("david_media@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: true,
-        artifactTitle: "Final Master Video Export",
-        artifactType: "live_demo",
-        sparkGuidance: {
-          overview: "Exporting with the right bitrate ensures crisp playback without bloated file sizes.",
-          keySteps: [
-            "Select H.264 or ProRes master.",
-            "Set 2-pass VBR or constant rate factor.",
-            "Check audio sample rate is 48kHz.",
-            "Render and verify playback on multiple devices."
-          ],
-          proTip: "Always watch the full exported file once from beginning to end before delivering to clients."
-        },
-        resources: [
-          {
-            id: "res-v4-1",
-            type: "video",
-            title: "Export Settings Guide for YouTube and Web",
-            durationOrReadTime: "5 min video",
-            description: "Bitrates, color space tags, and keyframe intervals."
-          }
-        ],
-        subtasks: [
-          { id: "sub-v4-1", title: "Export final master video file", completed: false },
-          { id: "sub-v4-2", title: "Conduct full visual quality check on mobile/desktop", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "link",
-          prompt: "Provide a link to your exported video (YouTube unlisted, Vimeo, or cloud drive).",
-          placeholder: "https://...",
-          verificationQuestion: "Did you verify smooth playback on your final exported file?"
-        }
-      }
-    ];
-  }
-
-  if (
-    lower.includes("next") ||
-    lower.includes("react") ||
-    lower.includes("front") ||
-    lower.includes("web")
-  ) {
-    return [
-      {
-        id: `task-${Date.now()}-1`,
-        dayNumber: 1,
-        title: "React Server Components & Component Tree Architecture",
-        description: "Understand server vs. client boundaries, serialization boundaries, and Suspense layouts.",
-        type: "learn",
-        creatorName: "Tanvir Rahman",
-        creatorHandle: "@tanvir_rahman",
-        creatorAvatar: getGravatarUrl("tanvir_rahman@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: true,
-        artifactTitle: "RSC Component Architecture",
-        artifactType: "code",
-        sparkGuidance: {
-          overview: "Keep components on the server by default. Only add 'use client' when using state, effects, or browser APIs.",
-          keySteps: [
-            "Identify data-fetching parts of your tree.",
-            "Keep database calls directly in Server Components.",
-            "Pass data down as serializable props to client leaves.",
-            "Wrap async boundaries in React Suspense."
-          ],
-          proTip: "Colocate fetching inside server components to eliminate waterfall network requests."
-        },
-        resources: [
-          {
-            id: "res-r1-1",
-            type: "video",
-            title: "Mental Models for React Server Components",
-            durationOrReadTime: "11 min video",
-            description: "Visualizing the RSC boundary and serialization tree."
-          },
-          {
-            id: "res-r1-2",
-            type: "doc",
-            title: "Next.js App Router Architecture Guide",
-            durationOrReadTime: "6 min read",
-            description: "Server/client composition patterns and edge layout strategies."
-          },
-          {
-            id: "res-r1-3",
-            type: "example",
-            title: "Colocated Async Component Pattern",
-            durationOrReadTime: "Code specimen",
-            description: "Direct async/await components with fallback skeletons."
-          }
-        ],
-        subtasks: [
-          { id: "sub-r1-1", title: "Map server vs client component boundaries", completed: false },
-          { id: "sub-r1-2", title: "Implement async server data retrieval without useEffect", completed: false },
-          { id: "sub-r1-3", title: "Add Suspense boundary with responsive skeleton fallback", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "link",
-          prompt: "Share your GitHub repository link, commit hash, or CodeSandbox showing your RSC architecture.",
-          placeholder: "https://github.com/...",
-          verificationQuestion: "Are data fetches isolated inside server components without client hooks?"
-        }
-      },
-      {
-        id: `task-${Date.now()}-2`,
-        dayNumber: 2,
-        title: "Optimistic UI Mutations & Server Actions",
-        description: "Build zero-latency form mutations with useOptimistic, revalidating tags without full refreshes.",
-        type: "build",
-        creatorName: "Sumaiya Kabir",
-        creatorHandle: "@sumaiya_kabir",
-        creatorAvatar: getGravatarUrl("sumaiya_kabir@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: true,
-        artifactTitle: "Optimistic Action State Machine",
-        artifactType: "code",
-        sparkGuidance: {
-          overview: "Optimistic UI updates immediately reflect user actions before the server responds, handling rollbacks on error.",
-          keySteps: [
-            "Create a Server Action with input validation.",
-            "Use React 19 useOptimistic hook in your form.",
-            "Trigger instant local state mutation on submit.",
-            "Revalidate path/tag upon server confirmation."
-          ],
-          proTip: "Always retain the previous state snapshot so rollbacks feel instantaneous if network calls fail."
-        },
-        resources: [
-          {
-            id: "res-r2-1",
-            type: "doc",
-            title: "Zero-Latency UI with React 19 useOptimistic",
-            durationOrReadTime: "7 min read",
-            description: "Step-by-step guide to instant mutations and rollbacks."
-          },
-          {
-            id: "res-r2-2",
-            type: "example",
-            title: "Server Action State Reducer",
-            durationOrReadTime: "Pattern specimen",
-            description: "Immutable state updates with optimistic pending flags."
-          }
-        ],
-        subtasks: [
-          { id: "sub-r2-1", title: "Set up Server Action for item mutation", completed: false },
-          { id: "sub-r2-2", title: "Wrap state with useOptimistic for instant feedback", completed: false },
-          { id: "sub-r2-3", title: "Implement error handling rollback verification", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "link",
-          prompt: "Submit a link to your form component with useOptimistic implementation.",
-          placeholder: "https://github.com/...",
-          verificationQuestion: "Does the UI immediately update before the server network request completes?"
-        }
-      },
-      {
-        id: `task-${Date.now()}-3`,
-        dayNumber: 3,
-        title: "Route Handlers & Edge Runtime Caching Strategies",
-        description: "Configure incremental static regeneration (ISR) and stale-while-revalidate caching headers.",
-        type: "learn",
-        creatorName: "Tanvir Rahman",
-        creatorHandle: "@tanvir_rahman",
-        creatorAvatar: getGravatarUrl("tanvir_rahman@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: false,
-        sparkGuidance: {
-          overview: "Granular caching headers prevent stale reads while insulating backend databases from excessive traffic.",
-          keySteps: [
-            "Configure fetch cache tags.",
-            "Implement revalidateTag in mutation handlers.",
-            "Inspect Cache-Control headers in network tab.",
-            "Verify edge cache hit ratio."
-          ],
-          proTip: "Use tag-based invalidation instead of time-based invalidation whenever possible for near-instant updates."
-        },
-        resources: [
-          {
-            id: "res-r3-1",
-            type: "video",
-            title: "Edge Runtime & Cache Revalidation Deep Dive",
-            durationOrReadTime: "10 min video",
-            description: "How CDN edge networks store and invalidate dynamic Next.js routes."
-          }
-        ],
-        subtasks: [
-          { id: "sub-r3-1", title: "Add tag-based fetch options to data queries", completed: false },
-          { id: "sub-r3-2", title: "Trigger on-demand revalidation on update", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "link",
-          prompt: "Provide a link to your route handler or commit with caching headers.",
-          placeholder: "https://github.com/...",
-          verificationQuestion: "Did you verify that revalidateTag refreshes the cached data?"
-        }
-      },
-      {
-        id: `task-${Date.now()}-4`,
-        dayNumber: 4,
-        title: "Production Deliverable: End-to-End Feature Verification",
-        description: "Ship a complete production-grade feature with error boundaries, tests, and telemetry.",
-        type: "real_world_proof",
-        creatorName: "Sumaiya Kabir",
-        creatorHandle: "@sumaiya_kabir",
-        creatorAvatar: getGravatarUrl("sumaiya_kabir@example.com"),
-        estimatedMinutes: minutes,
-        completed: false,
-        producesArtifact: true,
-        artifactTitle: "Production Next.js Feature PR",
-        artifactType: "summary",
-        sparkGuidance: {
-          overview: "A production-grade feature handles failures gracefully with localized error boundaries and clear recovery actions.",
-          keySteps: [
-            "Add error.tsx boundary component.",
-            "Include reset() button for user retry.",
-            "Add loading.tsx skeleton for fast visual feedback.",
-            "Verify complete workflow manually."
-          ],
-          proTip: "Always isolate error boundaries close to the leaf components that might throw."
-        },
-        resources: [
-          {
-            id: "res-r4-1",
-            type: "doc",
-            title: "Production Readiness Checklist for Next.js",
-            durationOrReadTime: "4 min read",
-            description: "Essential sanity checks for telemetry, boundaries, and metadata."
-          }
-        ],
-        subtasks: [
-          { id: "sub-r4-1", title: "Create localized error.tsx component", completed: false },
-          { id: "sub-r4-2", title: "Add loading.tsx boundary", completed: false },
-          { id: "sub-r4-3", title: "Test error recovery reset action", completed: false }
-        ],
-        evidenceRequirement: {
-          type: "work_summary",
-          prompt: "Summarize your production feature and provide links to your PR or deployment.",
-          placeholder: "Describe the feature, edge cases tested, and production verification...",
-          verificationQuestion: "Did you verify that your error boundaries recover gracefully when errors occur?"
-        }
-      }
-    ];
-  }
-
-  return [
-    {
-      id: `task-${Date.now()}-1`,
-      dayNumber: 1,
-      title: `${skillTitle}: Core Foundations & Architecture`,
-      description: `Deconstruct ${skillTitle} into foundational principles and establish a disciplined workflow.`,
-      type: "learn",
-      creatorName: "Tanvir Rahman",
-      creatorHandle: "@tanvir_rahman",
-      creatorAvatar: getGravatarUrl("tanvir_rahman@example.com"),
-      estimatedMinutes: minutes,
-      completed: false,
-      producesArtifact: true,
-      artifactTitle: `${skillTitle} Architecture Spec`,
-      artifactType: "summary",
-      sparkGuidance: {
-        overview: `To build mastery in ${skillTitle}, focus on solid conceptual primitives before jumping into complexity.`,
-        keySteps: [
-          "Understand the primary objective.",
-          "Identify the core inputs and outputs.",
-          "Map out the sequential stages.",
-          "Document initial assumptions."
-        ],
-        proTip: "Mastery begins with clean definitions. Make sure every term is unambiguous."
-      },
-      resources: [
-        {
-          id: "res-g1-1",
-          type: "video",
-          title: `Foundations of ${skillTitle}`,
-          durationOrReadTime: "8 min video",
-          description: `Key principles and high-level architecture overview for ${skillTitle}.`
-        },
-        {
-          id: "res-g1-2",
-          type: "doc",
-          title: "Technical Specification Guidelines",
-          durationOrReadTime: "4 min read",
-          description: "Structuring clean documentation and architectural specifications."
-        }
-      ],
-      subtasks: [
-        { id: "sub-g1-1", title: "Review architectural foundations", completed: false },
-        { id: "sub-g1-2", title: "Draft high-level component boundaries", completed: false },
-        { id: "sub-g1-3", title: "Document 3 primary constraints", completed: false }
-      ],
-      evidenceRequirement: {
-        type: "work_summary",
-        prompt: `Provide your notes, outline, or implementation link for ${skillTitle}.`,
-        placeholder: "Summarize your architectural decisions or paste link...",
-        verificationQuestion: "Did you clearly identify the core inputs, outputs, and constraints?"
-      }
-    },
-    {
-      id: `task-${Date.now()}-2`,
-      dayNumber: 2,
-      title: `${skillTitle}: Practical Hands-on Implementation`,
-      description: `Build the primary functional deliverable for ${skillTitle} using industry best practices.`,
-      type: "build",
-      creatorName: "Sumaiya Kabir",
-      creatorHandle: "@sumaiya_kabir",
-      creatorAvatar: getGravatarUrl("sumaiya_kabir@example.com"),
-      estimatedMinutes: minutes,
-      completed: false,
-      producesArtifact: true,
-      artifactTitle: `${skillTitle} Working Deliverable`,
-      artifactType: "code",
-      sparkGuidance: {
-        overview: `Put theory into practice. Build a clean, minimal working implementation for ${skillTitle}.`,
-        keySteps: [
-          "Set up the working environment.",
-          "Implement the core logic step by step.",
-          "Test with realistic sample inputs.",
-          "Refactor for clarity and maintainability."
-        ],
-        proTip: "Make it work first, then make it clean, and finally optimize if necessary."
-      },
-      resources: [
-        {
-          id: "res-g2-1",
-          type: "tutorial",
-          title: `Step-by-Step Implementation Guide for ${skillTitle}`,
-          durationOrReadTime: "10 min guide",
-          description: "Concrete walkthrough from zero to a working prototype."
-        },
-        {
-          id: "res-g2-2",
-          type: "example",
-          title: "Reference Implementation Code",
-          durationOrReadTime: "Sample project",
-          description: "Production-ready structure with annotations."
-        }
-      ],
-      subtasks: [
-        { id: "sub-g2-1", title: "Initialize core project structure", completed: false },
-        { id: "sub-g2-2", title: "Implement key logic functions", completed: false },
-        { id: "sub-g2-3", title: "Execute initial smoke test", completed: false }
-      ],
-      evidenceRequirement: {
-        type: "link",
-        prompt: "Submit a link or screenshot to your completed working code/deliverable.",
-        placeholder: "https://...",
-        verificationQuestion: "Does your implementation successfully run with valid inputs?"
-      }
-    },
-    {
-      id: `task-${Date.now()}-3`,
-      dayNumber: 3,
-      title: `${skillTitle}: Edge Cases & Resilience`,
-      description: `Harden implementations against unexpected failures, timeouts, and edge cases.`,
-      type: "learn",
-      creatorName: "Sumaiya Kabir",
-      creatorHandle: "@sumaiya_kabir",
-      creatorAvatar: getGravatarUrl("sumaiya_kabir@example.com"),
-      estimatedMinutes: minutes,
-      completed: false,
-      producesArtifact: false,
-      sparkGuidance: {
-        overview: "Robust solutions distinguish themselves in how gracefully they handle boundary conditions.",
-        keySteps: [
-          "Enumerate potential failure modes.",
-          "Add input validations and guards.",
-          "Implement deterministic error handling.",
-          "Verify recovery behavior."
-        ],
-        proTip: "Assume anything that can fail eventually will fail. Design clean fallback paths."
-      },
-      resources: [
-        {
-          id: "res-g3-1",
-          type: "doc",
-          title: "Defensive Engineering & Error Strategies",
-          durationOrReadTime: "5 min read",
-          description: "Pattern library for handling boundary conditions and unexpected states."
-        }
-      ],
-      subtasks: [
-        { id: "sub-g3-1", title: "Document top 3 edge cases", completed: false },
-        { id: "sub-g3-2", title: "Implement validation guards", completed: false }
-      ],
-      evidenceRequirement: {
-        type: "work_summary",
-        prompt: "Describe how your implementation handles unexpected inputs or network failures.",
-        placeholder: "Detail edge case handling...",
-        verificationQuestion: "Did you verify that edge cases are safely caught without crashes?"
-      }
-    },
-    {
-      id: `task-${Date.now()}-4`,
-      dayNumber: 4,
-      title: `Capstone Deliverable: ${skillTitle} Production Proof`,
-      description: `Synthesize all sprint concepts into a verified production-ready project deliverable.`,
-      type: "real_world_proof",
-      creatorName: "Sumaiya Kabir",
-      creatorHandle: "@sumaiya_kabir",
-      creatorAvatar: getGravatarUrl("sumaiya_kabir@example.com"),
-      estimatedMinutes: minutes,
-      completed: false,
-      producesArtifact: true,
-      artifactTitle: `${skillTitle} Production Portfolio Proof`,
-      artifactType: "summary",
-      sparkGuidance: {
-        overview: "Assemble your completed work into a portfolio-ready artifact demonstrating mastery.",
-        keySteps: [
-          "Consolidate all project files.",
-          "Write a concise project summary.",
-          "Verify end-to-end functionality.",
-          "Publish or archive the deliverable."
-        ],
-        proTip: "Clear documentation turns good code into a portfolio showcase."
-      },
-      resources: [
-        {
-          id: "res-g4-1",
-          type: "doc",
-          title: "Showcasing Proof of Work Effectively",
-          durationOrReadTime: "4 min read",
-          description: "How to structure portfolio items for maximum technical credibility."
-        }
-      ],
-      subtasks: [
-        { id: "sub-g4-1", title: "Perform final end-to-end audit", completed: false },
-        { id: "sub-g4-2", title: "Publish project link or summary", completed: false }
-      ],
-      evidenceRequirement: {
-        type: "link",
-        prompt: "Submit the final public link, GitHub PR, or artifact evidence for verification.",
-        placeholder: "https://...",
-        verificationQuestion: "Is this deliverable ready for external review and portfolio inclusion?"
-      }
-    }
-  ];
+  return buildSprintFromCourse(resolveCourseId(skillTitle), sprintId).tasks;
 };
 
 export async function updateSprintSkillInDb(
   userId: string,
   skillTitle: string,
-  milestone: string,
-  level: string = "Intermediate",
-  dailyTime: string = "20 mins / day",
+  milestone?: string,
 ): Promise<SprintTask[] | null> {
   try {
+    const course = getCourseById(skillTitle);
     const { data: sprintRecord } = await supabase
       .from("sprints")
       .update({
-        skill_title: skillTitle,
-        career_milestone: milestone,
-        duration_days: 6,
+        skill_title: course.courseMetadata.courseTitle,
+        career_milestone:
+          milestone || course.courseMetadata.pedagogicalDesign.milestones,
+        duration_days: course.courseMetadata.totalDays,
+        current_day: 1,
+        mascot_narration: `${course.courseMetadata.courseTitle} — ${course.courseMetadata.pedagogicalDesign.pacing}.`,
       })
       .eq("user_id", userId)
       .select("id")
       .single();
 
     const targetSprintId = sprintRecord?.id || "sprint-1";
-    const newTasks = generateTasksForSkill(targetSprintId, skillTitle, level, dailyTime);
+    const newTasks = buildSprintFromCourse(course.id, targetSprintId).tasks;
 
     await supabase
       .from("sprint_tasks")
@@ -2498,36 +1636,26 @@ export async function resetDemoAccountInDb(): Promise<{
   error?: string;
 }> {
   try {
-    // 1. Reset user profile
+    const defaultCourse = HTML_COURSE;
+    const sprintModel = buildSprintFromCourse(defaultCourse.id, "sprint-1");
+
     await supabase
       .from("profiles")
       .update({
-        name: "Alex Chen",
-        handle: "@alexchen.dev",
-        email: "hello@thenicedev.xyz",
-        avatar: getGravatarUrl("hello@thenicedev.xyz"),
-        bio: "Staff Software Engineer exploring distributed systems, caching hierarchies, and resilient microservices.",
-        streak: 8,
-        max_streak: 12,
-        reputation: 240,
-        squad_id: "squad-1",
-        macro_squad_id: "macro-squad-1",
-        primary_goal: "Build resilient production software",
-        career_milestone: "Staff Backend & Distributed Systems Architect",
+        name: "Demo Learner",
+        handle: "@demo",
+        email: "demo@huddle.local",
+        avatar: getGravatarUrl("demo@huddle.local"),
+        bio: `${defaultCourse.courseMetadata.courseTitle} learner`,
+        streak: 0,
+        max_streak: 0,
+        reputation: 0,
+        squad_id: null,
+        macro_squad_id: null,
+        primary_goal: defaultCourse.courseMetadata.courseTitle,
+        career_milestone: defaultCourse.courseMetadata.pedagogicalDesign.milestones,
         onboarding_completed: false,
-        survey_data: {
-          subjects: ["Computer Science/ICT", "Mathematics"],
-          hobbies: ["Gaming", "Reading"],
-          age: "24",
-          ageInput: "24",
-          learningStage: "Early Career / Rising Engineer",
-          targetProfession: "Staff Backend & Distributed Systems Architect",
-          startingSkills: [
-            "System Architecture & Scalability",
-            "Next.js App Router & Server Components",
-          ],
-          completedAt: new Date().toISOString(),
-        },
+        survey_data: null,
         privacy: {
           showStreak: true,
           showSquad: true,
@@ -2535,109 +1663,49 @@ export async function resetDemoAccountInDb(): Promise<{
           publicProfile: true,
           hideRawRoadmaps: false,
         },
-        focus_seconds_today: 1080,
+        focus_seconds_today: 0,
         last_focus_date: new Date().toISOString().split("T")[0],
-        is_timer_running: true,
-        total_focus_seconds: 1080,
+        is_timer_running: false,
+        total_focus_seconds: 0,
       })
       .eq("id", "user-1");
 
-    // 2. Reset sprint
     await supabase
       .from("sprints")
       .update({
-        skill_title: "System Architecture",
-        career_milestone: "Staff Backend & Distributed Systems Architect",
-        duration_days: 4,
+        skill_title: sprintModel.skillTitle,
+        career_milestone: sprintModel.careerMilestone,
+        duration_days: sprintModel.durationDays,
         current_day: 1,
         reshuffle_count: 0,
         last_reshuffled_at: null,
-        mascot_narration:
-          "Ready for today? Complete your deliberate practice task to advance your progress!",
+        mascot_narration: sprintModel.mascotNarration,
       })
       .eq("user_id", "user-1");
 
-    // 3. Reset sprint tasks
-    await supabase
-      .from("sprint_tasks")
-      .update({
+    await supabase.from("sprint_tasks").delete().eq("sprint_id", "sprint-1");
+    await supabase.from("sprint_tasks").insert(
+      sprintModel.tasks.map((t) => ({
+        id: t.id,
+        sprint_id: "sprint-1",
+        day_number: t.dayNumber,
+        title: t.title,
+        description: t.description,
+        task_type: t.type,
+        creator_name: t.creatorName,
+        creator_handle: t.creatorHandle,
+        creator_avatar: t.creatorAvatar,
+        estimated_minutes: t.estimatedMinutes,
         completed: false,
-        completed_at: null,
-      })
-      .eq("sprint_id", "sprint-1");
+        produces_artifact: t.producesArtifact,
+        artifact_title: t.artifactTitle || null,
+        artifact_type: t.artifactType || null,
+      }))
+    );
 
-    // 4. Reset portfolio items - delete dynamically generated ones
-    const { data: userPortItems } = await supabase
-      .from("portfolio_items")
-      .select("id")
-      .eq("user_id", "user-1");
-
-    const toDeletePortIds = (userPortItems || [])
-      .filter((item: any) => item.id !== "port-1" && item.id !== "port-2")
-      .map((item: any) => item.id);
-
-    if (toDeletePortIds.length > 0) {
-      await supabase.from("portfolio_items").delete().in("id", toDeletePortIds);
-    }
-
-    // Ensure baseline portfolio items exist & are published
-    await supabase.from("portfolio_items").upsert([
-      {
-        id: "port-1",
-        user_id: "user-1",
-        title: "Probabilistic Cache Early Expiration Benchmark",
-        category: "System Architecture",
-        date: "Yesterday",
-        description:
-          "Benchmark comparing vanilla TTL vs XFetch probabilistic early recomputation algorithm under 10k RPS load.",
-        artifact_type: "code",
-        preview_snippet:
-          "function xfetch(key, ttl, beta = 1.0, delta = 50) {\n  const [val, deltaCalc, expiry] = redis.get(key);\n  if (!val || (Date.now() - (delta * beta * Math.log(Math.random()))) >= expiry) {\n    const freshVal = recomputeExpensiveValue();\n    redis.set(key, freshVal, ttl);\n    return freshVal;\n  }\n  return val;\n}",
-        is_published: true,
-        source_task_id: "task-1",
-        tags: ["caching", "redis", "high-throughput"],
-      },
-      {
-        id: "port-2",
-        user_id: "user-1",
-        title: "Postgres Read-Replica Connection Pooler ADR",
-        category: "Database Engineering",
-        date: "Last week",
-        description:
-          "Architecture Decision Record for pgBouncer transaction pooling in serverless edge environments.",
-        artifact_type: "summary",
-        preview_snippet:
-          "Status: Accepted\nContext: Edge functions spawning 500+ ephemeral DB connections causing Postgres MAX_CONNECTIONS exhaustion.\nDecision: Deploy PgBouncer in transaction mode with max_client_conn=5000 and default_pool_size=40.",
-        is_published: true,
-        source_task_id: "task-prev",
-        tags: ["postgres", "architecture", "scalability"],
-      },
-    ]);
-
-    // 5. Reset real world proofs
-    await supabase
-      .from("real_world_proofs")
-      .update({ completed: true })
-      .eq("id", "proof-1");
-    await supabase
-      .from("real_world_proofs")
-      .update({ completed: true })
-      .eq("id", "proof-2");
-    await supabase
-      .from("real_world_proofs")
-      .update({ completed: false })
-      .eq("id", "proof-3");
-
-    // 6. Reset squad progress & pings
-    await supabase
-      .from("squads")
-      .update({ current_progress: 7 })
-      .eq("id", "squad-1");
-    await supabase
-      .from("squad_activity_pings")
-      .delete()
-      .eq("squad_id", "squad-1")
-      .neq("id", "ping-1");
+    await supabase.from("portfolio_items").delete().eq("user_id", "user-1");
+    await supabase.from("practice_progress").delete().eq("user_id", "user-1");
+    await supabase.from("real_world_proofs").delete().eq("user_id", "user-1");
 
     return { success: true };
   } catch (err: any) {
@@ -2734,55 +1802,21 @@ export async function fetchPracticeCurriculum(
   skillTitle: string,
   dayNumber: number,
 ): Promise<any | null> {
-  try {
-    const lower = skillTitle.toLowerCase();
-    let skillId = "system_architecture";
-    if (
-      lower.includes("next") ||
-      lower.includes("react") ||
-      lower.includes("front")
-    ) {
-      skillId = "nextjs";
-    } else if (lower.includes("type") || lower.includes("ts")) {
-      skillId = "typescript";
-    } else if (
-      lower.includes("ui") ||
-      lower.includes("design") ||
-      lower.includes("product")
-    ) {
-      skillId = "ui_engineering";
-    }
+  const course = getCourseById(skillTitle);
+  const day = getCourseDay(course.id, dayNumber) || course.schedule[0];
+  if (!day) return null;
 
-    const { data, error } = await supabase
-      .from("practice_curriculum")
-      .select("*")
-      .eq("skill_id", skillId)
-      .eq("day_number", dayNumber)
-      .maybeSingle();
-
-    if (error || !data) return null;
-
-    return {
-      taskId: `curriculum-${skillId}-${dayNumber}`,
-      dayNumber: data.day_number,
-      estimatedMinutes: 20,
-      skillTitle,
-      taskTitle: data.video_lesson?.title || `${skillTitle} Day ${dayNumber}`,
-      creatorName: data.video_lesson?.instructorName || "Staff Engineer",
-      creatorAvatar:
-        getGravatarUrl(data.video_lesson?.instructorAvatar || data.video_lesson?.instructorName || "instructor"),
-      creatorHandle: "@staff.eng",
-      videoLesson: data.video_lesson,
-      courseSections: data.course_sections,
-      knowledgeCheck: data.knowledge_check,
-      briefing: data.briefing,
-      exercise: data.exercise,
-      artifactDraft: data.artifact_draft,
-    };
-  } catch (err) {
-    console.error("Error fetching practice curriculum:", err);
-    return null;
-  }
+  return {
+    taskId: `${course.id}-day-${day.day}`,
+    courseId: course.id,
+    dayNumber: day.day,
+    skillTitle: course.courseMetadata.courseTitle,
+    taskTitle: day.title,
+    totalWatchTime: day.totalWatchTime,
+    videos: day.videos,
+    quiz: day.quiz,
+    challenge: day.challenge,
+  };
 }
 
 export async function fetchTaskTemplates(
@@ -2833,7 +1867,7 @@ export async function fetchQuestionnaireConfig(
 
     const { data, error } = await query;
     if (error || !data) return [];
-    return data;
+    return data.map((row) => ({ ...row, title: row.title || row.label }));
   } catch (err) {
     console.error("Error fetching questionnaire config:", err);
     return [];
@@ -3543,7 +2577,7 @@ export async function createTaskTemplateAdmin(
       description: taskData.description,
       task_type: taskData.taskType,
       estimated_minutes: taskData.estimatedMinutes || 20,
-      creator_name: taskData.creatorName || adminName || "Staff Engineer",
+      creator_name: taskData.creatorName || adminName || HTML_COURSE.shortTitle,
       creator_handle: taskData.creatorHandle || "@huddle.admin",
       creator_avatar: getGravatarUrl(taskData.creatorHandle || taskData.creatorName || adminName || "admin"),
       produces_artifact: taskData.producesArtifact ?? true,
@@ -3629,11 +2663,12 @@ export async function createDiscussionAdmin(
   },
 ): Promise<{ success: boolean; post?: CommunityPost; error?: string }> {
   try {
+    const course = getCourseById(postData.skillTitle);
     const newId = `post-${Date.now()}`;
     const newPost = {
       id: newId,
-      skill_id: "system-architecture",
-      skill_title: postData.skillTitle || "System Architecture",
+      skill_id: course.id,
+      skill_title: postData.skillTitle || course.courseMetadata.courseTitle,
       author_name: adminName || "Huddle Moderator",
       author_handle: "@admin",
       author_avatar: getGravatarUrl("@admin"),
@@ -3812,7 +2847,6 @@ export async function fetchUserActivityDays(
 
     // Generate date sequence for past totalDays
     const days: UserActivityDay[] = [];
-    const streak = profile?.streak || 5;
 
     for (let i = totalDays - 1; i >= 0; i--) {
       const d = new Date(today);
@@ -3820,16 +2854,8 @@ export async function fetchUserActivityDays(
       const dateStr = d.toISOString().split("T")[0];
       const entry = map[dateStr] || { seconds: 0, drills: 0 };
 
-      // If within recent streak days and zero recorded, add synthetic baseline practice
-      let activeMinutes = Math.round(entry.seconds / 60);
-      let drillsCount = entry.drills;
-
-      if (activeMinutes === 0 && i < streak) {
-        // Seed realistic deliberate focus pattern based on verifiable streak
-        const seededMinutes = 20 + ((i * 7) % 35);
-        activeMinutes = seededMinutes;
-        drillsCount = (i % 3 === 0) ? 2 : 1;
-      }
+      const activeMinutes = Math.round(entry.seconds / 60);
+      const drillsCount = entry.drills;
 
       let intensity: 0 | 1 | 2 | 3 | 4 = 0;
       if (activeMinutes >= 60) intensity = 4;

@@ -274,8 +274,8 @@ export const LandingQuestionnaire: React.FC = () => {
     } else {
       return {
         age: computedAge,
-        stage: "Senior / Leadership & Staff Track",
-        badge: "Staff (35+)",
+        stage: "Advanced / Independent Track",
+        badge: "Independent (35+)",
       };
     }
   };
@@ -320,57 +320,20 @@ export const LandingQuestionnaire: React.FC = () => {
 
   const defaultSubjects = [
     {
-      id: "science",
-      title: "Science",
-      desc: "Physics, natural systems, scientific inquiry & empirical modeling",
-      badge: "Analytical",
-    },
-    {
-      id: "business",
-      title: "Business",
-      desc: "Economics, strategy, commerce, marketing & entrepreneurship",
-      badge: "Commercial",
-    },
-    {
-      id: "humanities",
-      title: "Humanities/Arts",
-      desc: "Philosophy, literature, history, creative design & language",
-      badge: "Creative",
-    },
-    {
       id: "cs-ict",
-      title: "Computer Science/ICT",
-      desc: "Algorithms, programming, distributed systems & internet tech",
-      badge: "Technical",
+      title: "Web Foundations & HTML",
+      desc: "Document structure, tags, forms, semantic markup & interactive pages",
+      badge: "Basic HTML (7d)",
     },
     {
       id: "math",
-      title: "Mathematics",
-      desc: "Abstract logic, calculus, discrete structures & quantitative proof",
-      badge: "Logic",
+      title: "Visual Mathematics & Calculus",
+      desc: "Derivatives, chain rule, integrals & geometric intuition",
+      badge: "Calculus (12d)",
     },
   ];
 
-  const [baseSubjects, setBaseSubjects] = useState(defaultSubjects);
-
-  useEffect(() => {
-    let isMounted = true;
-    fetchQuestionnaireConfig("subjects").then((configs) => {
-      if (isMounted && configs && configs.length > 0) {
-        setBaseSubjects(
-          configs.map((c) => ({
-            id: c.id,
-            title: c.title,
-            desc: c.description,
-            badge: c.badge || "Core",
-          })),
-        );
-      }
-    });
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const [baseSubjects] = useState(defaultSubjects);
 
   useEffect(() => {
     if (step === 1) {
@@ -616,14 +579,18 @@ export const LandingQuestionnaire: React.FC = () => {
         targetProfession: targetMilestone,
         professionOther: professionOtherActive ? professionOther : undefined,
         startingSkills:
-          finalSkills.length > 0 ? finalSkills : ["System Architecture"],
+          finalSkills.length > 0
+            ? finalSkills
+            : ["Basic HTML: 7-Day Interactive Sprint"],
         skillsOther: skillsOtherActive ? skillsOther : undefined,
         completedAt: new Date().toISOString(),
       };
 
       setTimeout(() => {
         finishOnboarding(
-          finalSkills.length > 0 ? finalSkills : ["System Architecture"],
+          finalSkills.length > 0
+            ? finalSkills
+            : ["Basic HTML: 7-Day Interactive Sprint"],
           targetMilestone,
           surveyPayload,
         );
@@ -776,7 +743,7 @@ export const LandingQuestionnaire: React.FC = () => {
                 <span className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Step {step} of {totalSteps}
                 </span>
-                <span className="text-xs font-mono font-bold text-[#F46653]">
+                <span className="text-xs font-bold text-[#F46653]">
                   {Math.round((step / totalSteps) * 100)}%
                 </span>
               </div>
@@ -900,7 +867,7 @@ export const LandingQuestionnaire: React.FC = () => {
                           </div>
                         </div>
                         {calculatedStage.age && (
-                          <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
+                          <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
                             {calculatedStage.age} years old
                           </span>
                         )}
@@ -925,7 +892,7 @@ export const LandingQuestionnaire: React.FC = () => {
                               setAgeOtherActive(false);
                             }
                           }}
-                          className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-base font-black font-mono"
+                          className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] dark:bg-[#222222] text-base font-black"
                         />
                       </div>
 
