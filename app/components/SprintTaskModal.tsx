@@ -76,6 +76,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
 
   const [stage, setStage] = useState<ModalStage>("videos");
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const [videoCandidateIndex, setVideoCandidateIndex] = useState(0);
   const [videoLoadError, setVideoLoadError] = useState(false);
   const [watchedVideoIds, setWatchedVideoIds] = useState<number[]>(() =>
     task.completed || savedProgress?.videoCompleted
@@ -292,9 +293,14 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                 {day.videos.length > 0 && (() => {
                   const activeVideo =
                     day.videos[activeVideoIndex] || day.videos[0];
-                  const videoSrc =
+                  const primarySrc =
                     activeVideo.url ||
                     getCourseVideoUrl(course.id, activeVideo.videoId);
+                  const isRemoteUrl = /^https?:\/\//i.test(primarySrc);
+                  const candidates = isRemoteUrl
+                    ? [primarySrc]
+                    : [primarySrc, `/public${primarySrc}`];
+                  const videoSrc = candidates[videoCandidateIndex] || primarySrc;
                   return (
                     <div className="rounded-2xl overflow-hidden border-2 border-black/15 dark:border-white/15 bg-black">
                       <video
@@ -304,7 +310,13 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                         playsInline
                         preload="metadata"
                         onLoadedData={() => setVideoLoadError(false)}
-                        onError={() => setVideoLoadError(true)}
+                        onError={() => {
+                          if (videoCandidateIndex + 1 < candidates.length) {
+                            setVideoCandidateIndex((idx) => idx + 1);
+                          } else {
+                            setVideoLoadError(true);
+                          }
+                        }}
                         onEnded={() => {
                           if (!watchedVideoIds.includes(activeVideo.videoId)) {
                             toggleVideoWatched(activeVideo.videoId);
@@ -320,8 +332,17 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                       </div>
                       {videoLoadError && (
                         <div className="px-4 py-2.5 bg-[#FFFAE9] text-[#884B00] text-xs font-semibold border-t border-[#FFE2A9]">
-                          Video file not found at <code>public{videoSrc}</code>. Place your MP4 at{" "}
-                          <code>public{videoSrc}</code> to play it here.
+                          {isRemoteUrl ? (
+                            <>
+                              Unable to load video from <code>{primarySrc}</code>. Please check your
+                              connection or try again.
+                            </>
+                          ) : (
+                            <>
+                              Video file not found at <code>public{primarySrc}</code>. Copy your MP4 to{" "}
+                              <code>public{primarySrc}</code> to play it here.
+                            </>
+                          )}
                         </div>
                       )}
                     </div>
@@ -346,6 +367,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                         type="button"
                         onClick={() => {
                           setActiveVideoIndex(vIdx);
+                          setVideoCandidateIndex(0);
                           setVideoLoadError(false);
                         }}
                         className="flex items-center gap-3.5 min-w-0 flex-1 text-left cursor-pointer"

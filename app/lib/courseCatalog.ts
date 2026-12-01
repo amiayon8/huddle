@@ -127,9 +127,11 @@ export function parseWatchTimeToMinutes(watchTime: string): number {
   return Math.max(1, Math.round(totalSeconds / 60));
 }
 
+const HUDDLE_VIDEO_CDN_BASE = "https://cdn.thenicedev.xyz/public/huddle";
+
 export function getCourseVideoUrl(courseId: CourseId, videoId: number): string {
   const folder = courseId === HTML_COURSE_ID ? "html" : "calculus";
-  return `/huddle/${folder}/${videoId}.mp4`;
+  return `${HUDDLE_VIDEO_CDN_BASE}/${folder}/${videoId}.mp4`;
 }
 
 export function getCourseTaskId(
