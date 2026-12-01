@@ -39,7 +39,7 @@ export const HTML_COURSE: CourseRoadmap = {
   shortTitle: "Basic HTML",
   category: "Web Foundations",
   badge: "7-Day Sprint",
-  accentColor: "#F46653",
+  accentColor: "#2BA29D",
   courseMetadata: htmlData.courseMetadata,
   schedule: htmlData.schedule,
 };

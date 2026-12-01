@@ -50,7 +50,7 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
     <a href="#browse-courses" className="inline-block group">
       <span className="inline-flex flex-col items-start gap-2">
         <span>Browse the</span>
-        <span className="font-serif italic text-[#F46653] inline-flex items-center gap-3 md:gap-4">
+        <span className="font-serif italic text-[#2BA29D] inline-flex items-center gap-3 md:gap-4">
           Courses
           <ArrowUpRight className="w-10 h-10 md:w-14 md:h-14 lg:w-16 lg:h-16 transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-2" />
         </span>
@@ -278,7 +278,7 @@ export const CoursesCatalogSection: React.FC<CoursesCatalogSectionProps> = ({
                       onClick={() => handleLaunchDemoCourse(selectedCourse.id)}
                       className="duo-button-secondary px-5 py-3.5 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <Play className="w-3.5 h-3.5 fill-[#F46653] text-[#F46653]" />
+                      <Play className="w-3.5 h-3.5 fill-[#2BA29D] text-[#2BA29D]" />
                       <span>Preview {selectedCourse.shortTitle} in Demo</span>
                     </button>
                   )}

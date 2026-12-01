@@ -94,7 +94,7 @@ export const PhoneShowcaseSection: React.FC = () => {
                 <div
                   key={course.id}
                   className={`w-[180px] sm:w-[210px] md:w-[230px] aspect-[2/3] rounded-[26px] border-[3px] border-black/10 dark:border-white/15 ${course.bgClass} ${course.darkBgClass} p-5 flex flex-col justify-between shadow-soft-lg ${
-                    idx === 0 ? "ring-4 ring-[#F46653]/40" : ""
+                    idx === 0 ? "ring-4 ring-[#2BA29D]/40" : ""
                   }`}
                 >
                   <div className="space-y-2">
@@ -162,7 +162,7 @@ export const PhoneShowcaseSection: React.FC = () => {
                       className={`w-1.5 h-1.5 rounded-full ${
                         stage === "locked"
                           ? "bg-[#00B875]"
-                          : "bg-[#F46653] animate-pulse"
+                          : "bg-[#2BA29D] animate-pulse"
                       }`}
                     />
                     <span>{stage === "locked" ? "Selected" : "Scanning"}</span>
@@ -193,9 +193,9 @@ export const PhoneShowcaseSection: React.FC = () => {
                     transition={{ duration: 0.4 }}
                     className="absolute inset-0 bg-gradient-to-b from-[#1A1A1A] to-[#0D0D0D] flex flex-col items-center justify-center p-6"
                   >
-                    <div className="w-[74%] aspect-[3/4] relative mb-6 rounded-2xl bg-[#FFF6F2] p-4 flex flex-col justify-between shadow-xl overflow-hidden">
+                    <div className="w-[74%] aspect-[3/4] relative mb-6 rounded-2xl bg-[#EEF8F7] p-4 flex flex-col justify-between shadow-xl overflow-hidden">
                       <div className="space-y-1.5">
-                        <span className="inline-block px-2 py-0.5 rounded-full bg-[#F46653] text-white text-[9px] font-extrabold uppercase">
+                        <span className="inline-block px-2 py-0.5 rounded-full bg-[#2BA29D] text-white text-[9px] font-extrabold uppercase">
                           Basic HTML
                         </span>
                         <h4 className="text-sm font-black text-[#1A1A1A] leading-tight">
@@ -233,7 +233,7 @@ export const PhoneShowcaseSection: React.FC = () => {
                       <motion.div
                         animate={{ top: ["-5%", "105%", "-5%"] }}
                         transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }}
-                        className="absolute left-0 right-0 h-[2px] bg-[#F46653] shadow-[0_0_20px_3px_#F46653]"
+                        className="absolute left-0 right-0 h-[2px] bg-[#2BA29D] shadow-[0_0_20px_3px_#2BA29D]"
                       />
                     </div>
 
@@ -241,7 +241,7 @@ export const PhoneShowcaseSection: React.FC = () => {
                       {stage === "locked" ? (
                         <CheckCircle2 className="w-4 h-4 text-[#00B875]" />
                       ) : (
-                        <ScanLine className="w-4 h-4 text-[#F46653] animate-pulse" />
+                        <ScanLine className="w-4 h-4 text-[#2BA29D] animate-pulse" />
                       )}
                       <span className="font-bold text-xs tracking-wide">
                         {stage === "locked"
@@ -263,7 +263,7 @@ export const PhoneShowcaseSection: React.FC = () => {
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="ds-eyebrow text-[9px] text-[#F46653]">
+                        <span className="ds-eyebrow text-[9px] text-[#2BA29D]">
                           ACTIVE 7-DAY SPRINT
                         </span>
                         <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFAE9] text-[#AA6B00] border border-[#FFE2A9]">
@@ -285,7 +285,7 @@ export const PhoneShowcaseSection: React.FC = () => {
                             key={step.day}
                             className={`p-2.5 rounded-2xl border-2 flex items-center gap-2.5 ${
                               step.active
-                                ? "bg-[#FFF6F2] border-[#F46653]"
+                                ? "bg-[#EEF8F7] border-[#2BA29D]"
                                 : step.done
                                   ? "bg-[#ECFFF5] border-[#6EE7B7]"
                                   : "bg-white border-black/10 opacity-65"
@@ -294,7 +294,7 @@ export const PhoneShowcaseSection: React.FC = () => {
                             <div
                               className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black shrink-0 ${
                                 step.active
-                                  ? "bg-[#F46653] text-white"
+                                  ? "bg-[#2BA29D] text-white"
                                   : step.done
                                     ? "bg-[#00B875] text-white"
                                     : "bg-[#F2F0E9] text-[#6A7282]"
@@ -359,7 +359,7 @@ export const PhoneShowcaseSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-full bg-[#F46653] text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5 border-b-4 border-[#D73525]">
+                    <div className="p-3 rounded-full bg-[#2BA29D] text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5 border-b-4 border-[#1D7F7B]">
                       <Terminal className="w-3.5 h-3.5" />
                       <span>Ready for Peer Review</span>
                     </div>

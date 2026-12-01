@@ -60,7 +60,7 @@ export const SearchModal: React.FC = () => {
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
       <div className="w-full max-w-2xl bg-white dark:bg-[#1A1A1A] border-[3px] border-black/15 dark:border-white/15 rounded-[28px] shadow-soft-lg overflow-hidden flex flex-col max-h-[80vh]">
         <div className="p-4 sm:p-5 border-b-2 border-black/8 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] flex items-center gap-3">
-          <Search className="w-4 h-4 text-[#F46653] shrink-0" />
+          <Search className="w-4 h-4 text-[#2BA29D] shrink-0" />
           <input
             type="text"
             autoFocus
@@ -96,7 +96,7 @@ export const SearchModal: React.FC = () => {
                         switchCourse(course.id);
                         setActiveTab("dashboard");
                       }}
-                      className="p-4 rounded-2xl border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] hover:border-[#F46653] text-left transition-colors cursor-pointer space-y-1"
+                      className="p-4 rounded-2xl border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] hover:border-[#2BA29D] text-left transition-colors cursor-pointer space-y-1"
                     >
                       <div className="flex items-center justify-between">
                         <span
@@ -129,7 +129,7 @@ export const SearchModal: React.FC = () => {
                       key={q}
                       type="button"
                       onClick={() => setQuery(q)}
-                      className="px-3.5 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-bold text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-xs font-bold text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D] transition-colors cursor-pointer"
                     >
                       {q}
                     </button>
@@ -153,11 +153,11 @@ export const SearchModal: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectEntry(item)}
-                  className="w-full p-3.5 rounded-2xl border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] hover:border-[#F46653] text-left flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                  className="w-full p-3.5 rounded-2xl border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] hover:border-[#2BA29D] text-left flex items-center justify-between gap-3 transition-colors cursor-pointer"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 text-[#F46653]">
+                      <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 text-[#2BA29D]">
                         {item.badge}
                       </span>
                       <span className="text-[11px] font-bold text-[#6A7282] dark:text-[#99A1AF] truncate">
@@ -171,7 +171,7 @@ export const SearchModal: React.FC = () => {
                       <MathText text={item.subtitle} />
                     </div>
                   </div>
-                  <span className="shrink-0 w-8 h-8 rounded-full bg-[#F46653] text-white flex items-center justify-center">
+                  <span className="shrink-0 w-8 h-8 rounded-full bg-[#2BA29D] text-white flex items-center justify-center">
                     {item.dayNumber ? (
                       <Play className="w-3.5 h-3.5 fill-white" />
                     ) : (

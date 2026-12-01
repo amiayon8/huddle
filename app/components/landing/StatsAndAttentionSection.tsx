@@ -29,13 +29,13 @@ export const StatsBarSection: React.FC = () => {
         <div className="flex flex-col xl:flex-row items-center justify-between gap-8 xl:gap-4 2xl:gap-12 border-[3px] border-black/10 dark:border-white/12 py-12 lg:py-16 relative z-10 rounded-[32px] shadow-soft-lg px-6 lg:px-10 2xl:px-0 overflow-hidden bg-white dark:bg-[#1A1A1A]">
           <div className="flex-1 text-center w-full xl:w-auto min-w-0 xl:text-left xl:pl-8 2xl:pl-16">
             <div className="flex items-center justify-center xl:justify-start gap-3 mb-2">
-              <div className="w-3.5 h-3.5 rounded-full animate-pulse bg-[#F46653]" />
+              <div className="w-3.5 h-3.5 rounded-full animate-pulse bg-[#2BA29D]" />
               <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#6A7282] dark:text-[#99A1AF]">
                 Combined Duration
               </span>
             </div>
             <p className="font-black tracking-tighter text-5xl sm:text-6xl 2xl:text-7xl truncate text-[#1A1A1A] dark:text-[#FAFAF9]">
-              19<span className="text-[#F46653]">d</span>
+              19<span className="text-[#2BA29D]">d</span>
             </p>
           </div>
 
@@ -60,7 +60,7 @@ export const StatsBarSection: React.FC = () => {
               Course Tracks
             </div>
             <p className="font-black tracking-tighter text-5xl sm:text-6xl 2xl:text-7xl truncate text-[#1A1A1A] dark:text-[#FAFAF9]">
-              2<span className="text-[#F46653]">.</span>
+              2<span className="text-[#2BA29D]">.</span>
             </p>
           </div>
         </div>
@@ -122,9 +122,9 @@ export const AttentionOrbSection: React.FC = () => {
           >
             <div className="relative w-full h-full flex items-center justify-center">
               <div className="absolute w-[38vw] h-[38vw] bg-[radial-gradient(circle,rgba(235,171,35,0.75)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(235,171,35,0.4)_0%,transparent_70%)]" />
-              <div className="absolute w-[34vw] h-[34vw] border-[3px] border-[#F46653]/30 rounded-[40%] border-dashed animate-spin-slow" />
+              <div className="absolute w-[34vw] h-[34vw] border-[3px] border-[#2BA29D]/30 rounded-[40%] border-dashed animate-spin-slow" />
               <div className="absolute w-[31vw] h-[31vw] border-2 border-[#ED6295]/30 rounded-[35%]" />
-              <div className="absolute w-[36vw] h-[36vw] bg-[radial-gradient(circle,rgba(244,102,83,0.6)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(244,102,83,0.4)_0%,transparent_70%)]" />
+              <div className="absolute w-[36vw] h-[36vw] bg-[radial-gradient(circle,rgba(43, 162, 157,0.6)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(43, 162, 157,0.4)_0%,transparent_70%)]" />
               <div className="absolute w-[30vw] h-[38vw] bg-[radial-gradient(circle,rgba(237,98,149,0.5)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(237,98,149,0.35)_0%,transparent_70%)]" />
             </div>
           </motion.div>

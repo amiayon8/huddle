@@ -58,11 +58,11 @@ const COURSE_THEME: Record<
   }
 > = {
   "basic-html": {
-    bgClass: "bg-[#FFF6F2]",
+    bgClass: "bg-[#EEF8F7]",
     darkBgClass: "dark:bg-[#241614]",
-    accentHex: "#F46653",
-    tintHex: "#FFD8CD",
-    darkTintHex: "#D73525",
+    accentHex: "#2BA29D",
+    tintHex: "#C5E3E3",
+    darkTintHex: "#1D7F7B",
   },
   "essence-of-calculus": {
     bgClass: "bg-[#ECFFF5]",

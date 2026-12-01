@@ -54,7 +54,7 @@ export const StickyAccessSection: React.FC<StickyAccessSectionProps> = ({
           className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.88] text-[#1A1A1A] dark:text-[#FAFAF9]"
         >
           Invest in{" "}
-          <span className="font-serif italic text-[#F46653]">yourself.</span>
+          <span className="font-serif italic text-[#2BA29D]">yourself.</span>
         </motion.h2>
       </div>
 
@@ -65,7 +65,7 @@ export const StickyAccessSection: React.FC<StickyAccessSectionProps> = ({
             <div className="flex flex-col justify-between h-full">
               <div className="flex items-center gap-4 md:gap-6 mb-8">
                 <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center shrink-0 border-2 border-black/10 dark:border-white/15 bg-white dark:bg-[#222222] p-3">
-                  <Play className="w-7 h-7 fill-[#F46653] text-[#F46653]" />
+                  <Play className="w-7 h-7 fill-[#2BA29D] text-[#2BA29D]" />
                 </div>
                 <div>
                   <span className="ds-eyebrow text-[11px] text-[#6A7282] dark:text-[#99A1AF] block mb-1">
@@ -105,7 +105,7 @@ export const StickyAccessSection: React.FC<StickyAccessSectionProps> = ({
 
         {/* Sticky Card 2 — Full Free Account (Deepstash Vivid Coral Card) */}
         <div className="w-full md:sticky md:top-[140px] z-20">
-          <div className="w-full rounded-[32px] p-6 md:p-12 lg:p-14 border-[3px] border-[#D73525] shadow-2xl transition-transform duration-500 origin-top hover:scale-[1.01] bg-[#F46653] text-white min-h-[auto] md:min-h-[480px] flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-12">
+          <div className="w-full rounded-[32px] p-6 md:p-12 lg:p-14 border-[3px] border-[#1D7F7B] shadow-2xl transition-transform duration-500 origin-top hover:scale-[1.01] bg-[#2BA29D] text-white min-h-[auto] md:min-h-[480px] flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-12">
             <div className="flex flex-col justify-between h-full">
               <div className="flex items-center gap-4 md:gap-6 mb-8">
                 <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center shrink-0 bg-white/15 border border-white/25 p-3">
@@ -116,7 +116,7 @@ export const StickyAccessSection: React.FC<StickyAccessSectionProps> = ({
                   />
                 </div>
                 <div>
-                  <span className="inline-block px-3 py-0.5 rounded-full bg-white text-[#D73525] text-[10px] font-black uppercase tracking-wider mb-1.5">
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-white text-[#1D7F7B] text-[10px] font-black uppercase tracking-wider mb-1.5">
                     Full Experience • $0 Free
                   </span>
                   <h3 className="text-3xl md:text-4xl font-black tracking-tighter">
@@ -160,8 +160,8 @@ export const StickyAccessSection: React.FC<StickyAccessSectionProps> = ({
 export const CommunityExchangeMarquee: React.FC = () => {
   const paletteClasses = [
     {
-      bg: "bg-[#FFF6F2] dark:bg-[#241614]",
-      ink: "text-[#B20000] dark:text-[#FFBAAB]",
+      bg: "bg-[#EEF8F7] dark:bg-[#241614]",
+      ink: "text-[#B20000] dark:text-[#8FD0CC]",
     },
     {
       bg: "bg-[#EDFEFF] dark:bg-[#122026]",
@@ -184,12 +184,12 @@ export const CommunityExchangeMarquee: React.FC = () => {
     <section className="relative w-full py-24 md:py-32 overflow-hidden bg-[#FAFAF9] dark:bg-[#111111]">
       <div className="px-section mb-12 md:mb-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2F0E9] dark:bg-[#222222] border border-black/8 dark:border-white/10 text-xs font-extrabold uppercase tracking-wider text-[#6A7282] dark:text-[#99A1AF] mb-4">
-          <Sparkles className="w-3.5 h-3.5 text-[#F46653]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#2BA29D]" />
           <span>Checkpoints &amp; Capstones</span>
         </div>
         <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter leading-[0.88] text-[#1A1A1A] dark:text-[#FAFAF9]">
           Inside Both{" "}
-          <span className="font-serif italic text-[#F46653]">Courses.</span>
+          <span className="font-serif italic text-[#2BA29D]">Courses.</span>
         </h2>
       </div>
 
@@ -251,7 +251,7 @@ export const FAQSection: React.FC = () => {
         >
           What. <br />
           The. <br />
-          <span className="text-[#F46653]">FAQ?</span>
+          <span className="text-[#2BA29D]">FAQ?</span>
         </motion.h2>
 
         <div className="space-y-4 max-w-4xl">
@@ -329,7 +329,7 @@ export const ExploreAndFooterSection: React.FC<
             <Link href={isAuthenticated ? "/app" : "/auth/signup"} className="inline-block group">
               <h2 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.88] inline-flex flex-col items-start gap-2 text-[#1A1A1A] dark:text-[#FAFAF9]">
                 <span>Start building</span>
-                <span className="font-serif italic inline-flex items-center gap-3 text-[#F46653]">
+                <span className="font-serif italic inline-flex items-center gap-3 text-[#2BA29D]">
                   in Huddle
                   <ArrowRight className="w-10 h-10 md:w-14 md:h-14 transition-transform duration-300 group-hover:translate-x-2" />
                 </span>
@@ -342,7 +342,7 @@ export const ExploreAndFooterSection: React.FC<
                 onClick={onTryDemo}
                 className="duo-button-secondary px-6 py-3.5 text-sm font-extrabold flex items-center gap-2 self-start md:self-auto cursor-pointer"
               >
-                <Compass className="w-4 h-4 text-[#F46653]" />
+                <Compass className="w-4 h-4 text-[#2BA29D]" />
                 <span>Explore Live Demo First</span>
               </button>
             )}
@@ -352,7 +352,7 @@ export const ExploreAndFooterSection: React.FC<
             {ECOSYSTEM_COLUMNS.map((col) => (
               <div
                 key={col.title}
-                className={`flex flex-col group relative overflow-hidden bg-white dark:bg-[#1A1A1A] p-8 md:p-11 rounded-[36px] md:rounded-[40px] border-[3px] border-black/8 dark:border-white/12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,0.1)] dark:hover:shadow-[12px_12px_0px_0px_rgba(244,102,83,0.18)] hover:border-black/15 ${col.rotateClass}`}
+                className={`flex flex-col group relative overflow-hidden bg-white dark:bg-[#1A1A1A] p-8 md:p-11 rounded-[36px] md:rounded-[40px] border-[3px] border-black/8 dark:border-white/12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,0.1)] dark:hover:shadow-[12px_12px_0px_0px_rgba(43, 162, 157,0.18)] hover:border-black/15 ${col.rotateClass}`}
               >
                 <h3 className="text-xs font-black text-left uppercase tracking-[0.2em] border-b-2 pb-4 mb-6 text-black/45 dark:text-white/45 border-black/8 dark:border-white/10">
                   {col.title}
@@ -362,7 +362,7 @@ export const ExploreAndFooterSection: React.FC<
                     <Link
                       key={item.label}
                       href={item.href}
-                      className="flex items-center justify-between text-xl md:text-2xl font-extrabold transition-colors leading-tight tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] hover:text-[#F46653]"
+                      className="flex items-center justify-between text-xl md:text-2xl font-extrabold transition-colors leading-tight tracking-tighter text-[#1A1A1A] dark:text-[#FAFAF9] hover:text-[#2BA29D]"
                     >
                       <span>{item.label}</span>
                       <ArrowRight className="w-4 h-4 opacity-40" />
@@ -393,13 +393,13 @@ export const ExploreAndFooterSection: React.FC<
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-bold text-[#6A7282] dark:text-[#99A1AF]">
-            <Link href="/auth/login" className="hover:text-[#F46653] transition-colors">
+            <Link href="/auth/login" className="hover:text-[#2BA29D] transition-colors">
               Sign In
             </Link>
-            <Link href="/auth/signup" className="hover:text-[#F46653] transition-colors">
+            <Link href="/auth/signup" className="hover:text-[#2BA29D] transition-colors">
               Get Started
             </Link>
-            <Link href="/app" className="hover:text-[#F46653] transition-colors">
+            <Link href="/app" className="hover:text-[#2BA29D] transition-colors">
               Workspace
             </Link>
             <span className="inline-flex items-center gap-1 text-[#00B875]">

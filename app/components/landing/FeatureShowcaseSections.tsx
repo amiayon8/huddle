@@ -23,7 +23,7 @@ export const FeatureShowcaseSections: React.FC = () => {
     {
       title: "Replace passive watching",
       description: "Your study time becomes hands-on shipping, not bookmarks.",
-      bgClass: "bg-[#FFF6F2] dark:bg-[#241614]",
+      bgClass: "bg-[#EEF8F7] dark:bg-[#241614]",
       textClass: "text-[#1A1A1A] dark:text-[#FAFAF9]",
       visual: (
         <div className="w-full space-y-2.5 px-2">
@@ -36,7 +36,7 @@ export const FeatureShowcaseSections: React.FC = () => {
                 className="p-3 rounded-2xl bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/12 flex items-center justify-between shadow-xs"
               >
                 <span className="text-xs font-extrabold">{item}</span>
-                <span className="w-5 h-5 rounded-full bg-[#F46653] text-white text-[10px] font-black flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-[#2BA29D] text-white text-[10px] font-black flex items-center justify-center">
                   ✓
                 </span>
               </motion.div>
@@ -143,7 +143,7 @@ export const FeatureShowcaseSections: React.FC = () => {
     {
       title: "7-Day & 12-Day Tracks",
       description: "Focused micro-learning HTML and visual calculus deep-dives.",
-      bgClass: "bg-[#FFD8CD] dark:bg-[#2B1916]",
+      bgClass: "bg-[#C5E3E3] dark:bg-[#2B1916]",
       textClass: "text-[#1A1A1A] dark:text-[#FAFAF9]",
       visual: (
         <div className="flex flex-col items-center gap-2.5 w-full">
@@ -153,7 +153,7 @@ export const FeatureShowcaseSections: React.FC = () => {
               animate={{ x: idx % 2 === 0 ? -14 : 14 }}
               className={`w-44 px-3.5 py-2 rounded-full border-2 flex items-center justify-between text-xs font-black ${
                 d <= 2
-                  ? "bg-white dark:bg-[#1A1A1A] border-[#F46653]"
+                  ? "bg-white dark:bg-[#1A1A1A] border-[#2BA29D]"
                   : "bg-white/70 dark:bg-[#1A1A1A]/70 border-black/10 dark:border-white/10 opacity-75"
               }`}
             >
@@ -200,7 +200,7 @@ export const FeatureShowcaseSections: React.FC = () => {
             {previewDark ? (
               <Moon className="w-4 h-4 text-[#EBAB23]" />
             ) : (
-              <Sun className="w-4 h-4 text-[#F46653]" />
+              <Sun className="w-4 h-4 text-[#2BA29D]" />
             )}
           </div>
           <div className="text-sm font-black leading-snug">
@@ -325,7 +325,7 @@ export const FeatureShowcaseSections: React.FC = () => {
         title={
           <>
             Skills, <br />
-            <span className="text-[#F46653]">simplified.</span>
+            <span className="text-[#2BA29D]">simplified.</span>
           </>
         }
         className="text-[#1A1A1A] dark:text-[#FAFAF9]"
@@ -342,7 +342,7 @@ export const FeatureShowcaseSections: React.FC = () => {
             Your craft is{" "}
             <br className="hidden lg:block" />
             your{" "}
-            <span className="italic font-serif text-[#F46653]">
+            <span className="italic font-serif text-[#2BA29D]">
               greatest asset.
             </span>
           </>

@@ -255,7 +255,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                 onClick={() => setStage(s.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${active
                     ? "bg-[#1A1A1A] text-white dark:bg-[#FAFAF9] dark:text-[#1A1A1A]"
-                    : "bg-white dark:bg-[#2A2A2A] text-[#4A5565] dark:text-[#D1D5DC] border border-black/10 dark:border-white/10 hover:border-[#F46653]"
+                    : "bg-white dark:bg-[#2A2A2A] text-[#4A5565] dark:text-[#D1D5DC] border border-black/10 dark:border-white/10 hover:border-[#2BA29D]"
                   }`}
               >
                 {s.label}
@@ -271,7 +271,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span className="ds-eyebrow text-[10px] text-[#F46653] block">
+                  <span className="ds-eyebrow text-[10px] text-[#2BA29D] block">
                     Lesson Playlist · {day.totalWatchTime}
                   </span>
                   <h3 className="text-lg font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
@@ -344,10 +344,10 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                     <div
                       key={v.videoId}
                       className={`w-full p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${isPlaying
-                          ? "bg-[#FFF6F2] dark:bg-[#F46653]/12 border-[#F46653]"
+                          ? "bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-[#2BA29D]"
                           : watched
                             ? "bg-[#ECFFF5] dark:bg-[#00B875]/12 border-[#00B875]"
-                            : "bg-[#FAFAF9] dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#F46653]/60"
+                            : "bg-[#FAFAF9] dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#2BA29D]/60"
                         }`}
                     >
                       <button
@@ -361,17 +361,17 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                       >
                         <div
                           className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${isPlaying
-                              ? "bg-[#F46653] text-white"
+                              ? "bg-[#2BA29D] text-white"
                               : watched
                                 ? "bg-[#00B875] text-white"
-                                : "bg-white dark:bg-[#2D2D2D] text-[#F46653] border border-[#FFD8CD] dark:border-white/10"
+                                : "bg-white dark:bg-[#2D2D2D] text-[#2BA29D] border border-[#C5E3E3] dark:border-white/10"
                             }`}
                         >
                           #{v.videoId}
                         </div>
                         <div className="min-w-0">
                           <div className="text-sm font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2">
-                            <Video className="w-3.5 h-3.5 text-[#F46653] shrink-0" />
+                            <Video className="w-3.5 h-3.5 text-[#2BA29D] shrink-0" />
                             <span className="truncate">{v.title}</span>
                           </div>
                           <div className="text-xs font-semibold text-[#6A7282] dark:text-[#99A1AF] mt-0.5 flex items-center gap-1.5">
@@ -399,7 +399,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
 
               <div className="space-y-2">
                 <label className="text-xs font-extrabold uppercase tracking-wider text-[#6A7282] dark:text-[#99A1AF] flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5 text-[#F46653]" />
+                  <BookOpen className="w-3.5 h-3.5 text-[#2BA29D]" />
                   <span>Study Notes (optional)</span>
                 </label>
                 <textarea
@@ -407,7 +407,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                   onChange={(e) => setNotes(e.target.value)}
                   rows={3}
                   placeholder={`Key takeaways from Day ${day.day}...`}
-                  className="w-full p-3.5 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-black/10 dark:border-white/10 text-sm text-[#1A1A1A] dark:text-[#FAFAF9] focus:outline-none focus:border-[#F46653]"
+                  className="w-full p-3.5 rounded-2xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-black/10 dark:border-white/10 text-sm text-[#1A1A1A] dark:text-[#FAFAF9] focus:outline-none focus:border-[#2BA29D]"
                 />
               </div>
             </div>
@@ -419,7 +419,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
               {!quizFinished && currentQuestion ? (
                 <>
                   <div className="flex items-center justify-between">
-                    <span className="ds-eyebrow text-[10px] text-[#F46653]">
+                    <span className="ds-eyebrow text-[10px] text-[#2BA29D]">
                       Question {currentQuestionIndex + 1} of {questions.length} ·{" "}
                       {currentQuestion.questionId}
                     </span>
@@ -442,21 +442,21 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                         optKey === currentQuestion.correctAnswer;
 
                       let btnStyle =
-                        "bg-white dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#F46653]/60";
+                        "bg-white dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#2BA29D]/60";
                       if (hasAnswered) {
                         if (isRightOption) {
                           btnStyle =
                             "bg-[#ECFFF5] dark:bg-[#00B875]/15 border-[#00B875] text-[#007438] dark:text-[#6EE7B7]";
                         } else if (isPicked && !isRightOption) {
                           btnStyle =
-                            "bg-[#FFF1EE] dark:bg-[#F46653]/15 border-[#F46653] text-[#B20000] dark:text-[#FFBAAB]";
+                            "bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-[#2BA29D] text-[#B20000] dark:text-[#8FD0CC]";
                         } else {
                           btnStyle =
                             "bg-white dark:bg-[#222222] border-black/8 dark:border-white/8 opacity-65";
                         }
                       } else if (isPicked) {
                         btnStyle =
-                          "bg-[#FFF6F2] dark:bg-[#F46653]/15 border-[#F46653]";
+                          "bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-[#2BA29D]";
                       }
 
                       return (
@@ -471,7 +471,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                             className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${hasAnswered && isRightOption
                                 ? "bg-[#00B875] text-white"
                                 : isPicked
-                                  ? "bg-[#F46653] text-white"
+                                  ? "bg-[#2BA29D] text-white"
                                   : "bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#1A1A1A] dark:text-[#FAFAF9]"
                               }`}
                           >
@@ -699,7 +699,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-extrabold uppercase tracking-wider text-[#6A7282] dark:text-[#99A1AF] flex items-center gap-1.5">
-                    <Code2 className="w-3.5 h-3.5 text-[#F46653]" />
+                    <Code2 className="w-3.5 h-3.5 text-[#2BA29D]" />
                     <span>
                       {course.id === "basic-html"
                         ? "HTML Solution Workspace"
@@ -710,7 +710,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowHtmlPreview((v) => !v)}
-                      className="text-xs font-extrabold text-[#F46653] flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-extrabold text-[#2BA29D] flex items-center gap-1 cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>
@@ -729,7 +729,7 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                       ? "Write your HTML markup here..."
                       : "Write your step-by-step geometric reasoning..."
                   }
-                  className="w-full p-3.5 rounded-2xl bg-[#111111] text-[#FAFAF9] text-xs border-2 border-black/15 focus:outline-none focus:border-[#F46653]"
+                  className="w-full p-3.5 rounded-2xl bg-[#111111] text-[#FAFAF9] text-xs border-2 border-black/15 focus:outline-none focus:border-[#2BA29D]"
                 />
 
                 {course.id === "basic-html" && showHtmlPreview && (

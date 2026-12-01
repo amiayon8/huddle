@@ -488,18 +488,18 @@ export const GrowthMapView: React.FC = () => {
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
+              <span className="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30">
                 Personal Growth Mirror
               </span>
               <span className="text-xs font-bold text-[#6A7282] dark:text-[#99A1AF] flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-[#F46653]" />
+                <Compass className="w-3.5 h-3.5 text-[#2BA29D]" />
                 {currentSkillTrack}
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-black text-[#1A1A1A] dark:text-[#FAFAF9] tracking-tighter leading-none">
               {user.name}&apos;s{" "}
-              <span className="font-serif italic text-[#F46653] font-bold">
+              <span className="font-serif italic text-[#2BA29D] font-bold">
                 Growth Journey
               </span>
             </h1>
@@ -529,7 +529,7 @@ export const GrowthMapView: React.FC = () => {
                   }
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                      ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                       : "text-[#4A5565] dark:text-[#99A1AF] hover:text-[#1A1A1A] dark:hover:text-white"
                   }`}
                 >
@@ -543,8 +543,8 @@ export const GrowthMapView: React.FC = () => {
 
         {/* 3 Meaningful Holistic Growth Anchors */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 mt-6 border-t-2 border-black/8 dark:border-white/10">
-          <div className="p-5 rounded-3xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#D73525] dark:text-[#FFBAAB]">
+          <div className="p-5 rounded-3xl bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 space-y-1">
+            <div className="flex items-center justify-between text-xs text-[#1D7F7B] dark:text-[#8FD0CC]">
               <span className="font-extrabold">Cumulative Deliberate Focus</span>
               <Clock className="w-4 h-4" />
             </div>
@@ -552,7 +552,7 @@ export const GrowthMapView: React.FC = () => {
               <span className="text-3xl font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                 {totalFocusHoursFormatted}
               </span>
-              <span className="text-xs font-extrabold text-[#D73525] dark:text-[#FFBAAB]">
+              <span className="text-xs font-extrabold text-[#1D7F7B] dark:text-[#8FD0CC]">
                 Hours Logged
               </span>
             </div>
@@ -605,7 +605,7 @@ export const GrowthMapView: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2">
-                <BrainCircuit className="w-5 h-5 text-[#F46653]" />
+                <BrainCircuit className="w-5 h-5 text-[#2BA29D]" />
                 <span>Kinetic Capability Nexus</span>
               </h2>
               <p className="text-xs font-medium text-[#6A7282] dark:text-[#99A1AF]">
@@ -615,7 +615,7 @@ export const GrowthMapView: React.FC = () => {
 
             <div className="flex items-center gap-4 text-xs">
               <div className="flex items-center gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-[#F46653]" />
+                <div className="w-3 h-3 rounded-full bg-[#2BA29D]" />
                 <span className="text-[#1A1A1A] dark:text-[#FAFAF9] font-bold">
                   Verified Mastery
                 </span>
@@ -688,7 +688,7 @@ export const GrowthMapView: React.FC = () => {
                         strokeWidth={isSelected ? "2" : "1"}
                         className={
                           isSelected
-                            ? "text-[#F46653]"
+                            ? "text-[#2BA29D]"
                             : "text-black/10 dark:text-white/10"
                         }
                       />
@@ -719,9 +719,9 @@ export const GrowthMapView: React.FC = () => {
                 {/* Current Validated Mastery Polygon */}
                 <polygon
                   points={currentPolygonPoints}
-                  fill="#F46653"
+                  fill="#2BA29D"
                   fillOpacity="0.16"
-                  stroke="#F46653"
+                  stroke="#2BA29D"
                   strokeWidth="2.5"
                   className="transition-all duration-300"
                 />
@@ -732,7 +732,7 @@ export const GrowthMapView: React.FC = () => {
                   cy={cy}
                   r="24"
                   fill="#FFFFFF"
-                  stroke="#F46653"
+                  stroke="#2BA29D"
                   strokeWidth="2.5"
                   className="dark:fill-[#1A1A1A]"
                 />
@@ -740,7 +740,7 @@ export const GrowthMapView: React.FC = () => {
                   x={cx}
                   y={cy + 4}
                   textAnchor="middle"
-                  className="text-[12px] font-black fill-[#F46653]"
+                  className="text-[12px] font-black fill-[#2BA29D]"
                 >
                   {overallGrowthScore}%
                 </text>
@@ -763,7 +763,7 @@ export const GrowthMapView: React.FC = () => {
                           cy={nodePt.y}
                           r={isSelected ? "14" : "10"}
                           fill="none"
-                          stroke="#F46653"
+                          stroke="#2BA29D"
                           strokeWidth="1.5"
                           opacity="0.5"
                           className="animate-ping"
@@ -774,8 +774,8 @@ export const GrowthMapView: React.FC = () => {
                         cx={nodePt.x}
                         cy={nodePt.y}
                         r={isSelected ? "9" : "6.5"}
-                        fill={isSelected ? "#F46653" : "#FFFFFF"}
-                        stroke="#F46653"
+                        fill={isSelected ? "#2BA29D" : "#FFFFFF"}
+                        stroke="#2BA29D"
                         strokeWidth={isSelected ? "3" : "2"}
                         className="dark:fill-[#1A1A1A] transition-transform duration-150 group-hover:scale-125"
                       />
@@ -786,7 +786,7 @@ export const GrowthMapView: React.FC = () => {
                         textAnchor="middle"
                         className={`text-[10px] font-extrabold tracking-tight transition-colors ${
                           isSelected
-                            ? "fill-[#F46653]"
+                            ? "fill-[#2BA29D]"
                             : "fill-[#1A1A1A] dark:fill-[#FAFAF9]"
                         }`}
                       >
@@ -822,14 +822,14 @@ export const GrowthMapView: React.FC = () => {
                     <span className="font-bold text-[#1A1A1A] dark:text-[#FAFAF9]">
                       Demonstrated Mastery
                     </span>
-                    <span className="font-black text-[#F46653]">
+                    <span className="font-black text-[#2BA29D]">
                       {selectedCapability.currentScore}%
                     </span>
                   </div>
 
                   <div className="w-full h-2.5 rounded-full bg-[#F2F0E9] dark:bg-[#111111] overflow-hidden flex">
                     <div
-                      className="h-full bg-[#F46653] transition-all duration-500 rounded-full"
+                      className="h-full bg-[#2BA29D] transition-all duration-500 rounded-full"
                       style={{ width: `${selectedCapability.currentScore}%` }}
                     />
                   </div>
@@ -841,9 +841,9 @@ export const GrowthMapView: React.FC = () => {
                 </div>
 
                 {/* Evidence Artifact Verification Link */}
-                <div className="p-4 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-1">
+                <div className="p-4 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[10px] font-bold text-[#D73525] dark:text-[#FFBAAB]">
+                    <span className="text-[10px] font-bold text-[#1D7F7B] dark:text-[#8FD0CC]">
                       {selectedCapability.lastPracticedText}
                     </span>
                   </div>
@@ -872,7 +872,7 @@ export const GrowthMapView: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <Target className="w-5 h-5 text-[#F46653]" />
+                <Target className="w-5 h-5 text-[#2BA29D]" />
                 <h2 className="text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Goals & Strategic Horizon
                 </h2>
@@ -886,7 +886,7 @@ export const GrowthMapView: React.FC = () => {
               onClick={() => setIsEditingGoals(!isEditingGoals)}
               className="duo-button-secondary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold cursor-pointer self-start sm:self-auto"
             >
-              <Edit3 className="w-3.5 h-3.5 text-[#F46653]" />
+              <Edit3 className="w-3.5 h-3.5 text-[#2BA29D]" />
               <span>{isEditingGoals ? "Close Goal Editor" : "Edit Goals"}</span>
             </button>
           </div>
@@ -898,10 +898,10 @@ export const GrowthMapView: React.FC = () => {
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                className="p-5 rounded-3xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-[#FFD8CD] dark:border-[#F46653]/30 space-y-4"
+                className="p-5 rounded-3xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30 space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <h4 className="ds-eyebrow text-[#F46653] flex items-center gap-2">
+                  <h4 className="ds-eyebrow text-[#2BA29D] flex items-center gap-2">
                     <Sparkles className="w-4 h-4" />
                     <span>Update Your Personal Objectives</span>
                   </h4>
@@ -987,8 +987,8 @@ export const GrowthMapView: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-5 rounded-3xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-2">
-              <span className="ds-eyebrow text-[10px] text-[#D73525] dark:text-[#FFBAAB]">
+            <div className="p-5 rounded-3xl bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 space-y-2">
+              <span className="ds-eyebrow text-[10px] text-[#1D7F7B] dark:text-[#8FD0CC]">
                 Target Course Milestone
               </span>
               <h3 className="text-lg font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
@@ -1018,13 +1018,13 @@ export const GrowthMapView: React.FC = () => {
                       isComplete
                         ? "bg-[#ECFFF5] dark:bg-[#00B875]/12 border-[#00B875]/30"
                         : isInProgress
-                        ? "bg-white dark:bg-[#1A1A1A] border-[#F46653] shadow-soft"
+                        ? "bg-white dark:bg-[#1A1A1A] border-[#2BA29D] shadow-soft"
                         : "bg-[#FAFAF9] dark:bg-[#222222] border-black/10 dark:border-white/10 opacity-75"
                     }`}
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="w-7 h-7 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] text-xs font-black flex items-center justify-center border border-[#FFD8CD] dark:border-[#F46653]/30">
+                        <span className="w-7 h-7 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] text-xs font-black flex items-center justify-center border border-[#C5E3E3] dark:border-[#2BA29D]/30">
                           {ms.stageNumber}
                         </span>
 
@@ -1033,7 +1033,7 @@ export const GrowthMapView: React.FC = () => {
                             isComplete
                               ? "text-[#007438] dark:text-[#6EE7B7]"
                               : isInProgress
-                              ? "text-[#F46653]"
+                              ? "text-[#2BA29D]"
                               : "text-[#6A7282] dark:text-[#99A1AF]"
                           }`}
                         >
@@ -1063,7 +1063,7 @@ export const GrowthMapView: React.FC = () => {
                           {ms.progressPercent}%
                         </span>
                       </div>
-                      <p className="text-[11px] font-bold text-[#F46653] truncate">
+                      <p className="text-[11px] font-bold text-[#2BA29D] truncate">
                         {ms.deliverable}
                       </p>
                     </div>
@@ -1082,7 +1082,7 @@ export const GrowthMapView: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-black/8 dark:border-white/10">
             <div>
               <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-[#F46653]" />
+                <Calendar className="w-5 h-5 text-[#2BA29D]" />
                 <h2 className="text-xl font-black tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Growth Velocity & Practice Rhythm
                 </h2>
@@ -1099,7 +1099,7 @@ export const GrowthMapView: React.FC = () => {
                   onClick={() => setVelocityViewMode("calendar")}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
                     velocityViewMode === "calendar"
-                      ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                      ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                       : "text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#1A1A1A] dark:hover:text-white"
                   }`}
                 >
@@ -1110,7 +1110,7 @@ export const GrowthMapView: React.FC = () => {
                   onClick={() => setVelocityViewMode("grid")}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
                     velocityViewMode === "grid"
-                      ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                      ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                       : "text-[#4A5565] dark:text-[#D1D5DC] hover:text-[#1A1A1A] dark:hover:text-white"
                   }`}
                 >
@@ -1130,7 +1130,7 @@ export const GrowthMapView: React.FC = () => {
                       <span className="text-base sm:text-lg font-black text-[#1A1A1A] dark:text-[#FAFAF9]">
                         {monthlyCalendarData.monthLabel}
                       </span>
-                      <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
+                      <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30">
                         {monthlyCalendarData.monthActiveDays} active days • {monthlyCalendarData.monthTotalHours} hrs
                       </span>
                     </div>
@@ -1138,7 +1138,7 @@ export const GrowthMapView: React.FC = () => {
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={() => setCalendarMonthOffset((prev) => prev - 1)}
-                        className="p-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] hover:border-[#F46653] text-[#1A1A1A] dark:text-[#FAFAF9] transition-colors cursor-pointer"
+                        className="p-1.5 rounded-full border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] hover:border-[#2BA29D] text-[#1A1A1A] dark:text-[#FAFAF9] transition-colors cursor-pointer"
                         title="Previous Month"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -1149,7 +1149,7 @@ export const GrowthMapView: React.FC = () => {
                         className={`px-3 py-1 rounded-full text-xs font-extrabold border-2 border-black/10 dark:border-white/10 transition-colors ${
                           calendarMonthOffset === 0
                             ? "bg-white dark:bg-[#1A1A1A] text-[#99A1AF] cursor-not-allowed"
-                            : "bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] cursor-pointer"
+                            : "bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D] cursor-pointer"
                         }`}
                       >
                         Today
@@ -1160,7 +1160,7 @@ export const GrowthMapView: React.FC = () => {
                         className={`p-1.5 rounded-full border-2 border-black/10 dark:border-white/10 transition-colors ${
                           calendarMonthOffset >= 0
                             ? "bg-white dark:bg-[#1A1A1A] text-[#99A1AF] cursor-not-allowed"
-                            : "bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#F46653] cursor-pointer"
+                            : "bg-white dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FAFAF9] hover:border-[#2BA29D] cursor-pointer"
                         }`}
                         title="Next Month"
                       >
@@ -1201,11 +1201,11 @@ export const GrowthMapView: React.FC = () => {
                       let cellStyle = "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10 text-[#6A7282] dark:text-[#99A1AF]";
                       if (hasActivity) {
                         if (intensity === 1) {
-                          cellStyle = "bg-[#FFECE6] dark:bg-[#F46653]/18 border-[#FFD8CD] dark:border-[#F46653]/30 text-[#1A1A1A] dark:text-[#FAFAF9]";
+                          cellStyle = "bg-[#DDF1F0] dark:bg-[#2BA29D]/18 border-[#C5E3E3] dark:border-[#2BA29D]/30 text-[#1A1A1A] dark:text-[#FAFAF9]";
                         } else if (intensity === 2) {
-                          cellStyle = "bg-[#FFBAAB] dark:bg-[#F46653]/45 border-[#F46653]/60 text-[#1A1A1A] dark:text-white";
+                          cellStyle = "bg-[#8FD0CC] dark:bg-[#2BA29D]/45 border-[#2BA29D]/60 text-[#1A1A1A] dark:text-white";
                         } else if (intensity >= 3) {
-                          cellStyle = "bg-[#F46653] border-[#D73525] text-white";
+                          cellStyle = "bg-[#2BA29D] border-[#1D7F7B] text-white";
                         }
                       }
 
@@ -1217,7 +1217,7 @@ export const GrowthMapView: React.FC = () => {
                           className={`min-h-[58px] sm:min-h-[66px] p-2 rounded-2xl border-2 flex flex-col justify-between text-left transition-all cursor-pointer group relative ${cellStyle} ${
                             isSelected
                               ? "ring-2 ring-[#1A1A1A] dark:ring-[#FAFAF9] shadow-md scale-[1.02] z-10"
-                              : "hover:border-[#F46653] hover:shadow-xs"
+                              : "hover:border-[#2BA29D] hover:shadow-xs"
                           }`}
                         >
                           <div className="w-full flex items-center justify-between">
@@ -1236,7 +1236,7 @@ export const GrowthMapView: React.FC = () => {
                               </span>
                             )}
                             {data && data.drillsCount > 0 && !cell.isToday && (
-                              <span className={`w-1.5 h-1.5 rounded-full ${intensity >= 3 ? "bg-white" : "bg-[#F46653]"}`} />
+                              <span className={`w-1.5 h-1.5 rounded-full ${intensity >= 3 ? "bg-white" : "bg-[#2BA29D]"}`} />
                             )}
                           </div>
 
@@ -1266,7 +1266,7 @@ export const GrowthMapView: React.FC = () => {
                   {/* Calendar Footer / Legend */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t-2 border-black/8 dark:border-white/10 text-xs">
                     <div className="flex items-center gap-1.5 text-[#6A7282] dark:text-[#99A1AF] font-medium">
-                      <Info className="w-3.5 h-3.5 text-[#F46653] shrink-0" />
+                      <Info className="w-3.5 h-3.5 text-[#2BA29D] shrink-0" />
                       <span>Select any date to inspect practice depth & verified drills</span>
                     </div>
 
@@ -1274,9 +1274,9 @@ export const GrowthMapView: React.FC = () => {
                       <span>Less</span>
                       <div className="flex items-center gap-1">
                         <div className="w-3 h-3 rounded-xs bg-white dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15" title="Rest Day (0m)" />
-                        <div className="w-3 h-3 rounded-xs bg-[#FFECE6] border border-[#FFD8CD]" title="Light Focus (1-20m)" />
-                        <div className="w-3 h-3 rounded-xs bg-[#FFBAAB] border border-[#F46653]/60" title="Target Rhythm (21-40m)" />
-                        <div className="w-3 h-3 rounded-xs bg-[#F46653]" title="Deep Deliberate Depth (40m+)" />
+                        <div className="w-3 h-3 rounded-xs bg-[#DDF1F0] border border-[#C5E3E3]" title="Light Focus (1-20m)" />
+                        <div className="w-3 h-3 rounded-xs bg-[#8FD0CC] border border-[#2BA29D]/60" title="Target Rhythm (21-40m)" />
+                        <div className="w-3 h-3 rounded-xs bg-[#2BA29D]" title="Deep Deliberate Depth (40m+)" />
                       </div>
                       <span>More Deliberate Depth</span>
                     </div>
@@ -1300,9 +1300,9 @@ export const GrowthMapView: React.FC = () => {
                               const intensity = day.intensity;
 
                               let bgClass = "bg-white dark:bg-[#1A1A1A] border-black/10 dark:border-white/10";
-                              if (intensity === 1) bgClass = "bg-[#FFECE6] dark:bg-[#F46653]/25 border-[#FFD8CD]";
-                              else if (intensity === 2) bgClass = "bg-[#FFBAAB] dark:bg-[#F46653]/60 border-[#F46653]/50";
-                              else if (intensity >= 3) bgClass = "bg-[#F46653] border-[#D73525]";
+                              if (intensity === 1) bgClass = "bg-[#DDF1F0] dark:bg-[#2BA29D]/25 border-[#C5E3E3]";
+                              else if (intensity === 2) bgClass = "bg-[#8FD0CC] dark:bg-[#2BA29D]/60 border-[#2BA29D]/50";
+                              else if (intensity >= 3) bgClass = "bg-[#2BA29D] border-[#1D7F7B]";
 
                               return (
                                 <div
@@ -1333,7 +1333,7 @@ export const GrowthMapView: React.FC = () => {
               <div className="p-5 rounded-3xl bg-[#FAFAF9] dark:bg-[#222222] border-2 border-black/10 dark:border-white/10 space-y-3.5 shadow-soft relative overflow-hidden">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#F46653] border border-[#FFD8CD] dark:border-[#F46653]/30 flex items-center justify-center font-bold shrink-0">
+                    <div className="w-9 h-9 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#2BA29D] border border-[#C5E3E3] dark:border-[#2BA29D]/30 flex items-center justify-center font-bold shrink-0">
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
@@ -1373,7 +1373,7 @@ export const GrowthMapView: React.FC = () => {
                     <span className="text-[10px] font-bold text-[#6A7282] dark:text-[#99A1AF] block">
                       Drills Executed
                     </span>
-                    <span className="text-base font-black text-[#F46653]">
+                    <span className="text-base font-black text-[#2BA29D]">
                       {activeInspectedDay.drillsCount} drill{activeInspectedDay.drillsCount !== 1 ? "s" : ""}
                     </span>
                   </div>
@@ -1424,12 +1424,12 @@ export const GrowthMapView: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-1">
+                <div className="p-4 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-extrabold text-[#D73525] dark:text-[#FFBAAB] uppercase tracking-wider">
+                    <span className="text-[10px] font-extrabold text-[#1D7F7B] dark:text-[#8FD0CC] uppercase tracking-wider">
                       Average Quiz Accuracy
                     </span>
-                    <span className="text-sm font-black text-[#F46653]">
+                    <span className="text-sm font-black text-[#2BA29D]">
                       {quizScores}%
                     </span>
                   </div>
@@ -1447,7 +1447,7 @@ export const GrowthMapView: React.FC = () => {
       <section className="rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft p-6 sm:p-8 space-y-4 transition-colors">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#F46653] flex items-center justify-center text-white shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#2BA29D] flex items-center justify-center text-white shadow-xs">
               <Zap className="w-5 h-5 fill-white" />
             </div>
             <div>
@@ -1462,7 +1462,7 @@ export const GrowthMapView: React.FC = () => {
 
           <button
             onClick={() => setMascotOpen(true)}
-            className="text-xs text-[#F46653] hover:text-[#D73525] font-extrabold hover:underline hidden sm:block cursor-pointer"
+            className="text-xs text-[#2BA29D] hover:text-[#1D7F7B] font-extrabold hover:underline hidden sm:block cursor-pointer"
           >
             Open Spark Companion Chat
           </button>
@@ -1481,7 +1481,7 @@ export const GrowthMapView: React.FC = () => {
                 setSparkQuery(prompt);
                 handleSparkInquiry(prompt);
               }}
-              className="px-3.5 py-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] text-xs font-bold hover:border-[#F46653] transition-colors cursor-pointer text-left"
+              className="px-3.5 py-2 rounded-full border-2 border-black/10 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] text-xs font-bold hover:border-[#2BA29D] transition-colors cursor-pointer text-left"
             >
               {prompt}
             </button>

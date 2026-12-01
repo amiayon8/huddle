@@ -127,12 +127,12 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-        <div className="p-5 rounded-[24px] bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 shadow-soft space-y-1.5">
+        <div className="p-5 rounded-[24px] bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 shadow-soft space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="ds-eyebrow text-[10px] text-[#D73525] dark:text-[#FFBAAB]">
+            <span className="ds-eyebrow text-[10px] text-[#1D7F7B] dark:text-[#8FD0CC]">
               Total Profiles
             </span>
-            <div className="w-7 h-7 rounded-xl bg-white dark:bg-[#1A1A1A] flex items-center justify-center text-[#F46653]">
+            <div className="w-7 h-7 rounded-xl bg-white dark:bg-[#1A1A1A] flex items-center justify-center text-[#2BA29D]">
               <User className="w-3.5 h-3.5" />
             </div>
           </div>
@@ -216,7 +216,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                 onClick={() => setStatusFilter("all")}
                 className={`px-3 py-1 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${
                   statusFilter === "all"
-                    ? "bg-[#1A1A1A] dark:bg-[#F46653] text-white shadow-xs"
+                    ? "bg-[#1A1A1A] dark:bg-[#2BA29D] text-white shadow-xs"
                     : "text-[#6A7282] hover:text-[#1A1A1A] dark:text-[#D1D5DC] dark:hover:text-white"
                 }`}
               >
@@ -286,7 +286,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                 return (
                   <tr
                     key={u.id}
-                    className="hover:bg-[#FFF6F2]/50 dark:hover:bg-[#222222]/50 transition-colors"
+                    className="hover:bg-[#EEF8F7]/50 dark:hover:bg-[#222222]/50 transition-colors"
                   >
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2.5">
@@ -299,7 +299,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                           <div className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9] truncate flex items-center gap-1.5">
                             <span>{u.name}</span>
                             {u.role === "admin" && (
-                              <span className="text-[9px] font-extrabold uppercase px-2 py-0.2 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB]">
+                              <span className="text-[9px] font-extrabold uppercase px-2 py-0.2 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC]">
                                 Admin
                               </span>
                             )}
@@ -313,8 +313,8 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
 
                     <td className="py-3.5 px-4">
                       {hasCompleted ? (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30 font-extrabold text-[11px]">
-                          <Briefcase className="w-3 h-3 text-[#F46653]" />
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30 font-extrabold text-[11px]">
+                          <Briefcase className="w-3 h-3 text-[#2BA29D]" />
                           <span>{prof}</span>
                         </span>
                       ) : (
@@ -408,7 +408,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => setSelectedUser(u)}
-                        className="px-3.5 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 hover:border-[#F46653] hover:bg-[#FFF6F2] text-[#D73525] dark:text-[#FFBAAB] dark:hover:bg-[#F46653]/15 font-extrabold text-xs transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full border-2 border-black/10 dark:border-white/10 hover:border-[#2BA29D] hover:bg-[#EEF8F7] text-[#1D7F7B] dark:text-[#8FD0CC] dark:hover:bg-[#2BA29D]/15 font-extrabold text-xs transition-colors cursor-pointer"
                       >
                         Inspect Answers
                       </button>
@@ -437,7 +437,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                 <img
                   src={getUserAvatarUrl(selectedUser, 80)}
                   alt={selectedUser.name}
-                  className="w-11 h-11 rounded-full object-cover ring-2 ring-[#F46653]/30"
+                  className="w-11 h-11 rounded-full object-cover ring-2 ring-[#2BA29D]/30"
                 />
                 <div>
                   <h3 className="text-base font-black text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center gap-2">
@@ -461,9 +461,9 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
 
             {selectedUser.surveyData ? (
               <div className="space-y-4 text-xs">
-                <div className="p-4 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/12 border-2 border-[#FFD8CD] dark:border-[#F46653]/25 space-y-3">
-                  <div className="flex items-center gap-2 text-[#D73525] dark:text-[#FFBAAB] font-extrabold">
-                    <Briefcase className="w-4 h-4 text-[#F46653]" />
+                <div className="p-4 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/12 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/25 space-y-3">
+                  <div className="flex items-center gap-2 text-[#1D7F7B] dark:text-[#8FD0CC] font-extrabold">
+                    <Briefcase className="w-4 h-4 text-[#2BA29D]" />
                     <span>Target Profession & Career Aspiration</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -522,7 +522,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                       {selectedUser.surveyData.startingSkills.map((sk, idx) => (
                         <span
                           key={idx}
-                          className="px-3 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30 text-xs font-bold"
+                          className="px-3 py-1 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30 text-xs font-bold"
                         >
                           {sk}
                         </span>
@@ -584,7 +584,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
                 <div className="p-4 rounded-2xl bg-[#1A1A1A] text-[#FAFAF9] border border-black/15 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] text-[#99A1AF] flex items-center gap-1.5">
-                      <Code2 className="w-3.5 h-3.5 text-[#F46653]" />
+                      <Code2 className="w-3.5 h-3.5 text-[#2BA29D]" />
                       <span>Raw Database Payload (`profiles.survey_data`)</span>
                     </span>
                     <button

@@ -636,7 +636,7 @@ export const LandingQuestionnaire: React.FC = () => {
             : "Choose which skill to focus on in your 4-day sprint.");
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] text-[#1A1A1A] dark:text-[#FAFAF9] flex flex-col justify-between p-4 sm:p-6 lg:p-8 font-sans transition-colors selection:bg-[#F46653] selection:text-white relative">
+    <div className="min-h-screen bg-[#FAFAF9] dark:bg-[#111111] text-[#1A1A1A] dark:text-[#FAFAF9] flex flex-col justify-between p-4 sm:p-6 lg:p-8 font-sans transition-colors selection:bg-[#2BA29D] selection:text-white relative">
       {toastMessage && (
         <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-auto max-w-md w-[calc(100vw-2rem)] animate-in fade-in slide-in-from-top-3 duration-200">
           <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#1A1A1A] dark:bg-[#222222] text-white text-xs font-bold shadow-soft-lg border-2 border-black/20 dark:border-white/15">
@@ -674,7 +674,7 @@ export const LandingQuestionnaire: React.FC = () => {
         <button
           onClick={handleSkip}
           disabled={isLoadingDynamic || isFinishing}
-          className="text-xs font-bold text-[#4A5565] hover:text-[#1A1A1A] dark:text-[#D1D5DC] dark:hover:text-white transition-colors px-4 py-2 rounded-full bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 hover:border-[#F46653] disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+          className="text-xs font-bold text-[#4A5565] hover:text-[#1A1A1A] dark:text-[#D1D5DC] dark:hover:text-white transition-colors px-4 py-2 rounded-full bg-white dark:bg-[#1A1A1A] border-2 border-black/10 dark:border-white/10 hover:border-[#2BA29D] disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
         >
           Preview Mode →
         </button>
@@ -702,7 +702,7 @@ export const LandingQuestionnaire: React.FC = () => {
                 <span className="absolute top-6 right-8 sm:top-10 sm:right-14 w-5 h-5 rounded-full bg-[#00B875] ring-4 ring-[#FAFAF9] dark:ring-[#111111] animate-pulse" />
               </div>
 
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border-2 border-[#FFD8CD] dark:border-[#F46653]/30 text-xs font-extrabold uppercase tracking-wider shadow-xs">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30 text-xs font-extrabold uppercase tracking-wider shadow-xs">
                 <span>Spark - Your AI Companion</span>
               </div>
 
@@ -710,7 +710,7 @@ export const LandingQuestionnaire: React.FC = () => {
                 <p className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-[#1A1A1A] dark:text-[#FAFAF9] leading-snug min-h-[5rem]">
                   {typedText}
                   {!isTypingComplete && (
-                    <span className="inline-block w-2.5 h-6 ml-1.5 bg-[#F46653] animate-pulse rounded-xs align-middle" />
+                    <span className="inline-block w-2.5 h-6 ml-1.5 bg-[#2BA29D] animate-pulse rounded-xs align-middle" />
                   )}
                 </p>
 
@@ -743,13 +743,13 @@ export const LandingQuestionnaire: React.FC = () => {
                 <span className="font-extrabold text-[#1A1A1A] dark:text-[#FAFAF9]">
                   Step {step} of {totalSteps}
                 </span>
-                <span className="text-xs font-bold text-[#F46653]">
+                <span className="text-xs font-bold text-[#2BA29D]">
                   {Math.round((step / totalSteps) * 100)}%
                 </span>
               </div>
               <div className="w-full h-2.5 bg-[#F2F0E9] dark:bg-[#222222] border border-black/8 dark:border-white/10 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#F46653] transition-all duration-300 rounded-full"
+                  className="h-full bg-[#2BA29D] transition-all duration-300 rounded-full"
                   style={{ width: `${(step / totalSteps) * 100}%` }}
                 />
               </div>
@@ -769,7 +769,7 @@ export const LandingQuestionnaire: React.FC = () => {
                 </div>
                 <p className="leading-relaxed text-xs sm:text-sm font-semibold text-[#441600] dark:text-[#FAFAF9]">
                   {isLoadingDynamic ? (
-                    <span className="inline-flex items-center gap-1.5 text-[#D73525] dark:text-[#FFBAAB]">
+                    <span className="inline-flex items-center gap-1.5 text-[#1D7F7B] dark:text-[#8FD0CC]">
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       Calibrating next step...
                     </span>
@@ -782,7 +782,7 @@ export const LandingQuestionnaire: React.FC = () => {
 
             {isLoadingDynamic ? (
               <div className="py-10 px-6 rounded-[28px] border-2 border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] shadow-soft flex flex-col items-center justify-center text-center space-y-4 animate-in fade-in duration-200 select-none pointer-events-none">
-                <div className="w-16 h-16 p-2 rounded-2xl bg-[#FFF6F2] dark:bg-[#F46653]/15 border-2 border-[#FFD8CD] dark:border-[#F46653]/30 flex items-center justify-center">
+                <div className="w-16 h-16 p-2 rounded-2xl bg-[#EEF8F7] dark:bg-[#2BA29D]/15 border-2 border-[#C5E3E3] dark:border-[#2BA29D]/30 flex items-center justify-center">
                   <img
                     src="/mascot_deep_thinking.svg"
                     alt="Spark Thinking"
@@ -791,7 +791,7 @@ export const LandingQuestionnaire: React.FC = () => {
                 </div>
 
                 <div className="space-y-1.5 max-w-sm">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#F46653] text-xs font-extrabold uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#2BA29D] text-xs font-extrabold uppercase tracking-wider">
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     <span>Calibrating</span>
                   </div>
@@ -817,7 +817,7 @@ export const LandingQuestionnaire: React.FC = () => {
             ) : (
               <div className="space-y-4 animate-in fade-in duration-200">
                 <div>
-                  <span className="ds-eyebrow text-[#F46653]">
+                  <span className="ds-eyebrow text-[#2BA29D]">
                     {step === 1 && "Step 1: Focus Area"}
                     {step === 2 && "Step 2: Mental Models & Analogies"}
                     {step === 3 && "Step 3: Learning Stage"}
@@ -867,7 +867,7 @@ export const LandingQuestionnaire: React.FC = () => {
                           </div>
                         </div>
                         {calculatedStage.age && (
-                          <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFF6F2] dark:bg-[#F46653]/15 text-[#D73525] dark:text-[#FFBAAB] border border-[#FFD8CD] dark:border-[#F46653]/30">
+                          <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EEF8F7] dark:bg-[#2BA29D]/15 text-[#1D7F7B] dark:text-[#8FD0CC] border border-[#C5E3E3] dark:border-[#2BA29D]/30">
                             {calculatedStage.age} years old
                           </span>
                         )}
@@ -931,15 +931,15 @@ export const LandingQuestionnaire: React.FC = () => {
                           }
                           className={`w-full p-4 rounded-[20px] border-2 text-left transition-all flex items-center justify-between group cursor-pointer ${
                             isSelected
-                              ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15 shadow-sm"
-                              : "border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] hover:border-[#FFBAAB] dark:hover:border-[#F46653]/50"
+                              ? "border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15 shadow-sm"
+                              : "border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] hover:border-[#8FD0CC] dark:hover:border-[#2BA29D]/50"
                           }`}
                         >
                           <div className="flex items-center gap-3.5">
                             <div
                               className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center transition-colors shrink-0 ${
                                 isSelected
-                                  ? "bg-[#F46653] border-[#D73525] text-white"
+                                  ? "bg-[#2BA29D] border-[#1D7F7B] text-white"
                                   : "border-black/15 dark:border-white/20 bg-[#FAFAF9] dark:bg-[#222222]"
                               }`}
                             >
@@ -1004,15 +1004,15 @@ export const LandingQuestionnaire: React.FC = () => {
                           onClick={handleSelect}
                           className={`w-full p-4 rounded-[20px] border-2 text-left transition-all flex items-center justify-between group cursor-pointer ${
                             isSelected
-                              ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15 shadow-sm"
-                              : "border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] hover:border-[#FFBAAB] dark:hover:border-[#F46653]/50"
+                              ? "border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15 shadow-sm"
+                              : "border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A] hover:border-[#8FD0CC] dark:hover:border-[#2BA29D]/50"
                           }`}
                         >
                           <div className="flex items-center gap-3.5">
                             <div
                               className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center transition-colors shrink-0 ${
                                 isSelected
-                                  ? "bg-[#F46653] border-[#D73525] text-white"
+                                  ? "bg-[#2BA29D] border-[#1D7F7B] text-white"
                                   : "border-black/15 dark:border-white/20 bg-[#FAFAF9] dark:bg-[#222222]"
                               }`}
                             >
@@ -1047,7 +1047,7 @@ export const LandingQuestionnaire: React.FC = () => {
                       (step === 3 && ageOtherActive) ||
                       (step === 4 && professionOtherActive) ||
                       (step === 5 && skillsOtherActive)
-                        ? "border-[#F46653] bg-[#FFF6F2] dark:bg-[#F46653]/15 shadow-sm"
+                        ? "border-[#2BA29D] bg-[#EEF8F7] dark:bg-[#2BA29D]/15 shadow-sm"
                         : "border-black/10 dark:border-white/10 bg-white dark:bg-[#1A1A1A]"
                     }`}
                   >
@@ -1080,7 +1080,7 @@ export const LandingQuestionnaire: React.FC = () => {
                           }
                           if (step === 5) setSkillsOtherActive(checked);
                         }}
-                        className="w-4 h-4 rounded text-[#F46653] accent-[#F46653] cursor-pointer"
+                        className="w-4 h-4 rounded text-[#2BA29D] accent-[#2BA29D] cursor-pointer"
                       />
                       <label
                         htmlFor={`other-check-step-${step}`}
@@ -1134,7 +1134,7 @@ export const LandingQuestionnaire: React.FC = () => {
                             setSkillsOtherActive(true);
                           }
                         }}
-                        className="flex-1 bg-transparent border-b-2 border-black/15 dark:border-white/15 px-2 py-1 text-xs sm:text-sm font-medium text-[#1A1A1A] dark:text-[#FAFAF9] placeholder-[#99A1AF] focus:outline-none focus:border-[#F46653] transition-colors"
+                        className="flex-1 bg-transparent border-b-2 border-black/15 dark:border-white/15 px-2 py-1 text-xs sm:text-sm font-medium text-[#1A1A1A] dark:text-[#FAFAF9] placeholder-[#99A1AF] focus:outline-none focus:border-[#2BA29D] transition-colors"
                       />
                     </div>
                   </div>
