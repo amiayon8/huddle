@@ -201,14 +201,14 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
     { id: "quiz", label: `2. Quiz (${questions.length})` },
     ...(challenge
       ? [
-          {
-            id: "challenge" as const,
-            label:
-              challenge.type === "capstone"
-                ? "3. Final Capstone"
-                : `3. Challenge (${challenge.challengeId})`,
-          },
-        ]
+        {
+          id: "challenge" as const,
+          label:
+            challenge.type === "capstone"
+              ? "3. Final Capstone"
+              : `3. Challenge (${challenge.challengeId})`,
+        },
+      ]
       : []),
   ];
 
@@ -253,11 +253,10 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                 key={s.id}
                 type="button"
                 onClick={() => setStage(s.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${
-                  active
+                className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${active
                     ? "bg-[#1A1A1A] text-white dark:bg-[#FAFAF9] dark:text-[#1A1A1A]"
                     : "bg-white dark:bg-[#2A2A2A] text-[#4A5565] dark:text-[#D1D5DC] border border-black/10 dark:border-white/10 hover:border-[#F46653]"
-                }`}
+                  }`}
               >
                 {s.label}
               </button>
@@ -328,21 +327,10 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                         <span className="font-bold truncate">
                           Now Playing: #{activeVideo.videoId} {activeVideo.title}
                         </span>
-                        <span className="text-[#99A1AF]">{videoSrc}</span>
                       </div>
                       {videoLoadError && (
                         <div className="px-4 py-2.5 bg-[#FFFAE9] text-[#884B00] text-xs font-semibold border-t border-[#FFE2A9]">
-                          {isRemoteUrl ? (
-                            <>
-                              Unable to load video from <code>{primarySrc}</code>. Please check your
-                              connection or try again.
-                            </>
-                          ) : (
-                            <>
-                              Video file not found at <code>public{primarySrc}</code>. Copy your MP4 to{" "}
-                              <code>public{primarySrc}</code> to play it here.
-                            </>
-                          )}
+                          Unable to load video. Please check your connection or try again.
                         </div>
                       )}
                     </div>
@@ -355,13 +343,12 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                   return (
                     <div
                       key={v.videoId}
-                      className={`w-full p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${
-                        isPlaying
+                      className={`w-full p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${isPlaying
                           ? "bg-[#FFF6F2] dark:bg-[#F46653]/12 border-[#F46653]"
                           : watched
-                          ? "bg-[#ECFFF5] dark:bg-[#00B875]/12 border-[#00B875]"
-                          : "bg-[#FAFAF9] dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#F46653]/60"
-                      }`}
+                            ? "bg-[#ECFFF5] dark:bg-[#00B875]/12 border-[#00B875]"
+                            : "bg-[#FAFAF9] dark:bg-[#222222] border-black/10 dark:border-white/10 hover:border-[#F46653]/60"
+                        }`}
                     >
                       <button
                         type="button"
@@ -373,13 +360,12 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                         className="flex items-center gap-3.5 min-w-0 flex-1 text-left cursor-pointer"
                       >
                         <div
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${
-                            isPlaying
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${isPlaying
                               ? "bg-[#F46653] text-white"
                               : watched
-                              ? "bg-[#00B875] text-white"
-                              : "bg-white dark:bg-[#2D2D2D] text-[#F46653] border border-[#FFD8CD] dark:border-white/10"
-                          }`}
+                                ? "bg-[#00B875] text-white"
+                                : "bg-white dark:bg-[#2D2D2D] text-[#F46653] border border-[#FFD8CD] dark:border-white/10"
+                            }`}
                         >
                           #{v.videoId}
                         </div>
@@ -398,11 +384,10 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                       <button
                         type="button"
                         onClick={() => toggleVideoWatched(v.videoId)}
-                        className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold shrink-0 cursor-pointer flex items-center gap-1 ${
-                          watched
+                        className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold shrink-0 cursor-pointer flex items-center gap-1 ${watched
                             ? "bg-[#00B875] text-white"
                             : "bg-white dark:bg-[#1A1A1A] text-[#6A7282] border border-black/10 dark:border-white/10 hover:border-[#00B875]"
-                        }`}
+                          }`}
                       >
                         {watched && <Check className="w-3 h-3 stroke-[3]" />}
                         <span>{watched ? "Watched" : "Mark Watched"}</span>
@@ -483,13 +468,12 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                           className={`w-full p-4 rounded-2xl border-2 text-left flex items-start gap-3 transition-all cursor-pointer disabled:cursor-default ${btnStyle}`}
                         >
                           <span
-                            className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${
-                              hasAnswered && isRightOption
+                            className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${hasAnswered && isRightOption
                                 ? "bg-[#00B875] text-white"
                                 : isPicked
-                                ? "bg-[#F46653] text-white"
-                                : "bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#1A1A1A] dark:text-[#FAFAF9]"
-                            }`}
+                                  ? "bg-[#F46653] text-white"
+                                  : "bg-[#F2F0E9] dark:bg-[#2D2D2D] text-[#1A1A1A] dark:text-[#FAFAF9]"
+                              }`}
                           >
                             {optKey}
                           </span>
@@ -503,11 +487,10 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
 
                   {hasAnswered && (
                     <div
-                      className={`p-4 rounded-2xl border-2 text-xs sm:text-sm font-bold flex items-center gap-2.5 ${
-                        selectedOptionKey === currentQuestion.correctAnswer
+                      className={`p-4 rounded-2xl border-2 text-xs sm:text-sm font-bold flex items-center gap-2.5 ${selectedOptionKey === currentQuestion.correctAnswer
                           ? "bg-[#ECFFF5] dark:bg-[#00B875]/15 border-[#00B875] text-[#007438] dark:text-[#6EE7B7]"
                           : "bg-[#FFFAE9] dark:bg-[#EBAB23]/15 border-[#EBAB23] text-[#884B00] dark:text-[#FEC96B]"
-                      }`}
+                        }`}
                     >
                       <CheckCircle2 className="w-4 h-4 shrink-0" />
                       <span>
@@ -639,18 +622,16 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                         key={key}
                         type="button"
                         onClick={() => toggleChecklistItem(key)}
-                        className={`w-full p-3.5 rounded-2xl border-2 text-left flex items-start gap-3 transition-all cursor-pointer ${
-                          checked
+                        className={`w-full p-3.5 rounded-2xl border-2 text-left flex items-start gap-3 transition-all cursor-pointer ${checked
                             ? "bg-[#ECFFF5] dark:bg-[#00B875]/12 border-[#00B875]"
                             : "bg-[#FAFAF9] dark:bg-[#222222] border-black/10 dark:border-white/10"
-                        }`}
+                          }`}
                       >
                         <div
-                          className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 mt-0.5 ${
-                            checked
+                          className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 mt-0.5 ${checked
                               ? "bg-[#00B875] border-[#00B875] text-white"
                               : "border-black/25 dark:border-white/25"
-                          }`}
+                            }`}
                         >
                           {checked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                         </div>
@@ -687,18 +668,16 @@ const SprintTaskModalContent: React.FC<SprintTaskModalContentProps> = ({
                               key={key}
                               type="button"
                               onClick={() => toggleChecklistItem(key)}
-                              className={`w-full p-3 rounded-xl border text-left flex items-start gap-2.5 transition-all cursor-pointer ${
-                                checked
+                              className={`w-full p-3 rounded-xl border text-left flex items-start gap-2.5 transition-all cursor-pointer ${checked
                                   ? "bg-[#ECFFF5] dark:bg-[#00B875]/15 border-[#00B875]"
                                   : "bg-white dark:bg-[#1A1A1A] border-black/8 dark:border-white/10"
-                              }`}
+                                }`}
                             >
                               <div
-                                className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 mt-0.5 ${
-                                  checked
+                                className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 mt-0.5 ${checked
                                     ? "bg-[#00B875] border-[#00B875] text-white"
                                     : "border-black/25 dark:border-white/25"
-                                }`}
+                                  }`}
                               >
                                 {checked && (
                                   <Check className="w-3 h-3 stroke-[3]" />
