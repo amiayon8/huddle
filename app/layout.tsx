@@ -39,10 +39,7 @@ export default function RootLayout({
         className={`${lexend.className} min-h-screen bg-[#FAFAF9] dark:bg-[#111111] text-[#1A1A1A] dark:text-[#FAFAF9] antialiased selection:bg-[#2BA29D] selection:text-white transition-colors duration-150`}
       >
         {/*<HuddleProvider>{children}</HuddleProvider>*/}
-import React from 'react';
 
-export default function PremiumClosurePage() {
-  return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col justify-between p-6 md:p-12 font-sans relative overflow-hidden select-none">
       {/* Background Decorative Elements */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-red-900/10 rounded-full blur-[120px] pointer-events-none" />
@@ -149,8 +146,6 @@ export default function PremiumClosurePage() {
         </div>
       </footer>
     </div>
-  );
-}
       </body>
     </html>
   );
