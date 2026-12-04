@@ -41,7 +41,7 @@ export default function RootLayout({
       <body
         className={`${lexend.className} min-h-screen bg-[#FAFAF9] dark:bg-[#111111] text-[#1A1A1A] dark:text-[#FAFAF9] antialiased selection:bg-[#2BA29D] selection:text-white transition-colors duration-150`}
       >
-        {isBanned ? (
+        {!isBanned ? (
           <HuddleProvider>{children}</HuddleProvider>
         ) : (
           <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col justify-between p-6 md:p-12 font-sans relative overflow-hidden select-none">
