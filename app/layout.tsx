@@ -80,9 +80,9 @@ export default function RootLayout({
 
         {/* Primary Alert Headline */}
         <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-8 bg-gradient-to-r from-red-500 via-amber-400 to-red-500 bg-clip-text text-transparent uppercase leading-tight">
-          Website Temporarily Closed
+          Website Closed
           <span className="block text-2xl md:text-3.5xl mt-2 text-neutral-200 font-bold normal-case">
-            ওয়েবসাইটটি সাময়িকভাবে বন্ধ আছে
+            ওয়েবসাইটটি অসাময়িক কালের জন্য বন্ধ আছে
           </span>
         </h1>
 
@@ -97,7 +97,7 @@ export default function RootLayout({
                 Requirement #01
               </span>
               <p className="text-lg md:text-xl font-medium text-neutral-100">
-                সাফাত চুল না কাটা পর্যন্ত...
+                সাদাফ চুল না কাটা পর্যন্ত...
               </p>
               <p className="text-sm text-neutral-400 mt-1">
                 Until Sadaf gets his hair cut, this system will remain inaccessible.
