@@ -85,7 +85,9 @@ export const StickyAccessSection: React.FC<StickyAccessSectionProps> = ({
                 onClick={onTryDemo}
                 className="relative overflow-hidden font-extrabold active:translate-y-[2px] active:border-b-2 flex items-center tracking-tight group bg-[#1A1A1A] dark:bg-[#FAFAF9] text-white dark:text-[#1A1A1A] border-b-4 border-black/70 dark:border-[#D1D5DC] hover:opacity-95 py-3 w-full md:w-auto h-16 px-8 md:px-10 text-lg rounded-full justify-between shadow-xl transition-all duration-300 cursor-pointer"
               >
-                <span>{isAuthenticated ? "Open Workspace" : "Launch Demo"}</span>
+                <span>
+                  {isAuthenticated ? "Open Workspace" : "Launch Demo"}
+                </span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
               </button>
             </div>
@@ -281,7 +283,11 @@ export const FAQSection: React.FC = () => {
                   <div className="w-11 h-11 rounded-full shrink-0 border-2 border-transparent bg-[#F2F0E9] dark:bg-[#222222] text-[#1A1A1A] dark:text-[#FAFAF9] flex items-center justify-center transition-colors">
                     <motion.div
                       animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 280,
+                        damping: 22,
+                      }}
                     >
                       <Plus className="w-5 h-5 stroke-[2.8]" />
                     </motion.div>
@@ -326,7 +332,10 @@ export const ExploreAndFooterSection: React.FC<
       <section className="w-full py-20 md:py-28 bg-[#FAFAF9] dark:bg-[#111111] border-t border-black/8 dark:border-white/10">
         <div className="px-section">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
-            <Link href={isAuthenticated ? "/app" : "/auth/signup"} className="inline-block group">
+            <Link
+              href={isAuthenticated ? "/app" : "/auth/signup"}
+              className="inline-block group"
+            >
               <h2 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.88] inline-flex flex-col items-start gap-2 text-[#1A1A1A] dark:text-[#FAFAF9]">
                 <span>Start building</span>
                 <span className="font-serif italic inline-flex items-center gap-3 text-[#2BA29D]">
@@ -393,18 +402,24 @@ export const ExploreAndFooterSection: React.FC<
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-bold text-[#6A7282] dark:text-[#99A1AF]">
-            <Link href="/auth/login" className="hover:text-[#2BA29D] transition-colors">
+            <Link
+              href="/auth/login"
+              className="hover:text-[#2BA29D] transition-colors"
+            >
               Sign In
             </Link>
-            <Link href="/auth/signup" className="hover:text-[#2BA29D] transition-colors">
+            <Link
+              href="/auth/signup"
+              className="hover:text-[#2BA29D] transition-colors"
+            >
               Get Started
             </Link>
-            <Link href="/app" className="hover:text-[#2BA29D] transition-colors">
+            <Link
+              href="/app"
+              className="hover:text-[#2BA29D] transition-colors"
+            >
               Workspace
             </Link>
-            <span className="inline-flex items-center gap-1 text-[#00B875]">
-              <ShieldCheck className="w-3.5 h-3.5" /> Free Access
-            </span>
           </div>
         </div>
       </footer>
